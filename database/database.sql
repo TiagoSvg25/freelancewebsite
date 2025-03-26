@@ -1,0 +1,13 @@
+CREATE TABLE USER (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    username TEXT UNIQUE NOT NULL,
+    email TEXT UNIQUE NOT NULL,
+    password TEXT NOT NULL, 
+    role TEXT DEFAULT 'user'
+
+-- Create a table for categories
+CREATE TABLE CATEGORY (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT UNIQUE NOT NULL
+);
