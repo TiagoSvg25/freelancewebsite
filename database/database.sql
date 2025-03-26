@@ -5,6 +5,7 @@ CREATE TABLE USER (
     email TEXT UNIQUE NOT NULL,
     password TEXT NOT NULL, 
     role TEXT DEFAULT 'user'
+);
 
 -- Create a table for categories
 CREATE TABLE CATEGORY (
