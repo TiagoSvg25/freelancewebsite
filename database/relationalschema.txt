@@ -1,0 +1,12 @@
+User(id, name, username, birthDay, email, password, profileImage, country, phoneNumber, userStatus, isAdmin, currency)  // client, seller, admin
+
+Service(id, seller->User, title, description, price, category->Categories, deliverTime)
+ServiceTags(id-Service, tag->Tags)
+
+Order(id, service->Service, buyer->User, orderStatus, rating, review)
+
+Tags(name, category->Categories)
+Categories(name)
+
+Messages(id, user1->User, user2->User, text, timeStamp) 
+
