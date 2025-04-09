@@ -3,10 +3,10 @@ User(id, name, username, birthDay, email, passwordHash, profileImage, country, p
 Service(id, seller->User, title, description, price, category->Categories, deliverTime)
 ServiceTags(service->Service, tag->Tags)
 
-Order(id, service->Service, buyer->User, orderStatus, rating, review)
+ServiceOrder(id, service->Service, buyer->User, orderStatus, rating, review)
 
-Tags(name, category->Categories)
-Categories(name)
+Tags(id,name, category->Categories)
+Categories(id,name)
 
 Messages(id, user1->User, user2->User, text, timeStamp) 
 

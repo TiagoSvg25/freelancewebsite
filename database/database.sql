@@ -9,7 +9,7 @@ CREATE TABLE User (
     profileImage TEXT,
     country TEXT,
     phoneNumber TEXT,
-    userStatus TEXT CHECK (userStatus IN ('client', 'seller', 'admin')) NOT NULL,
+    userStatus TEXT CHECK (userStatus IN ('client', 'seller', 'admin')) NOT NULL DEFAULT 'client',
     isAdmin INTEGER CHECK (isAdmin IN (0, 1)) DEFAULT 0,
     currency TEXT
 );
@@ -46,7 +46,7 @@ CREATE TABLE ServiceTags (
     FOREIGN KEY (tag) REFERENCES Tags(id)
 );
 
-CREATE TABLE "Order" (
+CREATE TABLE ServiceOrder (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     service INTEGER NOT NULL,
     buyer INTEGER NOT NULL,
