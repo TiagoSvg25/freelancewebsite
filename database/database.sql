@@ -1,4 +1,15 @@
--- User Roles: client, seller, admin are modeled via userStatus + isAdmin flag
+PRAGMA foreign_keys = ON;
+
+-- Drop tables in correct order (children → parents)
+DROP TABLE IF EXISTS Messages;
+DROP TABLE IF EXISTS ServiceOrder;
+DROP TABLE IF EXISTS ServiceTags;
+DROP TABLE IF EXISTS Service;
+DROP TABLE IF EXISTS Tags;
+DROP TABLE IF EXISTS Categories;
+DROP TABLE IF EXISTS User;
+
+-- User table
 CREATE TABLE User (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
@@ -14,18 +25,22 @@ CREATE TABLE User (
     currency TEXT
 );
 
+-- Categories table
 CREATE TABLE Categories (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT UNIQUE NOT NULL
 );
 
+-- Tags table
 CREATE TABLE Tags (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
     category INTEGER,
     FOREIGN KEY (category) REFERENCES Categories(id)
+        ON DELETE CASCADE ON UPDATE CASCADE
 );
 
+-- Services table
 CREATE TABLE Service (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     seller INTEGER NOT NULL,
@@ -34,18 +49,24 @@ CREATE TABLE Service (
     price REAL NOT NULL,
     category INTEGER,
     deliverTime INTEGER,
-    FOREIGN KEY (seller) REFERENCES User(id),
+    FOREIGN KEY (seller) REFERENCES User(id)
+        ON DELETE CASCADE ON UPDATE CASCADE,
     FOREIGN KEY (category) REFERENCES Categories(id)
+        ON DELETE SET NULL ON UPDATE CASCADE
 );
 
+-- ServiceTags (many-to-many)
 CREATE TABLE ServiceTags (
     service INTEGER NOT NULL,
     tag INTEGER NOT NULL,
     PRIMARY KEY (service, tag),
-    FOREIGN KEY (service) REFERENCES Service(id),
+    FOREIGN KEY (service) REFERENCES Service(id)
+        ON DELETE CASCADE ON UPDATE CASCADE,
     FOREIGN KEY (tag) REFERENCES Tags(id)
+        ON DELETE CASCADE ON UPDATE CASCADE
 );
 
+-- Orders
 CREATE TABLE ServiceOrder (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     service INTEGER NOT NULL,
@@ -53,16 +74,21 @@ CREATE TABLE ServiceOrder (
     orderStatus TEXT NOT NULL,
     rating INTEGER CHECK (rating BETWEEN 1 AND 5),
     review TEXT,
-    FOREIGN KEY (service) REFERENCES Service(id),
+    FOREIGN KEY (service) REFERENCES Service(id)
+        ON DELETE CASCADE ON UPDATE CASCADE,
     FOREIGN KEY (buyer) REFERENCES User(id)
+        ON DELETE SET NULL ON UPDATE CASCADE
 );
 
+-- Messages
 CREATE TABLE Messages (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user1 INTEGER NOT NULL,
     user2 INTEGER NOT NULL,
     text TEXT NOT NULL,
     timeStamp DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user1) REFERENCES User(id),
+    FOREIGN KEY (user1) REFERENCES User(id)
+        ON DELETE CASCADE ON UPDATE CASCADE,
     FOREIGN KEY (user2) REFERENCES User(id)
+        ON DELETE CASCADE ON UPDATE CASCADE
 );
