@@ -1,7 +1,7 @@
-User(id, name, username, birthDay, email, password, profileImage, country, phoneNumber, userStatus, isAdmin, currency)  // client, seller, admin
+User(id, name, username, birthDay, email, passwordHash, profileImage, country, phoneNumber, userStatus, isAdmin, currency)  // client, seller, admin
 
 Service(id, seller->User, title, description, price, category->Categories, deliverTime)
-ServiceTags(id-Service, tag->Tags)
+ServiceTags(service->Service, tag->Tags)
 
 Order(id, service->Service, buyer->User, orderStatus, rating, review)
 
