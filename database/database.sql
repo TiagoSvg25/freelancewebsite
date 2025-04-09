@@ -4,6 +4,7 @@ PRAGMA foreign_keys = ON;
 DROP TABLE IF EXISTS Messages;
 DROP TABLE IF EXISTS ServiceOrder;
 DROP TABLE IF EXISTS ServiceTags;
+DROP TABLE IF EXISTS ServiceImages;
 DROP TABLE IF EXISTS Service;
 DROP TABLE IF EXISTS Tags;
 DROP TABLE IF EXISTS Categories;
@@ -55,6 +56,16 @@ CREATE TABLE Service (
         ON DELETE SET NULL ON UPDATE CASCADE
 );
 
+-- ServiceImages (one-to-many)
+CREATE TABLE ServiceImages (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    service INTEGER NOT NULL,
+    image TEXT NOT NULL,
+    FOREIGN KEY (service) REFERENCES Service(id)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+
 -- ServiceTags (many-to-many)
 CREATE TABLE ServiceTags (
     service INTEGER NOT NULL,
@@ -83,8 +94,8 @@ CREATE TABLE ServiceOrder (
 -- Messages
 CREATE TABLE Messages (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    user1 INTEGER NOT NULL,
-    user2 INTEGER NOT NULL,
+    sender INTEGER NOT NULL,
+    receiver INTEGER NOT NULL,
     text TEXT NOT NULL,
     timeStamp DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user1) REFERENCES User(id)
