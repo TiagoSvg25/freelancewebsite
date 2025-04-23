@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Imperial+Script&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poetsen+One&family=Roboto:ital,wght@0,100..900;1,100..900&family=Ruda:wght@400..900&display=swap');
+
+html,body {
+    max-width: 100%;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+body > section , footer {
+    padding-left: 1em;
+}
+
+#TopBar {
+    margin-left: 0;
+    width: 100%;
+    padding-top: 0;
+    background-color: #1e1e2f;
+    display: flex;
+    flex-direction: row;   
+    align-items: center;   
+    padding: 1em 2em;
+    gap: 2em;
+}
+
+h1 {
+    color: white;
+    font-size: 3em;
+    margin: 0;
+    font-family: 'Ruda', sans-serif;
+}
+
+.searchbar {
+    padding: 0.8em 2em;
+    border-radius: 2em;
+    font-size: 1em;
+    border: none;
+    outline: none;
+    padding-right: 30em;
+    margin-right: 20em;
+}
+
+#registers > a{
+    margin-left: auto;
+    text-decoration: none;
+    color: white;
+    padding-right: 0.4em;
+}
+
+nav {
+    padding-left: 1em;
+    padding-right: 1em;
+}
+
+#category {
+    padding: 0;
+    list-style: none;
+    display: flex;
+    justify-content: flex-start;
+    flex-direction: row;
+    gap: 0.5em;
+}
+
+
+#category > li {
+    padding-top: 0.5em;
+    padding-right: 2em;
+    padding-left: 0.5em;
+    background-color: rgba(41, 10, 136, 0.766);
+    font-family: "Inter", sans-serif;
+    font-size: 1em;
+    border-radius: 1em;
+    color:white;
+}
+
+
+#sellers{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#sellers > article {
+    box-shadow: 1em 1em 5em rgba(0, 0, 0, 0.1);
+    margin-right: 2em;
+    display: flex;
+    flex-direction: column;
+}
+
+#sellers > article > img {
+    border-radius: 0.2em;
+    width: 13em;
+    height: 13em;
+}
+
+.name {
+    padding-left: 1em;
+    font-family: 'Roboto',sans-serif;
+    font-size: 1em;
+    margin-bottom: 0;
+}
+
+.job {
+    padding-left: 1.4em;
+    font-family: 'Roboto',sans-serif;
+    font-size: 0.7em;
+    text-decoration: grey;
+}
+
+#freelance {
+    display: flex;
+    justify-content: center;
+}
+
+#freelance img {
+    width: 65em;
+    height: 35em;
+}
+
+#freelance > div{
+    position: absolute;
+}
+
+#freelance button {
+    width: 10em;
+    height: 3em;
+    font-size: 1.2em;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 0.5em;
+}
