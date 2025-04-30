@@ -60,7 +60,7 @@ require_once "database/db.php";
             <?php
             $stmt = $pdo->query('SELECT id, name, username, profileImage FROM User WHERE userStatus="seller" LIMIT 3');
             while ($r = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                $img = $r['profileImage'] ?: 'images/default_user.png';
+                $img = $r['profileImage'] ?: 'images/default_user.jpg';
                 echo '<article>';
                 echo   '<img src="' . htmlspecialchars($img) . '" alt="User">';
                 echo   '<p class="name">' . htmlspecialchars($r['name']) . '</p>';
