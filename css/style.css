@@ -1,34 +1,26 @@
 /* css/style.css */
-@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Imperial+Script&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poetsen+One&family=Roboto:ital,wght@0,100..900;1,100..900&family=Ruda:wght@400..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Imperial+Script&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poetsen+One&family=Roboto:ital,wght@0,100..900;1,100..900&family=Ruda:wght@400..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Imperial+Script&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poetsen+One&family=Roboto:ital,wght@0,100..900;1,100..900&family=Ruda:wght@400..900&display=swap');
 
 * {
     box-sizing: border-box;
 }
 
-html,
-body {
+/*---------- General Style ----------*/
+
+html,body {
     margin: 0;
     padding: 0;
     max-width: 100%;
     overflow-x: hidden;
-    font-family: 'Inter', sans-serif;
     background: #f9f9f9;
     color: #333;
 }
 
-/* links & buttons */
-a,
-button {
-    transition: color 0.3s, background 0.3s;
-    font-family: inherit;
-}
+/*-----------------------------------*/
+ 
+/*---------- Top Bar ----------*/
 
-button {
-    cursor: pointer;
-    border: none;
-}
-
-/* ========== TopBar ========== */
 #TopBar {
     background: #1e1e2f;
     display: flex;
@@ -36,12 +28,12 @@ button {
     align-items: center;
     justify-content: space-between;
     padding: 1em 2em;
+    padding-bottom: 3em;
     gap: 1em;
 }
 
 #TopBar h1 {
     color: #fff;
-    font-family: 'Ruda', sans-serif;
     font-size: 2.5em;
     margin: 0;
 }
@@ -54,99 +46,43 @@ button {
 
 .searchbar {
     width: 100%;
-    max-width: 600px;
+    max-width: 60em;
     padding: 0.7em 1.5em;
-    border-radius: 50px;
+    border-radius: 0.5em;
     font-size: 1em;
     border: none;
     outline: none;
 }
 
-/* user-nav */
-nav.user-nav ul#user-controls {
-    list-style: none;
+#registers{
     display: flex;
+    flex-direction: row;
+    justify-content: center;
     align-items: center;
-    gap: 1em;
-    margin: 0;
-    padding: 0;
 }
 
-nav.user-nav a {
-    color: #fff;
-    font-weight: bold;
+#registers > a {
     text-decoration: none;
+    color: white;
+    padding-right: 1.2em;
+    font-size: 1.2em;
 }
 
-nav.user-nav a:hover {
-    color: #66c0ff;
-}
-
-/* profile dropdown */
-.profile-dropdown {
-    position: relative;
-}
-
-.profile-dropdown .profile-icon {
-    display: flex;
-    align-items: center;
-    gap: 0.5em;
-    color: #fff;
-}
-
-.profile-dropdown .profile-icon img {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 2px solid #fff;
-}
-
-.dropdown-menu {
-    display: none;
-    position: absolute;
-    top: 100%;
-    right: 0;
-    background: #fff;
-    color: #333;
+.register {
+    border: solid;
+    border-color: white;
     border-radius: 0.5em;
-    box-shadow: 0 0.5em 1em rgba(0, 0, 0, 0.1);
-    min-width: 10em;
-    z-index: 1000;
+    padding-left: 1em;
 }
 
-.profile-dropdown:hover .dropdown-menu {
-    display: block;
-}
+/*-----------------------------*/
 
-.dropdown-menu li {
-    list-style: none;
-}
 
-.dropdown-menu a {
-    display: block;
-    padding: 0.75em 1em;
-    text-decoration: none;
-    color: inherit;
-}
+/*---------- Nav Bar ----------*/
 
-.dropdown-menu a:hover {
-    background: #f0f0f0;
-}
-
-/* override just logout to red */
-.dropdown-menu a.logout {
-    color: #e74c3c;
-}
-
-.dropdown-menu a.logout:hover {
-    background: rgba(231, 76, 60, 0.1);
-}
-
-/* ========== Categories nav ========== */
-nav[aria-label="Popular Categories"] {
-    background: #fff;
+nav {
     padding: 2em 3em;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 10px rgba(166, 166, 166, 0.05);
 }
 
 nav .promo {
@@ -187,16 +123,20 @@ nav h2 {
     background: #4536a6;
 }
 
-/* ========== Sellers ========== */
+/*-----------------------------*/
+
+/*---------- Sellers ----------*/
+
 #sellers {
     display: flex;
+    flex-direction: row;
     flex-wrap: wrap;
     gap: 2em;
     justify-content: center;
     padding: 2em 0;
 }
 
-#sellers article {
+#sellers > article {
     background: #fff;
     border-radius: 1em;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
@@ -206,7 +146,8 @@ nav h2 {
 }
 
 #sellers img {
-    width: 100%;
+    width: 10em;
+    height: 10em;
     border-radius: 0.5em;
     object-fit: cover;
 }
@@ -222,9 +163,13 @@ nav h2 {
     color: gray;
 }
 
-/* ========== Services ========== */
+/*-----------------------------*/
+
+/*---------- Services ----------*/
 #services {
     padding: 2em 0;
+    display: flex;
+    flex-direction: row;
 }
 
 #services article {
@@ -238,54 +183,115 @@ nav h2 {
 }
 
 #services img {
-    width: 100%;
-    max-height: 250px;
+    width: 15em;
+    height: 15em;
     object-fit: cover;
     border-radius: 0.5em;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
-/* ========== Community CTA ========== */
+#information {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+#information > img{
+    width: 2em;
+    height: 2em;
+    margin-right: 1em;
+}
+
+#information > p {
+    color: blue; 
+}
+
+.money {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+/*------------------------------*/
+
+/*---------- Community ----------*/
 #freelance {
     position: relative;
-    background: #eceeff;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
     padding: 4em 2em;
     margin-top: 2em;
+    margin-bottom: 0;
 }
 
-#freelance img {
-    width: 100%;
-    max-width: 65em;
-    border-radius: 1em;
-    object-fit: cover;
+
+#freelance > img {
+    width: 50em;
+    height: 35em;
 }
 
-.cta-content {
-    position: absolute;
-    background: rgba(30, 30, 47, 0.85);
-    color: #fff;
-    padding: 2em;
-    border-radius: 1em;
-    text-align: center;
-    max-width: 25em;
+#freelance > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-.cta-content button {
-    margin-top: 1em;
-    padding: 0.8em 2em;
+#freelance > div > h2 {
+    font-family: "Montserrat", sans-serif;
+    font-size: 4em;
+    padding-left: 1em;
+    margin-top: 0em;
+    margin-bottom: 0em;
+}
+
+#freelance > div > p {
+    font-family: "Montserrat",sans-serif;
     font-size: 1em;
-    background: #007bff;
+    color: steelblue;
+    padding-top: 0em;
+}
+
+#freelance > div > button {
+    width: 8em;
+    height: 3em;
+    border-radius: 1em;
+    border: none;
+    font-family: "Montserrat",sans-serif;
+    font-size: 1em;
+    border: 0.2em solid white;
+    background-color: #9b9b9b;
+    color: white;
+}
+
+.arrow_icon {
+    padding-left: 0.5em;
+    width: 1.5em;
+    height: 0.8em;
+}
+
+/*-------------------------------*/
+
+/*---------- Footer ----------*/
+footer {
+    background: #1e1e2f;
     color: #fff;
-    border-radius: 0.5em;
+    text-align: center;
+    padding: 2em;
+    margin-top: 0em;
 }
 
-.cta-content button:hover {
-    background: #0056b3;
+footer h3 {
+    margin-bottom: 0.5em;
 }
 
-/* ========== Popup ========== */
+footer p {
+    margin: 0.5em 0;
+    font-size: 0.9em;
+}
+/*----------------------------*/
+
+/*---------- Popup ----------*/
+
 #authPopup {
     display: none;
     position: fixed;
@@ -294,15 +300,77 @@ nav h2 {
     z-index: 2000;
 }
 
+
 .popup-content {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     background: #fff;
-    padding: 2em;
     border-radius: 0.5em;
-    width: 320px;
+    width: 70em;
+    height: 35em;
+}
+
+#loginPopup {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 100%;
+}
+
+
+.image-container {
+    flex: 1;
+    overflow: hidden;
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+  
+.form-wrapper {
+    flex: 1;
+    padding: 2em;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+.form-wrapper > h3 {
+    font-family: "Montserrat",sans-serif;
+    font-size: 3em;
+}
+
+
+.form-wrapper input {
+    border: none;
+    border-bottom: solid;
+}
+
+.form-wrapper button {
+    width: 6em;
+    height: 3em;
+    border: none;
+    border-radius: 0.5em;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    font-size: 1em;
+    color: #291a83;     
+}
+
+.form-wrapper p {
+    font-family: "Roboto", sans-serif;
+    color: grey;
+    font-size: 0.5em;
+}
+
+.form-wrapper a {
+    text-decoration: none;
+    color: blue;
 }
 
 .popup-content section {
@@ -334,58 +402,4 @@ nav h2 {
     background: #45a049;
 }
 
-/* ========== Footer ========== */
-footer {
-    background: #1e1e2f;
-    color: #fff;
-    text-align: center;
-    padding: 2em;
-    margin-top: 2em;
-}
-
-footer h3 {
-    margin-bottom: 0.5em;
-}
-
-footer p {
-    margin: 0.5em 0;
-    font-size: 0.9em;
-}
-
-
-/* ========== Profile dropdown tweaks ========== */
-/* make the menu a fixed width (or min-width) and full of colored buttons */
-.profile-dropdown .dropdown-menu {
-    min-width: 12em;
-    /* adjust as you like */
-    right: 0;
-    left: auto;
-    /* keep it aligned to the right */
-    padding: 0;
-    /* remove extra padding */
-}
-
-.profile-dropdown .dropdown-menu li {
-    margin: 0;
-    /* no gaps between items */
-}
-
-.profile-dropdown .dropdown-menu a {
-    display: block;
-    /* full-width link */
-    width: 100%;
-    /* fill the container */
-    padding: 0.75em 1em;
-    /* nice click area */
-    background-color: #1e1e2f;
-    /* dark background */
-    color: #fff !important;
-    /* white text */
-    text-decoration: none;
-    transition: background 0.2s;
-}
-
-.profile-dropdown .dropdown-menu a:hover {
-    background-color: #4536a6;
-    /* hover color */
-}
+/*---------------------------*/

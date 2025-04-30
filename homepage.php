@@ -42,13 +42,7 @@ require_once "database/db.php";
             </ul>
         </nav>
     </header>
-
-
-    <nav aria-label="Popular Categories">
-        <aside class="promo">
-            <p>If you need a service, we've got you covered. If you want to create your own, the opportunity is yours.</p>
-            <img src="images/freelancer.png" alt="Freelancer">
-        </aside>
+    <nav id ="Popular Categories">
         <h2>Popular Categories</h2>
         <ul id="category">
             <?php
@@ -169,7 +163,5 @@ require_once "database/db.php";
             if (e.target.id === 'authPopup') closeAuthPopup();
         });
     </script>
-
 </body>
-
 </html>

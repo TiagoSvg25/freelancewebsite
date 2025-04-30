@@ -5,6 +5,8 @@
         <link rel="icon" href="../images/Captura de ecrã 2025-04-16 174318.png" type="image/png">
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="../css/style.css" rel="stylesheet">
+
     </head>
     <body>
         <header>
@@ -54,10 +56,12 @@
               </ul>
         </nav>
         <section>
-            <h4>Price</h4>
-            <p>placeholder</p>
-            <h4>Delivery time</p>
-            <p>placeholder</p>
+            <form action="service.php" method="post">
+                <label>Price: </label><input type="text" name="Price" placeholder="Price" required> 
+                <label>Delivery Time: </label><input type="text" name="Price" placeholder="Price" required> 
+                <label>What's Included</label><input type="text" name="Price" placeholder="Price" required> 
+                <label>Price:</label><input type="text" name="Price" placeholder="Price" required> 
+            </form>
             <h4>What's included</h4>
             <img src="../icons/plusicon.png" alt="p" width="10">
             <p>placeholder</p>
@@ -65,11 +69,9 @@
             <p>placeholder</p>
             <p>placeholder</p>
             <p>placeholder</p>
-            <form>
-                <button formaction="register.php" formmethod="post" type="submit">
-                  Create Service
-                </button>
-            </form>
+            <button formaction="register.php" formmethod="post" type="submit">
+                Create Service
+            </button>
         </section>
         <section>
             <h2>Title</h2>
@@ -85,7 +87,7 @@
         </section>
         <section>
             <h3>Select Categories</h3>
-            <ul id="category">
+            <ul>
                 <li>
                     <img src="../icons/techicon.png" alt="icon_tech" width="35">
                     <p>Technology & Development</p>
