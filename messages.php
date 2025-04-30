@@ -154,29 +154,34 @@ try {
             /* =========================
              *  STATE
              * ========================= */
-            let currentOtherId = null; // id of the user we’re chatting with
-            let lastMsgId = 0; // highest message id already rendered
+            let currentOtherId = null;
+            let lastServerId = 0; // só atualiza vindo do fetch_new
+            let lastDisplayedId = 0; // atualiza sempre que inserimos algo
+            let isPolling = false;
+
 
             /* =========================
              *  HELPERS
              * ========================= */
             function fmtTime(iso) {
-                const d = new Date(iso.replace(' ', 'T'));
+                const d = new Date(iso);
                 return d.toLocaleTimeString([], {
                     hour: '2-digit',
                     minute: '2-digit'
                 });
             }
 
+
             function msgHTML(m) {
                 const who = (m.sender == <?php echo $user_id; ?>) ? 'sent' : 'received';
-                const sanitized = m.text.replace(/</g, '&lt;').replace(/>/g, '&gt;'); // simple XSS guard
+                const sanitized = m.text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
                 return `
-        <div class="message ${who}">
-            <p>${sanitized}</p>
-            <span class="timestamp">${fmtTime(m.timeStamp)}</span>
-        </div>`;
+    <div class="message ${who}" data-id="${m.id}">
+      <p>${sanitized}</p>
+      <span class="timestamp">${fmtTime(m.timeStamp)}</span>
+    </div>`;
             }
+
 
             function scrollToBottom() {
                 setTimeout(() => {
@@ -203,14 +208,15 @@ try {
                 /* fetch */
                 try {
                     const res = await fetch(`messages_api.php?action=fetch&other_id=${currentOtherId}`);
-                    if (!res.ok) throw new Error('fetch failed');
                     const data = await res.json();
 
                     messagesList.innerHTML = data.map(msgHTML).join('');
                     scrollToBottom();
 
-                    // set newest id
-                    lastMsgId = data.reduce((mx, m) => Math.max(mx, Number(m.id)), 0);
+                    // seta ambos para o maior ID que veio do servidor
+                    const maxId = data.reduce((mx, m) => Math.max(mx, Number(m.id)), 0);
+                    lastServerId = maxId;
+                    lastDisplayedId = maxId;
                 } catch (e) {
                     messagesList.innerHTML =
                         '<p style="text-align:center;color:red">Error loading messages</p>';
@@ -221,45 +227,54 @@ try {
             /* =========================
              *  POLLING FOR NEW MESSAGES
              * ========================= */
+
+            function msgHTML(m) {
+                // agora inclui data-id
+                const who = (m.sender == <?php echo $user_id; ?>) ? 'sent' : 'received';
+                const sanitized = m.text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                return `
+      <div class="message ${who}" data-id="${m.id}">
+        <p>${sanitized}</p>
+        <span class="timestamp">${fmtTime(m.timeStamp)}</span>
+      </div>`;
+            }
+
             async function pollNew() {
-                if (!currentOtherId) return; // nothing open
+                if (!currentOtherId || isPolling) return;
+                isPolling = true;
                 try {
                     const res = await fetch(
-                        `messages_api.php?action=fetch_new&other_id=${currentOtherId}&after=${lastMsgId}`
+                        `messages_api.php?action=fetch_new&other_id=${currentOtherId}&after=${lastServerId}`
                     );
                     if (!res.ok) throw new Error('poll failed');
-                    const data = await res.json(); // array
+                    const data = await res.json();
 
-                    if (data.length) {
-                        data.forEach(m => {
+                    // para cada mensagem que **o servidor** devolver:
+                    data.forEach(m => {
+                        // só insere se ainda não exibimos
+                        if (!messagesList.querySelector(`.message[data-id="${m.id}"]`)) {
                             messagesList.insertAdjacentHTML('beforeend', msgHTML(m));
-                            refreshSidebarPreview(currentOtherId, m); // <‑‑ add this line
-                            lastMsgId = Math.max(lastMsgId, Number(m.id));
-                        });
-                        scrollToBottom();
-                    }
+                            refreshSidebarPreview(currentOtherId, m);
+                            lastDisplayedId = Math.max(lastDisplayedId, Number(m.id));
+                        }
+                        // ATENÇÃO: só atualiza o lastServerId com base no servidor
+                        lastServerId = Math.max(lastServerId, Number(m.id));
+                    });
+
+                    if (data.length) scrollToBottom();
                 } catch (e) {
                     console.error(e);
+                } finally {
+                    isPolling = false;
                 }
             }
-            setInterval(pollNew, 2000); // run every 2 s
+            setInterval(pollNew, 2000);
 
-            /* =========================
-             *  SEND A MESSAGE
-             * ========================= */
+
             async function sendMessage() {
                 const text = msgInput.value.trim();
                 if (!text || !currentOtherId) return;
-
-                /* optimistic insert */
                 msgInput.value = '';
-                const temp = {
-                    sender: <?php echo $user_id; ?>,
-                    text,
-                    timeStamp: new Date().toISOString().replace('T', ' ').slice(0, 19)
-                };
-                messagesList.insertAdjacentHTML('beforeend', msgHTML(temp));
-                scrollToBottom();
 
                 try {
                     const res = await fetch('messages_api.php', {
@@ -274,19 +289,24 @@ try {
                         })
                     });
                     if (!res.ok) throw new Error('send failed');
-                    const r = await res.json(); // {ok:1,id:…,timeStamp:…}
+                    const r = await res.json(); // { ok:1, id:…, timeStamp:… }
 
-                    lastMsgId = Math.max(lastMsgId, Number(r.id));
+                    // só atualiza a preview da sidebar
                     refreshSidebarPreview(currentOtherId, {
                         sender: <?php echo $user_id; ?>,
-                        text
+                        text: text,
+                        timeStamp: r.timeStamp
                     });
+                    ~
 
-                    // Optionally update the timestamp in the last message if you wish
+                    pollNew(); // atualiza a conversa ativa
+                    // **não** inserir nada no chat aqui e **não** tocar no lastServerId
                 } catch (e) {
                     console.error(e);
                 }
             }
+
+
 
             function refreshSidebarPreview(otherId, msg) {
                 const row = document.querySelector(

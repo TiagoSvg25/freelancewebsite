@@ -1,5 +1,9 @@
 <?php
 // messages_api.php
+// Store and output all timestamps in UTC ISO 8601
+
+date_default_timezone_set('UTC');
+
 session_start();
 require_once "database/db.php";
 
@@ -33,7 +37,12 @@ try {
            ORDER BY id ASC"
         );
         $stmt->execute(['me' => $user_id, 'other' => $other]);
-        echo json_encode($stmt->fetchAll(PDO::FETCH_ASSOC));
+        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        // convert to ISO 8601 UTC
+        foreach ($rows as &$msg) {
+            $msg['timeStamp'] = gmdate('c', strtotime($msg['timeStamp']));
+        }
+        echo json_encode($rows);
         exit;
     }
 
@@ -58,7 +67,12 @@ try {
             'other' => $other,
             'after' => $after
         ]);
-        echo json_encode($stmt->fetchAll(PDO::FETCH_ASSOC));
+        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        // convert to ISO 8601 UTC
+        foreach ($rows as &$msg) {
+            $msg['timeStamp'] = gmdate('c', strtotime($msg['timeStamp']));
+        }
+        echo json_encode($rows);
         exit;
     }
 
@@ -80,10 +94,12 @@ try {
             'text'  => $text
         ]);
 
+        $newId = $pdo->lastInsertId();
+        // respond with ISO 8601 UTC
         echo json_encode([
             'ok'        => 1,
-            'id'        => $pdo->lastInsertId(),
-            'timeStamp' => date('Y-m-d H:i:s')
+            'id'        => $newId,
+            'timeStamp' => gmdate('c')
         ]);
         exit;
     }
@@ -92,7 +108,6 @@ try {
      * 4. UNKNOWN ACTION
      * ========================= */
     throw new Exception('invalid action: ' . $action);
-
 } catch (Exception $e) {
     http_response_code(400);
     echo json_encode(['error' => $e->getMessage()]);
