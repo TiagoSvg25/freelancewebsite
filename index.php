@@ -1,4 +1,4 @@
 <?php
-header('Location: homepage.php');
+header('Location: pages/homepage.php');
 exit;
 ?>

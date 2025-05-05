@@ -373,6 +373,21 @@ footer p {
     color: blue;
 }
 
+.form-wrapper {
+    display: none;
+  }
+  
+  .form-wrapper.active {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .form-wrapper a,
+  .form-wrapper button,
+  .close-btn {
+    cursor: pointer;
+  }
+
 .popup-content section {
     display: none;
 }

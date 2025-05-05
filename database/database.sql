@@ -1,6 +1,6 @@
 PRAGMA foreign_keys = ON;
 
--- Drop tables in correct order (children → parents)
+-- Drop tables in correct order (children → parents) --
 DROP TABLE IF EXISTS Messages;
 DROP TABLE IF EXISTS ServiceOrder;
 DROP TABLE IF EXISTS ServiceTags;
@@ -10,7 +10,7 @@ DROP TABLE IF EXISTS Tags;
 DROP TABLE IF EXISTS Categories;
 DROP TABLE IF EXISTS User;
 
--- User table
+-- User table --
 CREATE TABLE User (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
@@ -23,7 +23,7 @@ CREATE TABLE User (
     phoneNumber TEXT,
     userStatus TEXT CHECK (userStatus IN ('client', 'seller', 'admin')) NOT NULL DEFAULT 'client',
     isAdmin INTEGER CHECK (isAdmin IN (0, 1)) DEFAULT 0,
-    currency TEXT
+    cu  rrency TEXT
 );
 
 -- Categories table
