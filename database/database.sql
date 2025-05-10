@@ -46,10 +46,10 @@ CREATE TABLE Service (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     seller INTEGER NOT NULL,
     title TEXT NOT NULL,
-    description TEXT,
+    descript TEXT,
     price REAL NOT NULL,
     category INTEGER,
-    deliverTime INTEGER,
+    deliverTime TEXT,
     FOREIGN KEY (seller) REFERENCES User(id)
         ON DELETE CASCADE ON UPDATE CASCADE,
     FOREIGN KEY (category) REFERENCES Categories(id)
