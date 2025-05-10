@@ -16,15 +16,15 @@ require_once(__DIR__ . '/../model/authenticationClass.php');
     <body>
 <?php } ?>
 
-<?php function drawTopBar() { ?>
+<?php function drawTopBar(string $status) { ?>
     <header id="TopBar">
-        <h1>FreeLance</h1>
+        <h1><a href="../pages/homepage.php">FreeLance</a></h1>
         <form action="search.php" method="get" role="search">
             <input class="searchbar" type="search" name="search" placeholder="Search…">
         </form>
         <nav class="user-nav">
             <ul id="user-controls">
-                <?php if (Authentication::getInstance()->getUser()) drawLogoutForm(); else drawLoginForm(); ?>
+                <?php if (Authentication::getInstance()->getUser()) drawLogoutForm($status); else drawLoginForm(); ?>
             </ul>
         </nav>
     </header>
@@ -35,7 +35,15 @@ require_once(__DIR__ . '/../model/authenticationClass.php');
     <li><a class="register" href="#" onclick="openAuthPopup('register')">Join Now</a></li>
 <?php } ?>
 
-<?php function drawLogoutForm() { ?>
+<?php function drawLogoutForm(string $status) { ?>
+    <?php if ($status == 'seller') {?>
+    <li>
+        <a href="service.php">
+            <img src="../icons/plusicon" width="25">  
+            Create new Service
+        </a> 
+    </li>
+    <?php } ?>
     <li><a href="messages.php">Messages</a></li>
     <li class="profile-dropdown">
         <div class="profile-icon">
