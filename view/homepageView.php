@@ -3,18 +3,18 @@
     require_once(__DIR__ . '/../model/authenticationClass.php');
 ?>
 
-<?php function drawNavCategories() { ?>
+<?php function drawNavCategories($categories,$logged) { ?>
     <nav>
         <h2>Popular Categories</h2>
         <ul id="category">
-            <li><img src="../icons/techicon.png" alt="icon_tech" width="35"><p>Technology & Development</p></li>
-            <li><img src="../icons/creativity_icon.png" alt="icon_creative" width="35"><p>Criatividade e Design</p></li>
-            <li><img src="../icons/musics.png" alt="icon_music" width="35"><p>Áudio e Música</p></li>
-            <li><img src="../icons/adm_icon.png" alt="icon_adm" width="35"><p>Administração & Suporte</p></li>
-            <li><img src="../icons/cameraicons.png" alt="icon_cameras" width="35"><p>Vídeo & Fotografia</p></li>
-            <li><img src="../icons/financeicon.png" alt="icon_finance" width="35"><p>Negócios & Finanças</p></li>
-            <li><img src="../icons/wellicon.png" alt="icon_well" width="35"><p>Saúde, Bem-estar & Estilo de Vida</p></li>
-            <li><img src="../icons/artsicon.png" alt="icon_arts" width="35"><p>Artes & Cultura</p></li>
+            <?php foreach ($categories as $category): ?>
+            <li>
+              <a href="#" class="link-categories" onclick="handleClickedCategory(<?php echo htmlspecialchars($category['name']); ?>, <?php echo $logged; ?>)">
+                <img src="../icons/techicon.png" alt="icon_tech" width="35">
+                <?php echo htmlspecialchars($category['name']); ?>
+              </a>
+            </li>
+            <?php endforeach ?>
         </ul>
     </nav>
 <?php } ?>
@@ -53,16 +53,17 @@
 
 
 <?php function drawCommunity() { ?>
-<section id="freelance">
-    <img src="icons/image1.jpg" alt="Community">
-    <aside class="cta-content">
-        <h2>ty?</h2>
-        <p>Check out all the available services—and if you've got skills to offer, why not become a freelancer?</p>
-        <button onclick="openAuthPopup('register')">Join Now</button>
-    </aside>
-</section>
-</main>
-<script src="../javascript/authPopup.js"></script>
+  <section id="freelance">
+      <img src="icons/image1.jpg" alt="Community">
+      <aside class="cta-content">
+          <h2>ty?</h2>
+          <p>Check out all the available services—and if you've got skills to offer, why not become a freelancer?</p>
+          <button onclick="openAuthPopup('register')">Join Now</button>
+      </aside>
+  </section>
+  </main>
+  <script src="../javascript/authPopup.js"></script>
+  <script src="../js/main.js" defer></script>
 <?php } ?>
 
 

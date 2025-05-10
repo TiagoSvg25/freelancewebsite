@@ -7,10 +7,11 @@
     require_once(__DIR__ . '/../controller/userController.php');
     require_once(__DIR__ . '/../templates/common.php');
     require_once(__DIR__ . '/../view/homepageView.php');
+    require_once(__DIR__ . '/../controller/categoryController.php');
 
     drawHeader();         
     drawTopBar($status);         
-    drawNavCategories();
+    drawNavCategories($categories,$logged);
     drawSellers();
     drawServices();
     drawCommunity();

@@ -27,7 +27,7 @@
 
         $categorias = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-        // Exibir as categorias
+        
         echo "<h3>Categorias no banco de dados:</h3>";
         if ($categorias) {
             foreach ($categorias as $categoria) {
