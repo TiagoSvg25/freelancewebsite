@@ -1,0 +1,140 @@
+/* newservice.css — only form/drop-area styling, scoped under .new-service-container */
+
+.new-service-container {
+    max-width: 700px;
+    margin: 80px auto 40px;
+    background: #fff;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.new-service-container h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 1.5rem;
+}
+
+.new-service-container form label {
+    display: block;
+    font-weight: 600;
+    margin: 1rem 0 0.4rem;
+    color: #444;
+}
+
+.new-service-container input[type="text"],
+.new-service-container input[type="number"],
+.new-service-container textarea,
+.new-service-container select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    background: #fdfdfd;
+    font-size: 1rem;
+}
+
+select {
+    height: 2em;
+}
+
+.new-service-container textarea {
+    resize: vertical;
+}
+
+.new-service-container .tag-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 0.5rem;
+}
+
+.new-service-container .tag-checkboxes input {
+    display: none;
+}
+
+.new-service-container .tag-checkboxes label {
+    background: #e0e0e0;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.new-service-container .tag-checkboxes input:checked+label {
+    background: #007bff;
+    color: white;
+}
+
+.new-service-container .drop-area {
+    position: relative;
+    margin-top: 1rem;
+    padding: 1.5rem;
+    border: 2px dashed #ccc;
+    border-radius: 12px;
+    text-align: center;
+    background: #fafafa;
+    transition: background 0.2s, border-color 0.2s;
+    cursor: pointer;
+}
+
+.new-service-container .drop-area.hover {
+    border-color: #007bff;
+    background: #eef6ff;
+}
+
+.new-service-container .drop-area input[type="file"] {
+    display: none;
+}
+
+.new-service-container #preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 1rem;
+}
+
+.new-service-container .thumb {
+    position: relative;
+}
+
+.new-service-container .thumb img {
+    height: 100px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.new-service-container .remove-btn {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: #ff4d4f;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.new-service-container .form-actions {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.new-service-container .form-actions button {
+    padding: 0.8rem 2rem;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.new-service-container .form-actions button:hover {
+    background: #0056b3;
+}

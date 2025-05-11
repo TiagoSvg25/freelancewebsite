@@ -30,7 +30,7 @@ require_once "database/db.php";
                     <li><a href="messages.php">Messages</a></li>
                     <li class="profile-dropdown">
                         <div class="profile-icon">
-                            <img src="<?php echo htmlspecialchars($_SESSION['profileImage'] ?? 'images/default_user.png'); ?>" alt="Avatar">
+                            <img src="<?php echo htmlspecialchars($_SESSION['profileImage'] ?? 'images/default_user.jpg'); ?>" alt="Avatar">
                             <span><?php echo htmlspecialchars($_SESSION['username']); ?></span>
                         </div>
                         <ul class="dropdown-menu">
