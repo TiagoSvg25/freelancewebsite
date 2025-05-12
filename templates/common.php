@@ -16,7 +16,7 @@ require_once(__DIR__ . '/../model/authenticationClass.php');
     <body>
 <?php } ?>
 
-<?php function drawTopBar(string $status) { ?>
+<?php function drawTopBar($status) { ?>
     <header id="TopBar">
         <h1><a href="../pages/homepage.php">FreeLance</a></h1>
         <form action="search.php" method="get" role="search">
@@ -35,7 +35,7 @@ require_once(__DIR__ . '/../model/authenticationClass.php');
     <li><a class="register" href="#" onclick="openAuthPopup('register')">Join Now</a></li>
 <?php } ?>
 
-<?php function drawLogoutForm(string $status) { ?>
+<?php function drawLogoutForm($status) { ?>
     <?php if ($status == 'seller') {?>
     <li>
         <a href="service.php">

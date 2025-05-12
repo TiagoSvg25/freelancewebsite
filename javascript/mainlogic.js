@@ -1,10 +1,10 @@
-import {showAuthForm} from 'authPopup.js';
-
 
 function handleClickedCategory(categoryName, isLoggedIn) {
     if (isLoggedIn) {
-        window.location.href = `filter.php?category=${encodeURIComponent(categoryName)}`;
+        window.location.href = `../pages/filter.php?category=${encodeURIComponent(categoryName)}`;
     } else {
-        showAuthForm();
+        openAuthPopup('login');
     }
 }
+
+window.handleClickedCategory = handleClickedCategory;

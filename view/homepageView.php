@@ -8,12 +8,12 @@
         <h2>Popular Categories</h2>
         <ul id="category">
             <?php foreach ($categories as $category): ?>
-            <li>
-              <a href="#" class="link-categories" onclick="handleClickedCategory(<?php echo htmlspecialchars($category['name']); ?>, <?php echo $logged; ?>)">
+            <a href="#" class="link-categories" onclick="handleClickedCategory('<?php echo htmlspecialchars($category['name']); ?>', <?php echo $logged ? 'true' : 'false'; ?>)">
+              <li>
                 <img src="../icons/techicon.png" alt="icon_tech" width="35">
                 <?php echo htmlspecialchars($category['name']); ?>
-              </a>
-            </li>
+              </li>  
+            </a>
             <?php endforeach ?>
         </ul>
     </nav>
@@ -54,7 +54,7 @@
 
 <?php function drawCommunity() { ?>
   <section id="freelance">
-      <img src="icons/image1.jpg" alt="Community">
+      <img src="../icons/image1.jpg" alt="Community">
       <aside class="cta-content">
           <h2>ty?</h2>
           <p>Check out all the available services—and if you've got skills to offer, why not become a freelancer?</p>
@@ -63,7 +63,7 @@
   </section>
   </main>
   <script src="../javascript/authPopup.js"></script>
-  <script src="../js/main.js" defer></script>
+  <script src="../javascript/mainlogic.js"></script>
 <?php } ?>
 
 

@@ -13,6 +13,8 @@ function showAuthForm(form) {
     document.getElementById(form + 'Form').classList.add('active');
 }
 
+window.showAuthForm = showAuthForm;
+
 document.addEventListener('DOMContentLoaded', () => {
     const popup = document.getElementById('authPopup');
     if (popup) {
