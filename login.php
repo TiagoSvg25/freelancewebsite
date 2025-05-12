@@ -17,6 +17,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if ($user && password_verify($password, $user['passwordHash'])) {
         $_SESSION['user_id'] = $user['id'];
         $_SESSION['username'] = $user['username'];
+        $_SESSION['profileImage'] = $user['profileImage'] ?: 'images/default_user.jpg';
+        $_SESSION['userStatus'] = $user['userStatus'];
+        $_SESSION['name'] = $user['name'];
+        $_SESSION['email'] = $user['email'];
         header('Location: homepage.php');
         exit;
     } else {

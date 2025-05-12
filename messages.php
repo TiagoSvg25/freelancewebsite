@@ -2,6 +2,7 @@
 // messages.php
 session_start();
 require_once "database/db.php";
+require_once "header_functions.php"; // Include our header functions
 
 // Check if user is logged in
 if (!isset($_SESSION['user_id'])) {
@@ -10,6 +11,27 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 $user_id = $_SESSION['user_id'];
+
+// Check if contact_id is provided in URL (for direct messaging a seller)
+$contact_id = isset($_GET['contact_id']) ? (int)$_GET['contact_id'] : null;
+
+// If contact_id is provided, fetch their information
+$contact_info = null;
+if ($contact_id) {
+    try {
+        $stmt = $pdo->prepare("SELECT id, username, profileImage FROM User WHERE id = :contact_id");
+        $stmt->execute(['contact_id' => $contact_id]);
+        $contact_info = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        // If contact doesn't exist, unset contact_id
+        if (!$contact_info) {
+            $contact_id = null;
+        }
+    } catch (PDOException $e) {
+        // Silently fail and set contact_id to null
+        $contact_id = null;
+    }
+}
 
 // Fetch conversations (group by user1 and user2, get the latest message for each conversation)
 $conversations = [];
@@ -42,43 +64,15 @@ try {
     echo "Error fetching conversations: " . $e->getMessage();
     exit;
 }
+
+// Start output with the page header (title and CSS)
+echo renderPageHeader('Messages - FreeLance', ['css/style.css']);
 ?>
-
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Messages - FreeLance</title>
-    <link rel="icon" href="images/Captura de ecrã 2025-04-16 174318.png">
-    <link rel="stylesheet" href="css/style.css">
-</head>
 
 <body>
     <div class="messages-wrapper">
 
-        <header id="TopBar" class="pad-lg">
-            <h1>FreeLance</h1>
-            <form action="search.php" method="get" role="search">
-                <input class="searchbar rounded" type="search" name="search" placeholder="Search…">
-            </form>
-            <nav class="user-nav">
-                <ul id="user-controls">
-                    <li><a href="messages.php">Messages</a></li>
-                    <li class="profile-dropdown">
-                        <div class="profile-icon">
-                            <img src="<?php echo htmlspecialchars($_SESSION['profileImage'] ?? 'images/default_user.jpg'); ?>" alt="Avatar">
-                            <span><?php echo htmlspecialchars($_SESSION['username']); ?></span>
-                        </div>
-                        <ul class="dropdown-menu shadow rounded">
-                            <li><a href="profile.php" class="transition pad-md">Profile</a></li>
-                            <li><a href="logout.php" class="logout transition pad-md">Logout</a></li>
-                        </ul>
-                    </li>
-                </ul>
-            </nav>
-        </header>
+        <?php echo renderTopBar(true, ['pad-lg']); ?>
 
         <!-- Messages Section -->
         <main class="messages-container">
@@ -86,9 +80,27 @@ try {
             <aside class="conversation-sidebar shadow rounded pad-md">
                 <h2 class="messages-header">All Messages</h2>
                 <ul class="conversation-list">
-                    <?php if (empty($conversations)): ?>
+                    <?php if (empty($conversations) && !$contact_info): ?>
                         <li class="no-conversations">No conversations yet.</li>
                     <?php else: ?>
+                        <?php if ($contact_info && !in_array($contact_id, array_column($conversations, 'other_user_id'))): ?>
+                            <!-- Add new contact if they're not in our existing conversations -->
+                            <li class="conversation-item transition new-contact active"
+                                data-conversation-id="new"
+                                data-other-user-id="<?php echo $contact_info['id']; ?>">
+                                <div class="conversation-avatar">
+                                    <img src="<?php echo htmlspecialchars($contact_info['profileImage'] ?? 'images/default_user.png'); ?>" alt="Avatar">
+                                </div>
+                                <div class="conversation-details">
+                                    <div class="conversation-header">
+                                        <span class="username"><?php echo htmlspecialchars($contact_info['username']); ?></span>
+                                        <span class="time">New</span>
+                                    </div>
+                                    <p class="message-preview">New conversation</p>
+                                </div>
+                            </li>
+                        <?php endif; ?>
+
                         <?php foreach ($conversations as $conv): ?>
                             <?php
                             // Determine if the logged-in user is the sender
@@ -99,8 +111,12 @@ try {
                             // Calculate time difference
                             $time_diff = time() - strtotime($conv['timeStamp']);
                             $time_display = $time_diff < 3600 ? round($time_diff / 60) . 'm' : round($time_diff / 3600) . 'h';
+                            // Check if this conversation should be active (when contact_id is provided)
+                            $is_active = ($contact_id && $conv['other_user_id'] == $contact_id) ? 'active' : '';
                             ?>
-                            <li class="conversation-item transition" data-conversation-id="<?php echo $conv['id']; ?>" data-other-user-id="<?php echo $conv['other_user_id']; ?>">
+                            <li class="conversation-item transition <?php echo $is_active; ?>"
+                                data-conversation-id="<?php echo $conv['id']; ?>"
+                                data-other-user-id="<?php echo $conv['other_user_id']; ?>">
                                 <div class="conversation-avatar">
                                     <img src="<?php echo htmlspecialchars($conv['profileImage'] ?? 'images/default_user.png'); ?>" alt="Avatar">
                                     <span class="online-status"></span>
@@ -159,6 +175,20 @@ try {
             let lastDisplayedId = 0; // atualiza sempre que inserimos algo
             let isPolling = false;
 
+            // Auto-load contact from URL if provided
+            <?php if ($contact_id && $contact_info): ?>
+                currentOtherId = <?php echo $contact_id; ?>;
+                chatWith.textContent = '<?php echo addslashes($contact_info['username']); ?>';
+                placeholder.style.display = 'none';
+                chatBox.style.display = 'flex';
+                messagesList.innerHTML = '<p class="text-center">Start a conversation with <?php echo addslashes($contact_info['username']); ?>...</p>';
+
+                // If this is an existing contact, load their conversation
+                const existingContact = document.querySelector(`.conversation-item[data-other-user-id="<?php echo $contact_id; ?>"]`);
+                if (existingContact && !existingContact.classList.contains('new-contact')) {
+                    loadConversation(existingContact);
+                }
+            <?php endif; ?>
 
             /* =========================
              *  HELPERS
@@ -171,7 +201,6 @@ try {
                 });
             }
 
-
             function msgHTML(m) {
                 const who = (m.sender == <?php echo $user_id; ?>) ? 'sent' : 'received';
                 const sanitized = m.text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -181,7 +210,6 @@ try {
       <span class="timestamp">${fmtTime(m.timeStamp)}</span>
     </div>`;
             }
-
 
             function scrollToBottom() {
                 setTimeout(() => {
@@ -193,6 +221,11 @@ try {
              *  LOAD FULL CONVERSATION
              * ========================= */
             async function loadConversation(item) {
+                // Don't reload if it's a new contact that's already active
+                if (item.classList.contains('new-contact') && item.classList.contains('active')) {
+                    return;
+                }
+
                 // UI state
                 currentOtherId = item.dataset.otherUserId;
                 chatWith.textContent = item.querySelector('.username').textContent;
@@ -205,7 +238,15 @@ try {
                     .forEach(el => el.classList.remove('active'));
                 item.classList.add('active');
 
-                /* fetch */
+                // If it's a new contact with no messages yet
+                if (item.classList.contains('new-contact') || item.dataset.conversationId === 'new') {
+                    messagesList.innerHTML = `<p style="text-align:center">Start a conversation with ${chatWith.textContent}...</p>`;
+                    lastServerId = 0;
+                    lastDisplayedId = 0;
+                    return;
+                }
+
+                /* fetch existing conversation */
                 try {
                     const res = await fetch(`messages_api.php?action=fetch&other_id=${currentOtherId}`);
                     const data = await res.json();
@@ -227,18 +268,6 @@ try {
             /* =========================
              *  POLLING FOR NEW MESSAGES
              * ========================= */
-
-            function msgHTML(m) {
-                // agora inclui data-id
-                const who = (m.sender == <?php echo $user_id; ?>) ? 'sent' : 'received';
-                const sanitized = m.text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-                return `
-      <div class="message ${who}" data-id="${m.id}">
-        <p>${sanitized}</p>
-        <span class="timestamp">${fmtTime(m.timeStamp)}</span>
-      </div>`;
-            }
-
             async function pollNew() {
                 if (!currentOtherId || isPolling) return;
                 isPolling = true;
@@ -270,7 +299,6 @@ try {
             }
             setInterval(pollNew, 2000);
 
-
             async function sendMessage() {
                 const text = msgInput.value.trim();
                 if (!text || !currentOtherId) return;
@@ -291,22 +319,26 @@ try {
                     if (!res.ok) throw new Error('send failed');
                     const r = await res.json(); // { ok:1, id:…, timeStamp:… }
 
-                    // só atualiza a preview da sidebar
+                    // Handle first message in a new conversation
+                    const newContact = document.querySelector(`.conversation-item.new-contact[data-other-user-id="${currentOtherId}"]`);
+                    if (newContact) {
+                        newContact.classList.remove('new-contact');
+                        newContact.dataset.conversationId = r.id;
+                    }
+
+                    // Update sidebar preview
                     refreshSidebarPreview(currentOtherId, {
                         sender: <?php echo $user_id; ?>,
                         text: text,
                         timeStamp: r.timeStamp
                     });
-                    ~
 
-                    pollNew(); // atualiza a conversa ativa
-                    // **não** inserir nada no chat aqui e **não** tocar no lastServerId
+                    // This will pick up our message from the server
+                    pollNew();
                 } catch (e) {
                     console.error(e);
                 }
             }
-
-
 
             function refreshSidebarPreview(otherId, msg) {
                 const row = document.querySelector(
@@ -344,9 +376,9 @@ try {
                 this.style.height = Math.min(this.scrollHeight, 150) + 'px';
             });
         </script>
-
-
     </div>
+
+    <?php echo renderFooter(); ?>
 </body>
 
 </html>

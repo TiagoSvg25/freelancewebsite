@@ -29,6 +29,13 @@ try {
         $other = (int) ($_GET['other_id'] ?? 0);
         if (!$other) throw new Exception('missing other_id');
 
+        // Verify the other user exists
+        $stmt = $pdo->prepare("SELECT id FROM User WHERE id = :other_id");
+        $stmt->execute(['other_id' => $other]);
+        if (!$stmt->fetch()) {
+            throw new Exception('user not found');
+        }
+
         $stmt = $pdo->prepare(
             "SELECT id, sender, text, timeStamp
                FROM Messages
@@ -83,6 +90,13 @@ try {
         $other = (int) ($_POST['other_id'] ?? 0);
         $text  = trim($_POST['text'] ?? '');
         if (!$other || $text === '') throw new Exception('bad data');
+
+        // Verify the other user exists
+        $stmt = $pdo->prepare("SELECT id FROM User WHERE id = :other_id");
+        $stmt->execute(['other_id' => $other]);
+        if (!$stmt->fetch()) {
+            throw new Exception('recipient user not found');
+        }
 
         $stmt = $pdo->prepare(
             "INSERT INTO Messages (sender, receiver, text)

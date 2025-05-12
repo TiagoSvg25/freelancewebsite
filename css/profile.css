@@ -312,15 +312,16 @@ input:checked+.slider:before {
     margin-bottom: 1rem;
     font-size: 0.95rem;
     line-height: 1.4;
-    height: 60px;
-    /* Limits to approx 3 lines */
+    /* Remove fixed height and let content determine height */
+    max-height: none;
+    /* Still use text ellipsis but with a more natural height */
     overflow: hidden;
     text-overflow: ellipsis;
     display: -webkit-box;
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
     -webkit-box-orient: vertical;
 }
-
 .service-meta {
     display: flex;
     justify-content: space-between;
