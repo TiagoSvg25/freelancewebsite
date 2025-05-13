@@ -17,14 +17,13 @@
                 (:seller, :title, :description, :price, :category, :deliverTime)
                 "
             );
-            $stmt->execute([
-                'seller' => $sellerId,
-                'title' => $title,
-                'description' => $description,
-                'price' => $price,
-                'category' => $categoryId,
-                'deliverTime' => $deliverTime
-            ]);
+            $stmt->execute([$sellerId,$title,$description,$price,$categoryId,$deliverTime]);
+        }
+
+        public function getServicebyCategory(int $categoryID){
+            $st = $this->database->prepare('SELECT * FROM Service WHERE category = :categoryId');
+            $st->execute();
+            return $st->fetchAll();
         }
     }
 

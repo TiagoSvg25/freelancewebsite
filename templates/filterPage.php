@@ -3,11 +3,13 @@
         <head>
             <title>FilterPage</title>
         </head>
-        <main>
+        <body>
+            <main>
             <header>
                 <h1><?php echo htmlspecialchars($categoryName)?></h1>
             </header>
-        </main>
-    </html>
-    <h1></h1>
+<?php } ?>
+
+<?php function drawService($categoryName) { ?>
+    
 <?php } ?>
