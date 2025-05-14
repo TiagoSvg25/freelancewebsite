@@ -251,7 +251,7 @@ if ($userStatus === 'seller') {
                                     <h3><?php echo htmlspecialchars($service['title']); ?></h3>
                                     <p class="service-description"><?php echo htmlspecialchars($service['description']); ?></p>
                                     <div class="service-meta">
-                                        <p class="price">$<?php echo htmlspecialchars(number_format($service['price'], 2)); ?></p>
+                                        <p class="price"><?php echo htmlspecialchars(number_format($service['price'], 2)); ?>€</p>
                                         <p class="rating">
                                             <?php echo $service['average_rating'] ? number_format($service['average_rating'], 1) . ' ★' : 'Not rated'; ?>
                                             (<?php echo $service['order_count']; ?> orders)

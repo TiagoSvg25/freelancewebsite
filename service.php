@@ -150,7 +150,7 @@ echo renderTopBar();
                 </div>
 
                 <div class="price-info">
-                    <span class="price">$<?php echo number_format($service['price'], 2); ?></span>
+                    <span class="price"><?php echo number_format($service['price'], 2); ?>€</span>
                     <?php if ($service['deliverTime']): ?>
                         <span class="delivery-time"><?php echo $service['deliverTime']; ?> days delivery</span>
                     <?php endif; ?>
@@ -211,7 +211,7 @@ echo renderTopBar();
                         </div>
                         <div class="related-service-details">
                             <h3 class="related-title"><?php echo htmlspecialchars($relatedService['title']); ?></h3>
-                            <span class="related-price">$<?php echo number_format($relatedService['price'], 2); ?></span>
+                            <span class="related-price"><?php echo number_format($relatedService['price'], 2); ?>€</span>
                         </div>
                     </a>
                 <?php endforeach; ?>

@@ -404,6 +404,7 @@ nav h2 {
 
 .sellers-carousel,
 .services-carousel {
+    margin: 4em 0;
     display: flex;
     transition: transform 0.5s ease;
     gap: 20px;
@@ -574,6 +575,7 @@ nav h2 {
         height: 30px;
     }
 }
+
 /* ========== Community CTA ========== */
 #freelance {
     position: relative;
@@ -584,6 +586,7 @@ nav h2 {
     padding: 5em 2em;
     margin-top: 3em;
 }
+
 #freelance img {
     width: 100%;
     max-width: 65em;

@@ -76,7 +76,7 @@
                         echo     '<div class="service-content">';
                         echo       '<h3>' . htmlspecialchars(substr($r['title'], 0, 40)) . (strlen($r['title']) > 40 ? '...' : '') . '</h3>';
                         echo       '<p class="service-meta">';
-                        echo         '<span class="price">€' . htmlspecialchars(number_format($r['price'], 2)) . '</span>';
+                        echo         '<span class="price">' . htmlspecialchars(number_format($r['price'], 2)) . '€</span>';
                         echo         '<span class="rating">' . ($r['avg_rating'] ? number_format($r['avg_rating'], 1) . ' ★' : 'New') . '</span>';
                         echo       '</p>';
                         echo       '<p class="service-seller">By ' . htmlspecialchars($r['seller']) . '</p>';
