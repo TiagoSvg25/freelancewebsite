@@ -51,6 +51,9 @@ function renderTopBar($customClass = false, $classes = [])
 function renderAuthPopup()
 {
     ob_start(); // Start output buffering
+
+    // Get current page URL for redirect after login
+    $current_url = htmlspecialchars($_SERVER['REQUEST_URI']);
 ?>
     <div id="authPopup">
         <div class="popup-content">
@@ -59,6 +62,8 @@ function renderAuthPopup()
                 <form action="login.php" method="post">
                     <input type="text" name="username" placeholder="Username" required>
                     <input type="password" name="password" placeholder="Password" required>
+                    <!-- Add hidden field to store the current page URL -->
+                    <input type="hidden" name="redirect_url" value="<?php echo $current_url; ?>">
                     <button type="submit">Login</button>
                 </form>
                 <p>Don't have an account? <a href="#" onclick="showAuthForm('register')">Register here</a></p>
@@ -75,6 +80,8 @@ function renderAuthPopup()
                         <option value="client">Client</option>
                         <option value="seller">Seller</option>
                     </select>
+                    <!-- Add hidden field to store the current page URL for register form too -->
+                    <input type="hidden" name="redirect_url" value="<?php echo $current_url; ?>">
                     <button type="submit">Register</button>
                 </form>
                 <p>Already have an account? <a href="#" onclick="showAuthForm('login')">Login here</a></p>

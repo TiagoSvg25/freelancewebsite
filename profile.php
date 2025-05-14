@@ -71,11 +71,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_profile'])) {
         $targetFile = $uploadDir . $fileName;
 
         if (move_uploaded_file($_FILES['profile_image']['tmp_name'], $targetFile)) {
-            // Optionally, delete old profile image if it exists and is not the default
+            // Delete old profile image if it exists and is not the default
             if (!empty($user['profileImage']) && $user['profileImage'] !== 'images/default_user.jpg' && file_exists($user['profileImage'])) {
-                unlink($user['profileImage']);
+                @unlink($user['profileImage']);
             }
 
+            // Update the database with new image path
             $imageStmt = $pdo->prepare("UPDATE User SET profileImage = :image WHERE id = :id");
             $imageStmt->execute([
                 'image' => $targetFile,
@@ -474,9 +475,15 @@ if ($userStatus === 'seller') {
                     imagePreview.classList.remove('hidden');
                     uploadPlaceholder.classList.add('hidden');
 
-                    // Also update the main profile picture display in real-time if desired
+                    // Also update the main profile picture display in real-time
                     if (currentProfilePicDisplay) {
-                        // currentProfilePicDisplay.src = e.target.result; // Uncomment if you want this behavior
+                        currentProfilePicDisplay.src = e.target.result;
+                    }
+
+                    // Update the avatar in the top navigation bar
+                    const topBarAvatar = document.querySelector('.profile-dropdown .profile-icon img');
+                    if (topBarAvatar) {
+                        topBarAvatar.src = e.target.result;
                     }
                 }
                 reader.readAsDataURL(file);

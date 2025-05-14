@@ -10,6 +10,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $username = $_POST['username'];
     $password = $_POST['password'];
 
+    // Get the redirect URL from the form submission
+    $redirect_url = isset($_POST['redirect_url']) ? $_POST['redirect_url'] : 'index.php';
+
     $stmt = $pdo->prepare('SELECT * FROM User WHERE username = :username');
     $stmt->execute(['username' => $username]);
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -21,10 +24,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $_SESSION['userStatus'] = $user['userStatus'];
         $_SESSION['name'] = $user['name'];
         $_SESSION['email'] = $user['email'];
-        header('Location: homepage.php');
+
+        // Redirect to the page the user was on before login
+        header("Location: $redirect_url");
         exit;
     } else {
         echo 'Invalid username or password';
     }
 }
-?>
