@@ -9,8 +9,6 @@
     $authentication = Authentication::getInstance();
     $auth = $authentication->getUser();
     
-
-
     $status = 'client';
 
     if ($auth != null){

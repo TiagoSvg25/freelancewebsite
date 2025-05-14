@@ -40,3 +40,4 @@ $serviceList = $category->getServicebyCategory($categorie);
 
 // Renderizar a página
 drawTitle($categoryName);
+?>

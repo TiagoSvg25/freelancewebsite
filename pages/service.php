@@ -12,5 +12,5 @@
    drawTopBar($status);
    serviceInformation();
    drawFooter();
-
+   
 ?>

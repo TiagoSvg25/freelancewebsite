@@ -12,6 +12,9 @@ require_once(__DIR__ . '/../model/authenticationClass.php');
         <title>Freelance</title>
         <link rel="icon" href="images/Captura de ecrã 2025-04-16 174318.png">
         <link rel="stylesheet" href="../css/style.css">
+        <link rel="stylesheet" href="../css/profile.css">
+        <link rel="stylesheet" href="../css/newservice.css">
+        <link rel="stylesheet" href="../css/service.css">
     </head>
     <body>
 <?php } ?>
@@ -36,18 +39,10 @@ require_once(__DIR__ . '/../model/authenticationClass.php');
 <?php } ?>
 
 <?php function drawLogoutForm($status) { ?>
-    <?php if ($status == 'seller') {?>
-    <li>
-        <a href="service.php">
-            <img src="../icons/plusicon" width="25">  
-            Create new Service
-        </a> 
-    </li>
-    <?php } ?>
     <li><a href="messages.php">Messages</a></li>
     <li class="profile-dropdown">
         <div class="profile-icon">
-            <img src="<?php echo htmlspecialchars($_SESSION['profileImage'] ?? 'images/default_user.png'); ?>" alt="Avatar">
+            <img src="<?php echo htmlspecialchars($_SESSION['profileImage'] ?? '../images/default_user.jpg'); ?>" alt="Avatar">
             <span><?php echo htmlspecialchars($_SESSION['username']); ?></span>
         </div>
         <ul class="dropdown-menu">

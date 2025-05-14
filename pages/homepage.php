@@ -10,7 +10,7 @@
     require_once(__DIR__ . '/../controller/categoryController.php');
 
     drawHeader();         
-    drawTopBar($status,$category,$logged);         
+    drawTopBar($status);         
     drawNavCategories($categories,$logged);
     drawSellers();
     drawServices();
