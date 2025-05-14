@@ -8,13 +8,14 @@
     require_once(__DIR__ . '/../templates/common.php');
     require_once(__DIR__ . '/../view/serviceView.php');
     require_once(__DIR__ . '/../view/profileView.php');
+    require_once(__DIR__ . '/../controller/profileController.php');
 
     drawHeader();
     drawTopBar($status);
-    drawProfileHead();
-    drawEditForm();
-    drawServiceCard();
-    drawOrderStatus();
+    drawProfileHead($status,$user);
+    drawEditForm($user);
+    drawServiceCard($status,$services);
+    drawOrderStatus($status,$sellerOrders);
     drawFooter();
 
 ?>

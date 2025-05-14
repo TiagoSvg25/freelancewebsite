@@ -1,4 +1,4 @@
-<?php function drawProfileHead() { ?>
+<?php function drawProfileHead($status,$user) { ?>
 <main class="profile-container">
     <?php if (isset($_GET['updated']) && $_GET['updated'] === 'true'): ?>
         <div class="alert success">Profile updated successfully!</div>
@@ -10,28 +10,28 @@
 
     <div class="profile-header">
         <div class="profile-avatar">
-            <img src="<?php echo htmlspecialchars($user['profileImage'] ?? 'images/default_user.jpg'); ?>" alt="Profile Picture" id="currentProfilePicDisplay">
+            <img src="<?php echo htmlspecialchars($user->getProfileImage() ?? '../images/default_user.jpg'); ?>" alt="Profile Picture" id="currentProfilePicDisplay">
         </div>
         <div class="profile-info">
-            <h1><?php echo htmlspecialchars($user['name']); ?></h1>
-            <p class="username">@<?php echo htmlspecialchars($user['username']); ?></p>
+            <h1><?php echo htmlspecialchars($user->getName()); ?></h1>
+            <p class="username">@<?php echo htmlspecialchars($user->getUsername()); ?></p>
 
             <div class="user-status-container">
-                <form action="profile.php" method="post" id="statusToggleForm">
+                <form action="../controller/profileController.php" method="post" id="statusToggleForm">
                     <div class="status-toggle">
-                        <span class="status-label <?php echo $userStatus === 'client' ? 'active' : ''; ?>">Client</span>
+                        <span class="status-label <?php echo $status === 'client' ? 'active' : ''; ?>">Client</span>
                         <label class="switch">
-                            <input type="hidden" name="toggle_status" id="toggle_status_value" value="<?php echo $userStatus; ?>">
-                            <input type="checkbox" id="statusToggleCheckbox" <?php echo $userStatus === 'seller' ? 'checked' : ''; ?>>
+                            <input type="hidden" name="toggle_status" id="toggle_status_value" value="<?php echo $status; ?>">
+                            <input type="checkbox" id="statusToggleCheckbox" <?php echo $status === 'seller' ? 'checked' : ''; ?>>
                             <span class="slider round"></span>
                         </label>
-                        <span class="status-label <?php echo $userStatus === 'seller' ? 'active' : ''; ?>">Seller</span>
+                        <span class="status-label <?php echo $status === 'seller' ? 'active' : ''; ?>">Seller</span>
                     </div>
                     <button type="submit" name="toggle_status_submit" id="toggleSubmitBtn" style="display:none;">Update Status</button>
                 </form>
             </div>
 
-            <p class="user-country"><?php echo htmlspecialchars($user['country'] ?? 'No country specified'); ?></p>
+            <p class="user-country"><?php echo htmlspecialchars($user->getCountry() ?? 'No country specified'); ?></p>
             <button id="editProfileBtn" class="edit-btn main-edit-btn">Edit Profile</button>
         </div>
     </div>
@@ -39,29 +39,29 @@
 
 
 
-<?php function drawEditform() { ?>
+<?php function drawEditform($user) { ?>
     <section id="editProfileForm" class="edit-profile-form hidden">
         <h2>Edit Profile</h2>
-        <form action="profile.php" method="post" enctype="multipart/form-data">
+        <form action="../controller/profileController.php" method="post" enctype="multipart/form-data">
             <div class="form-group">
                 <label for="name">Name</label>
-                <input type="text" id="name" name="name" value="<?php echo htmlspecialchars($user['name']); ?>">
+                <input type="text" id="name" name="name" value="<?php echo htmlspecialchars($user->getName()); ?>">
             </div>
             <div class="form-group">
                 <label for="username">Username</label>
-                <input type="text" id="username" name="username" value="<?php echo htmlspecialchars($user['username']); ?>">
+                <input type="text" id="username" name="username" value="<?php echo htmlspecialchars($user->getUsername()); ?>">
             </div>
             <div class="form-group">
                 <label for="email">Email</label>
-                <input type="email" id="email" name="email" value="<?php echo htmlspecialchars($user['email']); ?>">
+                <input type="email" id="email" name="email" value="<?php echo htmlspecialchars($user->getEmail()); ?>">
             </div>
             <div class="form-group">
                 <label for="country">Country</label>
-                <input type="text" id="country" name="country" value="<?php echo htmlspecialchars($user['country'] ?? ''); ?>">
+                <input type="text" id="country" name="country" value="<?php echo htmlspecialchars($user->getCountry() ?? ''); ?>">
             </div>
             <div class="form-group">
                 <label for="phoneNumber">Phone Number</label>
-                <input type="text" id="phoneNumber" name="phoneNumber" value="<?php echo htmlspecialchars($user['phoneNumber'] ?? ''); ?>">
+                <input type="text" id="phoneNumber" name="phoneNumber" value="<?php echo htmlspecialchars($user->getPhoneNumber() ?? ''); ?>">
             </div>
 
             <div class="form-group">
@@ -86,9 +86,9 @@
 <?php } ?>
 
 <?php 
-function drawServiceCard() { ?>
+function drawServiceCard($status,$services) { ?>
 <div class="profile-content">
-    <?php if ($userStatus === 'seller'): ?>
+    <?php if ($status === 'seller'): ?>
         <section class="services-section">
             <div class="section-header">
                 <h2>My Services</h2>
@@ -141,10 +141,10 @@ function drawServiceCard() { ?>
 ?>
 
 <?php
-function drawOrderStatus() { ?>
+function drawOrderStatus($status,$sellerOrders) { ?>
     <div class="orders-content">
 
-        <?php if ($userStatus === 'seller'): ?>
+        <?php if ($status === 'seller'): ?>
             <section class="orders-section">
                 <h2>Unfinished Orders</h2>
                 <?php if (empty($sellerOrders)): ?>
@@ -185,7 +185,7 @@ function drawOrderStatus() { ?>
             </section>
         <?php endif; ?>
 
-        <?php if ($userStatus === 'client'): ?>
+        <?php if ($status === 'client'): ?>
             <section class="orders-section">
                 <h2>My Orders</h2>
                 <?php if (empty($orders)): ?>
@@ -228,6 +228,9 @@ function drawOrderStatus() { ?>
             </section>
         <?php endif; ?>
     </div>
+    </main>
+    <script src="../js/profile.js"></script>
+</body>
 <?php 
 }
 ?>
