@@ -16,6 +16,55 @@ body {
     color: #333;
 }
 
+/* ========== Global styles ========== */
+/* Improve section spacing and headers */
+main>section {
+    margin: 4em auto;
+    max-width: 1200px;
+    padding: 0 2em;
+}
+
+main>section>h2 {
+    text-align: center;
+    font-size: 2em;
+    margin-bottom: 1.5em;
+    color: #291a83;
+    position: relative;
+}
+
+main>section>h2:after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: #291a83;
+    border-radius: 2px;
+}
+
+/* Better responsive behavior */
+@media (max-width: 768px) {
+    #services .service-card {
+        flex-direction: column;
+    }
+
+    #services .service-image {
+        width: 100%;
+    }
+
+    #sellers article {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+    }
+}
+
+
 /* links & buttons */
 a,
 button {
@@ -145,8 +194,7 @@ nav.user-nav a:hover {
 /* ========== Categories nav ========== */
 nav[aria-label="Popular Categories"] {
     background: #fff;
-    padding: 2em 3em;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    padding: 2em 5%;
 }
 
 nav .promo {
@@ -166,25 +214,25 @@ nav h2 {
 }
 
 #category {
-    margin: 1em 0 0;
-    padding: 0;
-    list-style: none;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.7em;
+    gap: 1em;
+    justify-content: center;
 }
 
 #category li {
-    background: #291a83;
-    color: #fff;
-    padding: 0.5em 1em;
+    padding: 0;
     border-radius: 20px;
-    font-size: 0.95em;
-    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.2s;
 }
 
 #category li:hover {
-    background: #4536a6;
+    transform: translateY(-3px);
+}
+
+#category li a {
+    padding: 0.5em 1.2em;
 }
 
 /* ========== Sellers ========== */
@@ -209,6 +257,24 @@ nav h2 {
     width: 100%;
     border-radius: 0.5em;
     object-fit: cover;
+}
+
+#sellers .sellers-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2em;
+    justify-content: center;
+}
+
+#sellers article a {
+    color: inherit;
+    text-decoration: none;
+    display: block;
+    transition: transform 0.2s;
+}
+
+#sellers article a:hover {
+    transform: translateY(-5px);
 }
 
 .name {
@@ -244,6 +310,270 @@ nav h2 {
     border-radius: 0.5em;
 }
 
+#services .services-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+#services article {
+    transition: transform 0.2s;
+}
+
+#services article:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.12);
+}
+
+.service-card {
+    display: flex;
+    text-decoration: none;
+    color: inherit;
+}
+
+.service-image {
+    width: 30%;
+    min-width: 200px;
+}
+
+.service-image img {
+    height: 100%;
+    object-fit: cover;
+}
+
+.service-content {
+    padding: 1em 1.5em;
+    flex: 1;
+}
+
+.service-meta {
+    display: flex;
+    justify-content: space-between;
+    margin: 1em 0;
+}
+
+.price {
+    font-weight: bold;
+    color: #291a83;
+    font-size: 1.2em;
+}
+
+.service-seller {
+    font-style: italic;
+    font-size: 0.9em;
+    margin-top: 0.5em;
+}
+
+.view-all-container {
+    text-align: center;
+    margin-top: 2em;
+}
+
+.view-all-btn {
+    background: #291a83;
+    color: white;
+    padding: 0.8em 2em;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.view-all-btn:hover {
+    background: #4536a6;
+}
+
+
+/* =============== Carrousels ================ */
+
+/* Carousel base styles */
+.carousel-container {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 40px;
+    /* Make room for navigation buttons */
+}
+
+.carousel-wrapper {
+    width: 100%;
+    overflow: hidden;
+}
+
+.sellers-carousel,
+.services-carousel {
+    display: flex;
+    transition: transform 0.5s ease;
+    gap: 20px;
+}
+
+.carousel-item {
+    flex: 0 0 250px;
+    /* Fixed width for consistent sizing */
+    min-width: 250px;
+    height: 330px;
+    /* Fixed height for consistency */
+    margin: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.carousel-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.carousel-item a {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Navigation buttons */
+.carousel-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    background: #291a83;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    border: none;
+    font-size: 16px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    transition: background 0.3s;
+}
+
+.carousel-nav:hover {
+    background: #4536a6;
+}
+
+.prev-btn {
+    left: 0;
+}
+
+.next-btn {
+    right: 0;
+}
+
+/* Styling specifically for sellers carousel */
+#sellers .carousel-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+#sellers .carousel-item .name,
+#sellers .carousel-item .job {
+    padding: 0 15px;
+    text-align: center;
+}
+
+#sellers .carousel-item .name {
+    margin-top: 15px;
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+#sellers .carousel-item .job {
+    color: #666;
+    font-size: 0.9em;
+}
+
+/* Styling specifically for services carousel */
+#services .carousel-item .service-image {
+    width: 100%;
+    height: 160px;
+}
+
+#services .carousel-item .service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#services .carousel-item .service-content {
+    padding: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+#services .carousel-item h3 {
+    font-size: 1em;
+    margin: 0 0 10px;
+    line-height: 1.3;
+    height: 2.6em;
+    overflow: hidden;
+}
+
+#services .carousel-item .service-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f0;
+}
+
+#services .carousel-item .price {
+    font-weight: bold;
+    color: #291a83;
+}
+
+#services .carousel-item .rating {
+    color: #e6b800;
+}
+
+#services .carousel-item .service-seller {
+    font-size: 0.85em;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+    .carousel-item {
+        flex: 0 0 220px;
+        min-width: 220px;
+    }
+}
+
+@media (max-width: 768px) {
+    .carousel-item {
+        flex: 0 0 200px;
+        min-width: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .carousel-container {
+        padding: 0 30px;
+    }
+
+    .carousel-item {
+        flex: 0 0 180px;
+        min-width: 180px;
+        height: 300px;
+    }
+
+    .carousel-nav {
+        width: 30px;
+        height: 30px;
+    }
+}
 /* ========== Community CTA ========== */
 #freelance {
     position: relative;
@@ -251,10 +581,9 @@ nav h2 {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 4em 2em;
-    margin-top: 2em;
+    padding: 5em 2em;
+    margin-top: 3em;
 }
-
 #freelance img {
     width: 100%;
     max-width: 65em;
@@ -283,6 +612,90 @@ nav h2 {
 
 .cta-content button:hover {
     background: #0056b3;
+}
+
+#freelance {
+    position: relative;
+    background: #eceeff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5em 2em;
+    margin-top: 3em;
+}
+
+.cta-background img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.7;
+    z-index: 0;
+}
+
+.cta-content {
+    position: relative;
+    background: rgba(30, 30, 47, 0.9);
+    color: #fff;
+    padding: 2.5em;
+    border-radius: 1em;
+    text-align: center;
+    max-width: 30em;
+    z-index: 1;
+}
+
+.cta-content h2 {
+    font-size: 2.2em;
+    margin-bottom: 0.5em;
+}
+
+.cta-content p {
+    margin-bottom: 1.5em;
+    font-size: 1.1em;
+    line-height: 1.5;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1em;
+    justify-content: center;
+}
+
+.cta-primary,
+.cta-secondary {
+    padding: 0.9em 2em;
+    font-size: 1.1em;
+    border-radius: 0.5em;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.3s;
+}
+
+.cta-primary {
+    background: #007bff;
+    color: #fff;
+}
+
+.cta-secondary {
+    background: transparent;
+    color: #fff;
+    border: 2px solid #fff;
+}
+
+.cta-primary:hover,
+.cta-secondary:hover {
+    transform: translateY(-3px);
+}
+
+.cta-primary:hover {
+    background: #0056b3;
+}
+
+.cta-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
 }
 
 /* ========== Popup ========== */

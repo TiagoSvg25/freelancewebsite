@@ -122,30 +122,26 @@ function renderAuthPopup()
  * @param array $additionalJs Additional JavaScript files to include
  * @return string HTML content for the page header
  */
-function renderPageHeader($pageTitle = 'Freelance', $additionalCss = [], $additionalJs = [])
+function renderPageHeader($title = "Freelance Platform", $additionalCss = [])
 {
-    ob_start(); // Start output buffering
-?>
-    <!DOCTYPE html>
-    <html lang="en">
+    $cssLinks = '';
+    if (!empty($additionalCss)) {
+        foreach ($additionalCss as $css) {
+            $cssLinks .= '<link rel="stylesheet" href="' . htmlspecialchars($css) . '">';
+        }
+    }
 
+    return '<!DOCTYPE html>
+    <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width,initial-scale=1.0">
-        <title><?php echo htmlspecialchars($pageTitle); ?></title>
-        <link rel="icon" href="images/Captura de ecrã 2025-04-16 174318.png">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>' . htmlspecialchars($title) . '</title>
         <link rel="stylesheet" href="css/style.css">
-        <?php foreach ($additionalCss as $css): ?>
-            <link rel="stylesheet" href="<?php echo htmlspecialchars($css); ?>">
-        <?php endforeach; ?>
-        <?php foreach ($additionalJs as $js): ?>
-            <script src="<?php echo htmlspecialchars($js); ?>"></script>
-        <?php endforeach; ?>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        ' . $cssLinks . '
     </head>
-
-    <body>
-    <?php
-    return ob_get_clean(); // Return the buffered content and clean the buffer
+    <body>';
 }
 
 /**
