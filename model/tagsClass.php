@@ -24,6 +24,17 @@
                 $tagStmt->execute(['service' => $serviceId, 'tag' => intval($tagId)]);
             }
         }
+        public function getTagsService(int $serviceId){
+            $tagsStmt = $this->database->prepare("
+                SELECT t.name 
+                FROM ServiceTags st
+                JOIN Tags t ON st.tag = t.id
+                WHERE st.service = :id
+            ");
+            $tagsStmt->execute(['id' => $serviceId]);
+            $tags = $tagsStmt->fetchAll(PDO::FETCH_COLUMN);
+            return $tags;
+        }
     }
 
 

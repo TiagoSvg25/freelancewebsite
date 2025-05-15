@@ -7,7 +7,7 @@
             $this->database = $db;
         }
 
-        public function uploadServiceImages(int $serviceId, array $files): bool {
+        public function uploadServiceImages(int $serviceId, array $files){
             $uploadDir = __DIR__ . '/../uploads/services/';
 
             // Cria o diretório se não existir
@@ -44,6 +44,13 @@
                 error_log("Erro ao fazer upload das imagens: " . $e->getMessage());
                 return false;
             }
+        }
+
+        public function getServiceImages(int $serviceId){
+            $imgStmt = $this->database->prepare("SELECT image FROM ServiceImages WHERE service = :id");
+            $imgStmt->execute(['id' => $serviceId]);
+            $images = $imgStmt->fetchAll(PDO::FETCH_COLUMN);
+            return $images;
         }
     }
 

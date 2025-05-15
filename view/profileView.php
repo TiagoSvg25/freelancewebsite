@@ -100,7 +100,7 @@ function drawServiceCard($status,$services,$db) { ?>
                 <div class="service-cards">
                     <?php foreach ($services as $service): ?>
                         <div class="service-card">
-                            <a href="service.php?id=<?php echo $service['id']; ?>" class="service-card-link" aria-label="View <?php echo htmlspecialchars($service['title']); ?>"></a>
+                            <a href="../pages/service.php?id=<?php echo $service['id']; ?>" class="service-card-link" aria-label="View <?php echo htmlspecialchars($service['title']); ?>"></a>
                             
                             <?php
                             $imgStmt = $db->prepare('SELECT image FROM ServiceImages WHERE service=:svc LIMIT 1');

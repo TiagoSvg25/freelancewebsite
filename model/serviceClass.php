@@ -82,6 +82,41 @@
             $sellerOrders = $sellerOrdersStmt->fetchAll(PDO::FETCH_ASSOC);
             return $sellerOrders;
         }
+        public function getServiceDetails(int $serviceId){
+            // Fetch service details
+            $stmt = $this->database->prepare("
+                SELECT s.*, u.id as seller_id, u.name as seller_name, u.username as seller_username, 
+                    u.profileImage as seller_image, c.name as category_name,
+                    AVG(o.rating) as average_rating, COUNT(o.id) as total_orders
+                FROM Service s
+                JOIN User u ON s.seller = u.id
+                LEFT JOIN Categories c ON s.category = c.id
+                LEFT JOIN ServiceOrder o ON s.id = o.service
+                WHERE s.id = :id
+                GROUP BY s.id
+            ");
+            $stmt->execute(['id' => $serviceId]);
+            $service = $stmt->fetch(PDO::FETCH_ASSOC);
+            return $service;
+        }
+
+        public function recommendServices(int $serviceId, string $category){
+            $relatedStmt = $this->database->prepare("
+                SELECT s.id, s.title, s.price, si.image 
+                FROM Service s
+                LEFT JOIN ServiceImages si ON s.id = si.service
+                WHERE s.category = :category AND s.id != :id
+                GROUP BY s.id
+                LIMIT 3
+            ");
+            $relatedStmt->execute([
+                'category' => $category,
+                'id' => $serviceId
+            ]);
+            $relatedServices = $relatedStmt->fetchAll(PDO::FETCH_ASSOC);
+            return $relatedServices;
+        }
+        
     }
 
 ?>
