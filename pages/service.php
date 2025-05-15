@@ -10,7 +10,4 @@
 
    drawHeader();
    drawTopBar($status);
-   serviceInformation();
-   drawFooter();
-   
 ?>

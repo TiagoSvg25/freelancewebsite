@@ -28,24 +28,22 @@
 
         // Update session
         $_SESSION['userStatus'] = $newStatus;
-        $userStatus = $newStatus;
+        $status = $newStatus;
 
         // Redirect to refresh the page with updated status
-        header("Location: profile.php?status_updated=true");
+        header("Location: ../pages/profile.php?status_updated=true");
         exit;
     }
-
     // Handle profile update if form submitted
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_profile'])) {
+        echo 2;
         $name = $_POST['name'] ?? $user['name'];
         $username = $_POST['username'] ?? $user['username'];
         $email = $_POST['email'] ?? $user['email'];
         $country = $_POST['country'] ?? $user['country'];
         $phoneNumber = $_POST['phoneNumber'] ?? $user['phoneNumber'];
 
-        $info = array($name,$username,$email,$country,$phoneNumber);
-
-        $userRep->setUserInfo($info,$auth->getUser());
+        $userRep->setUserInfo($name,$username,$email,$country,$phoneNumber,$auth->getUser());
 
         // Handle profile image upload
         if (isset($_FILES['profile_image']) && $_FILES['profile_image']['error'] === UPLOAD_ERR_OK) {
@@ -61,8 +59,8 @@
 
             if (move_uploaded_file($_FILES['profile_image']['tmp_name'], $targetFile)) {
                 // Delete old profile image if it exists and is not the default
-                if (!empty($user['profileImage']) && $user['profileImage'] !== '../images/default_user.jpg' && file_exists($user['profileImage'])) {
-                    @unlink($user['profileImage']);
+                if (!empty($user->getProfileImage()) && $user->getProfileImage() !== '../images/default_user.jpg' && file_exists($user->getProfileImage())) {
+                    @unlink($user->getProfileImage());
                 }
                 
                 $service->uploadImage($auth->getUser(),$targetFile);
@@ -79,7 +77,7 @@
             }
         }
         // Redirect to refresh the page with updated info
-        header("Location: profile.php?updated=true");
+        header("Location: ../pages/profile.php?updated=true");
         exit;
     }
 

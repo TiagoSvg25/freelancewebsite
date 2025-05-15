@@ -1,3 +1,5 @@
+console.log('Status value before submit:');
+
 // Toggle edit profile form
 const editProfileBtn = document.getElementById('editProfileBtn');
 const editProfileForm = document.getElementById('editProfileForm');
@@ -41,6 +43,7 @@ const toggleStatusValueInput = document.getElementById('toggle_status_value');
 const statusToggleForm = document.getElementById('statusToggleForm');
 const toggleSubmitBtn = document.getElementById('toggleSubmitBtn');
 
+console.log('Toggle Submit Button:', toggleSubmitBtn);
 
 if (statusToggleCheckbox) {
     statusToggleCheckbox.addEventListener('change', function() {

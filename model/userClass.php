@@ -45,6 +45,9 @@
         public function getEmail(){
             return $this->email;
         }
+        public function getPhoneNumber(){
+            return $this->phoneNumber;
+        }
     }
 
 

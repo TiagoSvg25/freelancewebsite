@@ -17,33 +17,41 @@
         }
 
         public function setUserStatus(string $new_userStatus, string $old_userStatus, int $userID) {
-            $stmt = $this->database->prepare('UPDATE User SET userStatus = REPLACE(userStatus, ?, ?) WHERE userID = ?');
-            $stmt->bind_param("ssi", $old_userStatus, $new_userStatus, $userID);
+            // Atualiza a coluna userStatus
+            $stmt = $this->database->prepare("UPDATE User SET userStatus = :userStatus WHERE id = :userID");
+
+            // Bind dos parâmetros corretamente
+            $stmt->bindParam(":userStatus", $new_userStatus, PDO::PARAM_STR);
+            $stmt->bindParam(":userID", $userID, PDO::PARAM_INT);
+
+            // Executa a consulta
             if ($stmt->execute()) {
                 echo "Status atualizado com sucesso para o usuário ID: $userID";
             } else {
-                echo "Erro ao atualizar: " . $stmt->error;
+                echo "Erro ao atualizar: " . $stmt->errorInfo()[2]; // Mostra o erro completo da execução
             }
-            $stmt->close();
         }
 
-        public function setUserInfo(array $info, int $userID){
-            $stmt = $this->database->prepare('UPDATE User SET name = ?, username = ?, email = ?, country = ?, 
-            phoneNumber = ? WHERE userID = ?');
-        
-            $name = $info['name'];
-            $username = $info['username'];
-            $email = $info['email'];
-            $country = $info['country'];
-            $phoneNumber = $info['phoneNumber'];
 
-            $stmt->bind_param("sssssi", $name, $username, $email, $country, $phoneNumber, $userID);
+        public function setUserInfo(string $name, string $username, string $email, string $country, string $phoneNumber, int $userID) {
+            $stmt = $this->database->prepare('
+                UPDATE User 
+                SET name = :name, username = :username, email = :email, country = :country, phoneNumber = :phoneNumber 
+                WHERE id = :userID
+            ');
+
+            $stmt->bindParam(':name', $name);
+            $stmt->bindParam(':username', $username);
+            $stmt->bindParam(':email', $email);
+            $stmt->bindParam(':country', $country);
+            $stmt->bindParam(':phoneNumber', $phoneNumber);
+            $stmt->bindParam(':userID', $userID, PDO::PARAM_INT);
+
             if ($stmt->execute()) {
-                 echo "Informações do usuário ID $userID atualizadas com sucesso!";
+                echo "Informações do usuário ID $userID atualizadas com sucesso!";
             } else {
-                echo "Erro ao atualizar as informações: " . $stmt->error;
+                echo "Erro ao atualizar as informações: " . implode(" | ", $stmt->errorInfo());
             }
-            $stmt->close();
         }
     }
 ?>

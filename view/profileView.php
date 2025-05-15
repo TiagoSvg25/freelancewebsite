@@ -105,7 +105,7 @@ function drawServiceCard($status,$services) { ?>
                             <?php
                             $imgStmt = $pdo->prepare('SELECT image FROM ServiceImages WHERE service=:svc LIMIT 1');
                             $imgStmt->execute(['svc' => $service['id']]);
-                            $img = $imgStmt->fetchColumn() ?: 'images/default_service.jpg';
+                            $img = $imgStmt->fetchColumn() ?: '../images/default_service.jpg';
                             ?>
                             
                             <div class="service-image">
@@ -229,7 +229,7 @@ function drawOrderStatus($status,$sellerOrders) { ?>
         <?php endif; ?>
     </div>
     </main>
-    <script src="../js/profile.js"></script>
+    <script src="../javascript/profile.js"></script>
 </body>
 <?php 
 }
