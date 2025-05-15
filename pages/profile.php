@@ -14,7 +14,7 @@
     drawTopBar($status);
     drawProfileHead($status,$user);
     drawEditForm($user);
-    drawServiceCard($status,$services);
+    drawServiceCard($status,$services,$db);
     drawOrderStatus($status,$sellerOrders);
     drawFooter();
 

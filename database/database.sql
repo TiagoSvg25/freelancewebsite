@@ -23,7 +23,7 @@ CREATE TABLE User (
     phoneNumber TEXT,
     userStatus TEXT CHECK (userStatus IN ('client', 'seller', 'admin')) NOT NULL DEFAULT 'client',
     isAdmin INTEGER CHECK (isAdmin IN (0, 1)) DEFAULT 0,
-    cu  rrency TEXT
+    currency TEXT
 );
 
 -- Categories table

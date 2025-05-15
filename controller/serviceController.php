@@ -3,53 +3,83 @@
     require_once(__DIR__ . '/../model/categoryClass.php');
     require_once(__DIR__ . '/../database/db.php');
     require_once(__DIR__ . '/../model/serviceClass.php');
+    require_once(__DIR__ . '/../model/tagsClass.php');
+    require_once(__DIR__ . '/../model/serviceImageClass.php');
 
     $db = Database::getInstance();
     $category = new Category($db);
+    $tag = new Tags($db);
     $service = new Service($db);
-    $auth = Authentication::getInstance()->getUser();
+    $serviceImages = new ServiceImage($db);
+    $userRep = new UserRepository($db);
 
-    if ($_SERVER['REQUEST_METHOD'] == 'POST'){
+    $auth = Authentication::getInstance();
+    $a = $auth->getUser();
+    $user = $userRep->getUserbyId($a);
 
-        $price = $_POST['price'];
-        $date = $_POST['date'];
-        $title = $_POST['title'];
-        $description = $_POST['description'];
-        $categories = $_POST['category'];
-
-        $currentdate = time();
-
-        $time = strtotime($date);
-
-        $deliverTime = floor(($time - $currentdate) / 86400);
-
-        $stmt = $db->query("SELECT * FROM Categories");
-
-        $categorias = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-        
-        echo "<h3>Categorias no banco de dados:</h3>";
-        if ($categorias) {
-            foreach ($categorias as $categoria) {
-                echo "ID: " . htmlspecialchars($categoria['id']) . " - Nome: " . htmlspecialchars($categoria['name']) . "<br>";
-            }
-        } else {
-            echo "Nenhuma categoria encontrada.";
-        }
-
-
-        echo "<h3>Dados Recebidos:</h3>";
-        echo "Título: " . htmlspecialchars($title) . "<br>";
-        echo "Descrição: " . htmlspecialchars($description) . "<br>";
-        echo "Preço: " . htmlspecialchars($price) . "<br>";
-        echo "Data de Entrega: " . htmlspecialchars($deliverTime) . " dias <br>";
-        echo "Categoria: " . htmlspecialchars($categories) . "<br>";
-
-        $idcategory = $category->getCategoryIdbyName($categories);
-
-        if ($idcategory !== NULL){
-            $service->storeService($auth,$title,$description,$price, $idcategory,$deliverTime);
-        }
+    if (!$auth || ($user->getUserStatus()) !== 'seller') {
+        header("Location: index.php");
+        exit;
     }
 
+    $categories = $category->getAllCategories();
+
+    $tags = $tag->getAllTagsWithCategories();
+
+    $errors = [];
+
+    // Handle form submission only if PHP accepted the POST
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        // Detect if entire POST was dropped due to size
+        if (empty($_POST) && !empty($_SERVER['CONTENT_LENGTH'])) {
+            $errors[] = "Upload failed: total size exceeds server limit.";
+        } else {
+            // Gather inputs safely
+            $title        = trim($_POST['title']       ?? '');
+            $description  = trim($_POST['description'] ?? '');
+            $price        = $_POST['price']    !== null ? floatval($_POST['price']) : null;
+            $categoryId   = $_POST['category'] !== null ? intval($_POST['category']) : null;
+            $deliverTime  = $_POST['deliverTime'] !== null ? intval($_POST['deliverTime']) : null;
+            $selectedTags = $_POST['tags'] ?? [];
+
+            // Validate required fields
+            if ($title === '') {
+                $errors[] = "Title is required.";
+            }
+            if ($description === '') {
+                $errors[] = "Description is required.";
+            }
+            if ($price === null || $price < 0) {
+                $errors[] = "Price must be a non-negative number.";
+            }
+            if ($deliverTime === null || $deliverTime < 1) {
+                $errors[] = "Delivery Time must be at least 1 day.";
+            }
+
+            // Validate category
+            $validCatIds = array_column($categories, 'id');
+            if (!in_array($categoryId, $validCatIds, true)) {
+                $errors[] = "Please select a valid category.";
+            }
+
+            // If no validation errors, insert into DB
+            if (empty($errors)) {
+                $serviceId = $service->storeService($a,$title,$description,$price,$categoryId,$deliverTime);
+
+                // Insert tags
+                if (!empty($selectedTags)) {
+                    $tag->insertTags($serviceId,$selectedTags);
+                }
+
+                // Handle image uploads
+                if (!empty($_FILES['images']['name'][0])) {
+                    $images = $_FILES['images'];
+                    $serviceImages->uploadServiceImages($serviceId,$images);
+                }
+
+                header("Location: profile.php?service_created=true");
+                exit;
+            }
+        }
+    }
 ?>

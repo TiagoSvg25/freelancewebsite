@@ -11,13 +11,20 @@
 
 
         public function storeService(int $sellerId, string $title, string $description, float $price, int $categoryId, int $deliverTime){
-            $stmt = $this->database->prepare(
-                "
-                INSERT INTO Service (seller, title, description, price, category, deliverTime) VALUES 
-                (:seller, :title, :description, :price, :category, :deliverTime)
-                "
-            );
-            $stmt->execute([$sellerId,$title,$description,$price,$categoryId,$deliverTime]);
+            $stmt = $this->database->prepare("
+                    INSERT INTO Service (seller, title, description, price, category, deliverTime)
+                    VALUES (:seller, :title, :description, :price, :category, :deliverTime)
+                ");
+            $stmt->execute([
+                'seller'      => $sellerId,
+                'title'       => $title,
+                'description' => $description,
+                'price'       => $price,
+                'category'    => $categoryId,
+                'deliverTime' => $deliverTime,
+            ]);
+            $serviceId = $this->database->lastInsertId();
+            return $serviceId;
         }
 
         public function getServicebyCategory(int $categoryID){

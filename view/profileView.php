@@ -86,13 +86,13 @@
 <?php } ?>
 
 <?php 
-function drawServiceCard($status,$services) { ?>
+function drawServiceCard($status,$services,$db) { ?>
 <div class="profile-content">
     <?php if ($status === 'seller'): ?>
         <section class="services-section">
             <div class="section-header">
                 <h2>My Services</h2>
-                <a href="newservice.php" class="btn">Add New Service</a>
+                <a href="../pages/creationService.php" class="btn">Add New Service</a>
             </div>
             <?php if (empty($services)): ?>
                 <p class="no-data">You haven't added any services yet.</p>
@@ -103,11 +103,18 @@ function drawServiceCard($status,$services) { ?>
                             <a href="service.php?id=<?php echo $service['id']; ?>" class="service-card-link" aria-label="View <?php echo htmlspecialchars($service['title']); ?>"></a>
                             
                             <?php
-                            $imgStmt = $pdo->prepare('SELECT image FROM ServiceImages WHERE service=:svc LIMIT 1');
+                            $imgStmt = $db->prepare('SELECT image FROM ServiceImages WHERE service=:svc LIMIT 1');
                             $imgStmt->execute(['svc' => $service['id']]);
                             $img = $imgStmt->fetchColumn() ?: '../images/default_service.jpg';
+                            if (!$img) {
+                                $img = '../images/default_service.jpg';
+                            } else {
+                                if (substr($img, 0, 3) !== '../') {
+                                    $img = '../' . $img;
+                                }
+                            }     
                             ?>
-                            
+
                             <div class="service-image">
                                 <img src="<?php echo htmlspecialchars($img); ?>" alt="Service Image">
                             </div>
@@ -229,7 +236,7 @@ function drawOrderStatus($status,$sellerOrders) { ?>
         <?php endif; ?>
     </div>
     </main>
-    <script src="../javascript/profile.js"></script>
+    <script src="../js/profile.js"></script>
 </body>
 <?php 
 }

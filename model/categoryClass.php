@@ -8,8 +8,7 @@
         public function __construct(PDO $database){
             $this->database = $database;
         }
-
-
+        
         public function getCategoryIdbyName(string $name){
             $dat = $this->database->prepare('SELECT id FROM Categories WHERE name = :name');
             $dat->execute(['name' => $name]);
@@ -20,7 +19,7 @@
         }
 
         public function getAllCategories(){
-            $cat = $this->database->prepare('SELECT * FROM Categories');
+            $cat = $this->database->prepare('SELECT * FROM Categories ORDER BY name');
 
             $cat->execute();
 

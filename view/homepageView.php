@@ -62,8 +62,8 @@
       </aside>
   </section>
   </main>
-  <script src="../javascript/authPopup.js"></script>
-  <script src="../javascript/mainlogic.js"></script>
+  <script src="../js/authPopup.js"></script>
+  <script src="../js/mainlogic.js"></script>
 <?php } ?>
 
 

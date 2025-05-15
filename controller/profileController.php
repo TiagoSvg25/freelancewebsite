@@ -6,11 +6,11 @@
     require_once (__DIR__ . '/../controller/userController.php');
     require_once (__DIR__ . '/../model/serviceClass.php');
 
-    $pd = Database::getInstance();
+    $db = Database::getInstance();
 
     $auth = Authentication::getInstance();
-    $userRep = new UserRepository($pd);
-    $service = new Service($pd);
+    $userRep = new UserRepository($db);
+    $service = new Service($db);
     $user = $userRep->getUserbyId($auth->getUser());
     $services = [];
     $sellerOrders = [];
