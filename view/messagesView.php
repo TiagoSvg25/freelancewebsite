@@ -63,7 +63,7 @@
 <?php } ?>
 
 <?php function drawChatArea() { ?>
-<!-- Main Chat Area -->
+    <!-- Main Chat Area -->
     <section class="chat-area" id="chatArea">
         <div class="chat-placeholder" id="chatPlaceholder">
             <img src="images/chat-placeholder.png" alt="Chat Placeholder" class="placeholder-image">
@@ -75,13 +75,13 @@
                 <h3 id="chatWith"></h3>
             </div>
             <div class="messages-list" id="messagesList">
-            <!-- Messages will be loaded here -->
+                <!-- Messages will be loaded here -->
             </div>
             <div class="message-input">
-                        <textarea id="messageInput" placeholder="Type a message..."></textarea>
-                        <button id="sendMessage" class="transition rounded pad-md">Send</button>
-                    </div>
-                </div>
-            </section>
-        </main>
+                <textarea id="messageInput" placeholder="Type a message..."></textarea>
+                <button id="sendMessage" class="transition rounded pad-md">Send</button>
+            </div>
+        </div>
+    </section>
+</main>
 <?php } ?>
