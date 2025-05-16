@@ -18,7 +18,7 @@
             $this->email = $data['email'];
             $this->password = $data['passwordHash'];
             $this->user_status = $data['userStatus'];
-            $this->profileImage = $data['profileImage'] ?? 'images/default_user.jpg';
+            $this->profileImage = $data['profileImage'] ?? '../images/default_user.jpg';
             $this->country = $data['country'];
             $this->phoneNumber = $data['phoneNumber'];
         }
@@ -29,6 +29,10 @@
 
         public function getName(){
             return $this->name;
+        }
+
+        public function getuserId(){
+            return $this->us_id;
         }
 
         public function getUsername(){

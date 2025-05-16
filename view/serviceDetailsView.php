@@ -126,7 +126,7 @@
                             <input type="hidden" name="service_id" value="<?php echo $serviceInfo['id']; ?>">
                             <button type="submit" class="btn order-btn">Order Now</button>
                         </form>
-                        <a href="messages.php?contact_id=<?php echo $serviceInfo['seller_id']; ?>" class="btn message-btn">Message Seller</a>
+                        <a href="../pages/messages.php?contact_id=<?php echo $serviceInfo['seller_id']; ?>" class="btn message-btn">Message Seller</a>
                     <?php else: ?>
                         <a href="#" onclick="openAuthPopup('login')" class="btn login-to-order-btn">Login to Order</a>
                     <?php endif; ?>

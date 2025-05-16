@@ -1,4 +1,5 @@
-<?php function drawMessagesSection() { ?>
+<?php 
+function drawMessagesSection($conversations, $contact_info, $contact_id, $user_id) { ?>
 <body>
     <div class="messages-wrapper">
         <!-- Messages Section -->
@@ -14,13 +15,13 @@
                             <!-- Add new contact if they're not in our existing conversations -->
                             <li class="conversation-item transition new-contact active"
                                 data-conversation-id="new"
-                                data-other-user-id="<?php echo $contact_info['id']; ?>">
+                                data-other-user-id="<?php echo $contact_info->getUserId(); ?>">
                                 <div class="conversation-avatar">
-                                    <img src="<?php echo htmlspecialchars($contact_info['profileImage'] ?? 'images/default_user.png'); ?>" alt="Avatar">
+                                    <img src="<?php echo htmlspecialchars('../' . ($contact_info->getProfileImage() ?? '../images/default_user.jpg')); ?>" alt="Avatar">
                                 </div>
                                 <div class="conversation-details">
                                     <div class="conversation-header">
-                                        <span class="username"><?php echo htmlspecialchars($contact_info['username']); ?></span>
+                                        <span class="username"><?php echo htmlspecialchars($contact_info->getUsername()); ?></span>
                                         <span class="time">New</span>
                                     </div>
                                     <p class="message-preview">New conversation</p>
@@ -30,22 +31,26 @@
 
                         <?php foreach ($conversations as $conv): ?>
                             <?php
-                            // Determine if the logged-in user is the sender
+                            if (isset($conv['profileImage'])) {
+                                if (strpos($conv['profileImage'], '../') !== 0) {
+                                    $conv['profileImage'] = '../' . ltrim($conv['profileImage'], '/');
+                                }
+                            } else {
+                                $conv['profileImage'] = '../images/default_user.jpg';
+                            }
+
                             $is_sender = $conv['sender'] == $user_id;
                             $prefix = $is_sender ? 'Me: ' : '';
-                            // Truncate the message preview to 20 characters
                             $preview = strlen($conv['text']) > 20 ? substr($conv['text'], 0, 20) . '...' : $conv['text'];
-                            // Calculate time difference
                             $time_diff = time() - strtotime($conv['timeStamp']);
                             $time_display = $time_diff < 3600 ? round($time_diff / 60) . 'm' : round($time_diff / 3600) . 'h';
-                            // Check if this conversation should be active (when contact_id is provided)
                             $is_active = ($contact_id && $conv['other_user_id'] == $contact_id) ? 'active' : '';
                             ?>
                             <li class="conversation-item transition <?php echo $is_active; ?>"
                                 data-conversation-id="<?php echo $conv['id']; ?>"
                                 data-other-user-id="<?php echo $conv['other_user_id']; ?>">
                                 <div class="conversation-avatar">
-                                    <img src="<?php echo htmlspecialchars($conv['profileImage'] ?? 'images/default_user.png'); ?>" alt="Avatar">
+                                    <img src="<?php echo htmlspecialchars($conv['profileImage']); ?>" alt="Avatar">
                                     <span class="online-status"></span>
                                 </div>
                                 <div class="conversation-details">
@@ -59,14 +64,16 @@
                         <?php endforeach; ?>
                     <?php endif; ?>
                 </ul>
-        </aside>
+            </aside>
 <?php } ?>
 
-<?php function drawChatArea() { ?>
+
+<?php 
+function drawChatArea($contact_id, $contact_info, $user_id) { ?>
     <!-- Main Chat Area -->
     <section class="chat-area" id="chatArea">
         <div class="chat-placeholder" id="chatPlaceholder">
-            <img src="images/chat-placeholder.png" alt="Chat Placeholder" class="placeholder-image">
+            <img src="../images/chat-placeholder.png" alt="Chat Placeholder" class="placeholder-image">
             <h3>Pick up where you left off</h3>
             <p>Select a conversation and chat away.</p>
         </div>
@@ -84,4 +91,12 @@
         </div>
     </section>
 </main>
+<script>
+    window.appData = {
+        contactId: <?php echo json_encode($contact_id); ?>,
+        contactInfo: <?php echo json_encode($contact_info); ?>,
+        userId: <?php echo json_encode($user_id); ?>
+    };
+</script>
+<script src="../js/message.js"></script>
 <?php } ?>
