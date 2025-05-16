@@ -39,7 +39,7 @@ require_once(__DIR__ . '/../model/authenticationClass.php');
 <?php } ?>
 
 <?php function drawLogoutForm($status) { ?>
-    <li><a href="messages.php">Messages</a></li>
+    <li><a href="../pages/messages.php">Messages</a></li>
     <li class="profile-dropdown">
         <div class="profile-icon">
             <img src="<?php echo htmlspecialchars($_SESSION['profileImage'] ?? '../images/default_user.jpg'); ?>" alt="Avatar">
