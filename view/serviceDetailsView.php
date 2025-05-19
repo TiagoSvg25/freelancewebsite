@@ -12,7 +12,7 @@
         <div class="service-breadcrumb">
             <a href="index.php">Home</a> &gt;
             <?php if (!empty($serviceInfo['category_name'])): ?>
-                <a href="search.php?category=<?php echo $serviceInfo['category']; ?>"><?php echo htmlspecialchars($serviceInfo['category_name']); ?></a> &gt;
+                <a href="../controller/filterController.php?category=<?php echo $serviceInfo['category']; ?>"><?php echo htmlspecialchars($serviceInfo['category_name']); ?></a> &gt;
             <?php endif; ?>
             <span class="breadcrumb-current"><?php echo htmlspecialchars($serviceInfo['title']); ?></span>
         </div>
@@ -93,7 +93,7 @@
             </div>
 
             <div class="seller-info">
-                <a href="seller-profile.php?id=<?php echo $serviceInfo['seller_id']; ?>" class="seller-link">
+                <a href="../pages/profile.php?id=<?php echo $serviceInfo['seller_id']; ?>" class="seller-link">
                     <img src="<?php echo htmlspecialchars($serviceInfo['seller_image'] ?? '../images/default_user.jpg'); ?>" alt="<?php echo htmlspecialchars($serviceInfo['seller_name']); ?>">
                     <div class="seller-text">
                         <span class="seller-name"><?php echo htmlspecialchars($serviceInfo['seller_name']); ?></span>

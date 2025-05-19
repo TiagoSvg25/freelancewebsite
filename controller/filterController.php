@@ -1,43 +1,39 @@
 <?php
-declare(strict_types=1);
+    declare(strict_types=1);
+    ini_set('display_errors', '1');
+    ini_set('display_startup_errors', '1');
+    error_reporting(E_ALL);
 
-// Desativar a exibição de erros HTML
-ini_set('display_errors', '0');
-ini_set('display_startup_errors', '0');
-error_reporting(E_ALL);
+    require_once(__DIR__ . '/../database/db.php');
+    require_once (__DIR__ . '/../model/userClass.php');
+    require_once (__DIR__ . '/../model/userRepositoryClass.php');
+    require_once(__DIR__ . '/../model/categoryClass.php');
+    require_once(__DIR__ . '/../model/authenticationClass.php');
+    require_once (__DIR__ . '/../model/serviceClass.php');
 
-// Definir o header como JSON
-header('Content-Type: application/json');
+    $auth = Authentication::getInstance();
+    $user_id = $auth->getUser();
+    $database = Database::getInstance();
+    $category = new Category($database);
+    $service = new Service($database);
+    $userRepository = new UserRepository($database);
+    $user = $userRepository->getUserbyId($user_id);
+    $status = $user->getUserStatus();
+    $logged = $auth->getUser() ? true : false;
 
-require_once(__DIR__ . '/../database/db.php');
-require_once(__DIR__ . '/../model/categoryClass.php');
-require_once(__DIR__ . '/../model/serviceClass.php');
-require_once(__DIR__ . '/../model/userRepositoryClass.php');
+    $categoryid = (int) $_GET['category'] ?? null;
 
-$database = Database::getInstance();
-$category = new Category($database);
-$service = new Service($database);
-$userRepository = new UserRepository($database);
 
-// Verificar se a categoria foi enviada
-$categoryName = $_POST['category'] ?? null;
+    if ($categoryid === null) {
+        echo "Categoria não definida ou inválida.";
+        exit;
+    }
 
-if (!$categoryName) {
-    echo json_encode(['success' => false, 'message' => 'Categoria não especificada.']);
-    exit;
-}
+    $categoryName = $category->getCategoryNamebyId($categoryid);
 
-// Obter ID da categoria
-$categorie = $category->getCategoryIdbyName($categoryName);
 
-if (!$categorie) {
-    echo json_encode(['success' => false, 'message' => 'Categoria não encontrada.']);
-    exit;
-}
+    $serviceList = $service->getServicesbyCategory($categoryid);
 
-// Obter serviços da categoria
-$serviceList = $service->getServicebyCategory($categorie);
 
-// Retornar a resposta JSON
-echo json_encode(['success' => true, 'services' => $serviceList]);
+    require_once(__DIR__ . '/../pages/filter.php'); 
 ?>

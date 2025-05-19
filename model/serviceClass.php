@@ -56,6 +56,20 @@
             return $services;
         }
         
+        public function getServicesbyCategory(int $categoryId){
+            // Fetch user's orders as a client
+             $servicesStmt = $this->database->prepare("
+                SELECT s.*, AVG(o.rating) as average_rating, COUNT(o.id) as order_count
+                FROM Service s
+                LEFT JOIN ServiceOrder o ON s.id = o.service 
+                WHERE s.category = :categoryId
+                GROUP BY s.id
+            ");
+            $servicesStmt->execute(['categoryId' => $categoryId]);
+            $services = $servicesStmt->fetchAll(PDO::FETCH_ASSOC);
+            return $services;
+        }
+
         public function getOrdersClient(int $userId){
             $ordersStmt = $this->database->prepare("
                 SELECT o.*, s.title as service_title, u.name as seller_name 

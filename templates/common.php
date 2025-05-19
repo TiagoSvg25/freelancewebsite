@@ -46,7 +46,7 @@ require_once(__DIR__ . '/../model/authenticationClass.php');
             <span><?php echo htmlspecialchars($_SESSION['username']); ?></span>
         </div>
         <ul class="dropdown-menu">
-            <li><a href="profile.php">Profile</a></li>
+            <li><a href="../pages/profile.php">Profile</a></li>
             <li><a href="../controller/logoutController.php" class="logout">Logout</a></li>
         </ul>
     </li>

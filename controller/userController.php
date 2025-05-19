@@ -17,5 +17,4 @@
 
         if ($user != null) $status = $user->getUserStatus();
     }   
-
 ?>

@@ -4,16 +4,17 @@
 ?>
 
 <?php function drawNavCategories($categories,$logged) { ?>
+
     <nav>
         <h2>Popular Categories</h2>
         <ul id="category">
             <?php foreach ($categories as $category): ?>
-            <a href="#" class="link-categories" onclick="handleClickedCategory('<?php echo htmlspecialchars($category['name']); ?>', <?php echo $logged ? 'true' : 'false'; ?>)">
               <li>
-                <img src="../icons/techicon.png" alt="icon_tech" width="35">
-                <?php echo htmlspecialchars($category['name']); ?>
+                <a href="../controller/filterController.php?category=<?php echo $category['id']; ?>" class="link-categories">
+                  <img src="../icons/techicon.png" alt="icon_tech" width="35">
+                  <?php echo htmlspecialchars($category['name']); ?>
+                </a>
               </li>  
-            </a>
             <?php endforeach ?>
         </ul>
     </nav>
