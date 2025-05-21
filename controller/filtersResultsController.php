@@ -21,7 +21,6 @@
     $status = $user->getUserStatus();
     $logged = $auth->getUser() ? true : false;
 
-    $min = $_GET['min'] ?? null;
     $max = $_GET['max'] ?? null;
     $minRating = $_GET['rat'] ?? null;
     $minOrders = $_GET['ord'] ?? null;
@@ -45,11 +44,11 @@
     $serviceList = [];
 
     if ($order == "Ascendent"){
-        $order = 'Asc';
+        $order = 'asc';
     }
     else if ($order == "Descendent"){
-        $order = 'Desc';
+        $order = 'desc';
     }
     
-    $serviceList = $service->filterServices($categories, $min, $max, $minRating, $minOrders, $sort, $order);
+    $serviceList = $service->filterServices($categories, $max, $minRating, $minOrders, $sort, $order);
 ?>

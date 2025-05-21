@@ -19,7 +19,7 @@
         }
 
         public function getCategoryIdbyName(string $categoryName){
-            $dat = $this->database->prepare('SELECT id FROM Categories WHERE LOWER(name) = :categoryName');
+            $dat = $this->database->prepare('SELECT id FROM Categories WHERE LOWER(name) =  LOWER(:categoryName)');
             $dat->execute(['categoryName' => $categoryName]);
 
             $result = $dat->fetch(PDO::FETCH_ASSOC);

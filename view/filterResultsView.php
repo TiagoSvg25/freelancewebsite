@@ -31,7 +31,7 @@
                 <select id="sort" name="sort">
                 <option value="none">None</option>
                 <option value="price">Price</option>
-                <option value="title">Alphabetic</option>
+                <option value="title">Title</option>
                 <option value="rating">Rating</option>
                 <option value="ord">Number Orders</option>
                 </select>
@@ -45,10 +45,6 @@
             </div>
 
             <div class="filter-group price-rating">
-                <label for="min">Min Price:</label>
-                <input type="number" id="min" name="min" min="1">
-                <span class="error-message"></span>
-
                 <label for="max">Max Price:</label>
                 <input type="number" id="max" name="max">
                 <span class="error-message"></span>

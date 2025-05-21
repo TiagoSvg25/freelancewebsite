@@ -46,30 +46,32 @@ filterForm.addEventListener("submit", function(event) {
 
     const form = event.target;
 
-    let min = form.min.value.trim();
     let max = form.max.value.trim();
     let minRating = form.rat.value.trim();
     let minOrders = form.ord.value.trim();
 
     let hasError = false;
 
-    if (form.min.nextElementSibling) {
-        form.min.nextElementSibling.textContent = '';
+    if (form.max.nextElementSibling) {
         form.max.nextElementSibling.textContent = '';
+    }
+    if (form.rat.nextElementSibling) {
         form.rat.nextElementSibling.textContent = '';
+    }
+    if (form.ord.nextElementSibling) {
         form.ord.nextElementSibling.textContent = '';
     }
 
-    if (min && max) {
-        if (Number(min) > Number(max)) {
-            form.min.nextElementSibling.textContent = 'Minimal Price cannot be bigger than Maximum Price';
+    if (max) {
+        if (Number(max) < 0) {
+            form.max.nextElementSibling.textContent = 'Maximal Price cannot be smaller than 0';
             hasError = true;
         }
     }
 
     if (minRating) {
         const rating = Number(minRating);
-        if (rating < 0 || rating > 5) {
+        if (rating < 1 || rating > 5) {
             form.rat.nextElementSibling.textContent = 'Rating needs to be between 1 and 5';
             hasError = true;
         }

@@ -149,9 +149,8 @@
 
             return $st->fetchAll(PDO::FETCH_ASSOC);
         }
-
-
-        public function filterServices($categories, $min, $max, $minRating, $minOrders, $sort, $order){
+        
+        public function filterServices($categories,$max, $minRating, $minOrders, $sort, $order){
             $query = " SELECT s.*, AVG(o.rating) AS average_rating, COUNT(o.id) AS order_count
                        FROM Service s
                        LEFT JOIN ServiceOrder o ON s.id = o.service
@@ -164,12 +163,6 @@
                 $placeholders = implode(',', array_fill(0, count($categories), '?'));
                 $conditions[] = "s.category IN ($placeholders)";
                 $params = array_merge($params, $categories);
-            }
-
-            
-            if (!empty($min)) {
-                $conditions[] = "s.price >= ?";
-                $params[] = $min;
             }
 
             if (!empty($max)) {
@@ -202,13 +195,13 @@
                     'price' => 's.price',
                     'rating' => 'average_rating',
                     'orders' => 'order_count',
+                    'title' => 's.title',
                     default => 's.id'
                 };
 
-                $direction = $order === 'Ascendent' ? 'ASC' : 'DESC';
-                $query .= " ORDER BY $orderField $direction";
+                $query .= " ORDER BY $orderField $order";
             }
-
+            
             $stmt = $this->database->prepare($query);
             $stmt->execute($params);
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
