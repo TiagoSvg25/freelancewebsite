@@ -23,6 +23,9 @@ function renderTopBar($customClass = false, $classes = [])
                     <li><a href="#" onclick="openAuthPopup('login')">Login</a></li>
                     <li><a href="#" onclick="openAuthPopup('register')">Register</a></li>
                 <?php else: ?>
+                    <?php if ($_SESSION['isAdmin'] == 1): ?>
+                        <li><a href="admin.php">Admin Panel</a></li>
+                    <?php endif; ?>
                     <li><a href="messages.php">Messages</a></li>
                     <li class="profile-dropdown">
                         <div class="profile-icon">
@@ -157,14 +160,14 @@ function renderFooter($year = null)
     }
 
     ob_start(); // Start output buffering
-    ?>
-        <footer>
-            <h3>About us</h3>
-            <p>Contact us at support@freelance.com</p>
-            <p>Follow us on social media</p>
-            <p>© <?php echo $year; ?> Freelance Inc.</p>
-        </footer>
-    <?php
+?>
+    <footer>
+        <h3>About us</h3>
+        <p>Contact us at support@freelance.com</p>
+        <p>Follow us on social media</p>
+        <p>© <?php echo $year; ?> Freelance Inc.</p>
+    </footer>
+<?php
     return ob_get_clean(); // Return the buffered content and clean the buffer
 }
-    ?>
+?>

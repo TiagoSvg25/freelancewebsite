@@ -45,6 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     $_SESSION['user_id'] = $pdo->lastInsertId();
     $_SESSION['username'] = $username;
+    $_SESSION['isAdmin'] = 0;
 
     header('Location: homepage.php');
     exit;
