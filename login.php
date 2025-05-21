@@ -24,6 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $_SESSION['userStatus'] = $user['userStatus'];
         $_SESSION['name'] = $user['name'];
         $_SESSION['email'] = $user['email'];
+        $_SESSION['isAdmin'] = $user['isAdmin'];
 
         // Redirect to the page the user was on before login
         header("Location: $redirect_url");
