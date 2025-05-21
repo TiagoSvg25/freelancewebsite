@@ -15,6 +15,9 @@
         $user_repository = new UserRepository($database);
         $user = $user_repository->getUserbyId($auth);
 
-        if ($user != null) $status = $user->getUserStatus();
+        if ($user != null){
+            $status = $user->getUserStatus();
+            $isAdmin = $user->getIsAdmin();
+        } 
     }   
 ?>

@@ -11,7 +11,7 @@
     require_once(__DIR__ . '/../controller/profileController.php');
 
     drawHeader();
-    drawTopBar($status);
+    drawTopBar($status,$isAdmin);         
     drawProfileHead($status,$user);
     drawEditForm($user);
     drawServiceCard($status,$services,$db);
