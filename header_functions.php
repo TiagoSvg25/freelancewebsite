@@ -13,7 +13,7 @@ function renderTopBar($customClass = false, $classes = [])
     $classString = $customClass ? 'class="' . implode(' ', $classes) . '"' : '';
 ?>
     <header id="TopBar" <?php echo $classString; ?>>
-        <h1>FreeLance</h1>
+        <a href="homepage.php"><h1>FreeLance</h1></a>
         <form action="search.php" method="get" role="search">
             <input class="searchbar" type="search" name="search" placeholder="Search…">
         </form>

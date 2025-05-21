@@ -18,6 +18,11 @@ body {
 
 /* ========== Global styles ========== */
 /* Improve section spacing and headers */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
 main>section {
     margin: 4em auto;
     max-width: 1200px;
