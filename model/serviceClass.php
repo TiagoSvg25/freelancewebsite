@@ -130,7 +130,89 @@
             $relatedServices = $relatedStmt->fetchAll(PDO::FETCH_ASSOC);
             return $relatedServices;
         }
-        
+        public function resultsSearchInput(string $query): array {
+            $st = $this->database->prepare(
+                '
+                SELECT s.*, u.name AS seller_name,
+                    (SELECT si.image 
+                        FROM ServiceImages si 
+                        WHERE si.service = s.id 
+                        LIMIT 1) AS image
+                FROM Service s
+                JOIN User u ON s.seller = u.id
+                WHERE LOWER(s.title) LIKE LOWER(?) OR LOWER(u.name) LIKE LOWER(?)
+                '
+            );
+
+            $searchTerm = '%' . $query . '%';
+            $st->execute([$searchTerm, $searchTerm]);
+
+            return $st->fetchAll(PDO::FETCH_ASSOC);
+        }
+
+
+        public function filterServices($categories, $min, $max, $minRating, $minOrders, $sort, $order){
+            $query = " SELECT s.*, AVG(o.rating) AS average_rating, COUNT(o.id) AS order_count
+                       FROM Service s
+                       LEFT JOIN ServiceOrder o ON s.id = o.service
+                    ";
+
+            $conditions = [];
+            $params = [];
+
+            if (!empty($categories)) {
+                $placeholders = implode(',', array_fill(0, count($categories), '?'));
+                $conditions[] = "s.category IN ($placeholders)";
+                $params = array_merge($params, $categories);
+            }
+
+            
+            if (!empty($min)) {
+                $conditions[] = "s.price >= ?";
+                $params[] = $min;
+            }
+
+            if (!empty($max)) {
+                $conditions[] = "s.price <= ?";
+                $params[] = $max;
+            }
+
+            if (!empty($conditions)) {
+                $query .= " WHERE " . implode(' AND ', $conditions);
+            }
+
+            $query .= " GROUP BY s.id";
+
+            $having = [];
+            if (!empty($minRating)) {
+                $having[] = "AVG(o.rating) >= ?";
+                $params[] = $minRating;
+            }
+            if (!empty($minOrders)) {
+                $having[] = "COUNT(o.id) >= ?";
+                $params[] = $minOrders;
+            }
+
+            if (!empty($having)) {
+                $query .= " HAVING " . implode(" AND ", $having);
+            }
+
+            if ($sort !== 'none') {
+                $orderField = match ($sort) {
+                    'price' => 's.price',
+                    'rating' => 'average_rating',
+                    'orders' => 'order_count',
+                    default => 's.id'
+                };
+
+                $direction = $order === 'Ascendent' ? 'ASC' : 'DESC';
+                $query .= " ORDER BY $orderField $direction";
+            }
+
+            $stmt = $this->database->prepare($query);
+            $stmt->execute($params);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
     }
 
 ?>

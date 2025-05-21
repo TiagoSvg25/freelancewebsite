@@ -1,0 +1,182 @@
+/* Search bar container */
+.search-wrapper {
+  position: relative;
+  max-width: 70em;         
+  margin: 5em auto 0 auto;
+}
+
+/* Search bar */
+.searchbar {
+  width: 100%;
+  padding: 1em 2em;       
+  border-radius: 0.7em;    
+  font-size: 1.1em;        
+  border: none;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0,0,0,0.15); 
+}
+
+
+#results-box {
+  position: absolute;
+  top: calc(100% + 0.5em);
+  left: 0;
+  right: 0;
+  background: white;
+  border: 0.2em solid #ccc;
+  box-shadow: 0 1em 2em rgba(0, 0, 0, 0.15);
+  z-index: 100;
+  display: none;
+  padding: 0.5em 1em;
+  border-radius: 0 0 0.5em 0.5em;
+  max-height: 12.5em;      
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  cursor: default;
+}
+
+
+/*------ Search Results ------*/
+
+#results-box {
+    position: absolute;
+    width: 100%;
+    max-width: 37em; 
+    max-height: 31em; 
+    overflow-y: auto;
+    background: white;
+    border: 0.05em solid #ddd; 
+    border-radius: 0.5em; 
+    box-shadow: 0 0.25em 0.75em rgba(0,0,0,0.15); 
+    z-index: 1000;
+    display: none;
+    margin-top: 0.31em; 
+    font-size: 1rem; 
+}
+
+
+.search-cards-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6em; 
+    padding: 0.6em; 
+}
+
+/* Individual card */
+.search-card {
+    display: flex;
+    align-items: center;
+    gap: 1em; 
+    padding: 0.6em;
+    border-radius: 0.4em; 
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.search-card:hover {
+    background-color: #f5f5f5;
+}
+
+.card-image {
+    width: 4em; 
+    height: 4em;
+    flex-shrink: 0;
+    border-radius: 0.3em; 
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-content {
+    flex-grow: 1;
+}
+
+.card-content h3 {
+    margin: 0;
+    font-size: 1em; 
+    color: #333;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.card-content .seller {
+    margin: 0.125em 0; 
+    font-size: 0.75em; 
+    color: #666;
+    line-height: 1.4;
+}
+
+.card-content .price {
+    margin: 0;
+    font-size: 1em; 
+    color: #e63946;
+    font-weight: bold;
+}
+
+
+.no-results, 
+.error,
+.loading {
+    padding: 0.9375em; 
+    text-align: center;
+    color: #666;
+    font-size: 0.875em; 
+}
+
+
+@media (max-width: 48em) {
+    #results-box {
+        max-width: 100%;
+        left: 0;
+        right: 0;
+    }
+    
+    .search-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5em;
+    }
+    
+    .card-image {
+        width: 100%;
+        height: 6em; 
+    }
+}
+
+
+
+/*------ Filters ----------*/
+.filter-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 1em;
+  font-size: 1em;
+  max-width: 60em;
+  margin: 0 auto;
+  padding: 1em;
+}
+
+.filter-icon {
+  height: 2.5em;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+#filterForm {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.4s ease, opacity 0.3s ease;
+  width: 100%;
+}
+
+#filterForm.active {
+  max-height: 100em;
+  opacity: 1;
+}
+

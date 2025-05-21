@@ -21,6 +21,7 @@
     $status = $user->getUserStatus();
     $logged = $auth->getUser() ? true : false;
 
+    
     $categoryid = (int) $_GET['category'] ?? null;
 
 
@@ -28,12 +29,9 @@
         echo "Categoria não definida ou inválida.";
         exit;
     }
-
+    
     $categoryName = $category->getCategoryNamebyId($categoryid);
 
 
     $serviceList = $service->getServicesbyCategory($categoryid);
-
-
-    require_once(__DIR__ . '/../pages/filter.php'); 
 ?>

@@ -18,6 +18,15 @@
             return $result['name'] ?? null;
         }
 
+        public function getCategoryIdbyName(string $categoryName){
+            $dat = $this->database->prepare('SELECT id FROM Categories WHERE LOWER(name) = :categoryName');
+            $dat->execute(['categoryName' => $categoryName]);
+
+            $result = $dat->fetch(PDO::FETCH_ASSOC);
+
+            return $result['id'] ?? null;
+        }
+
         public function getAllCategories(){
             $cat = $this->database->prepare('SELECT * FROM Categories ORDER BY name');
 

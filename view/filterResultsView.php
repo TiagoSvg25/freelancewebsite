@@ -1,43 +1,91 @@
 <?php function drawTitle($categoryName){ ?>
-    <html>
-        <head>
-            <title>FilterPage</title>
-        </head>
-        <body>
-            <main>
+        <main>
             <header>
                 <h1><?php echo htmlspecialchars($categoryName)?></h1>
             </header>
 <?php } ?>
 
-<?php function drawFilterOptions() { ?>
-    <div>
-        <label for='sort'>Sort By</label>
-        <
-    </div>
-    <select name="Sort">
-        <option value="sortBy">Sort By</option>
-        <option value="price">By Price</option>
-        <option value="rating">By Rating</option>
-        <option value="order">By Orders</option>
-        <option value="ascendente"> Ascendent</option>
-    </select>
+<?php function drawFilterOptions($categories) { ?>
+  <link rel="stylesheet" href="../styles/filter.css">
+  <div class="filter-container">
+    <img src="../icons/filter.png" alt="Filter icon" class="filter-icon" id="filterToggle">
+
+    <form method="get" action="filter.php" id="filterForm">
+        <div class="filter-main">
+            <div class="filter-categories">
+            <p>Choose Categories:</p>
+            <?php foreach ($categories as $category): ?>
+                <label class="category-label">
+                <input type="checkbox" 
+                        id="<?= htmlspecialchars($category['name']) ?>" 
+                        name="categories[]" 
+                        value="<?= htmlspecialchars($category['name']) ?>">
+                <?= htmlspecialchars($category['name']) ?>
+                </label>
+            <?php endforeach; ?>
+            </div>
+
+            <div class="filter-controls">
+            <div class="filter-group">
+                <label for="sort">Sort by:</label>
+                <select id="sort" name="sort">
+                <option value="none">None</option>
+                <option value="price">Price</option>
+                <option value="title">Alphabetic</option>
+                <option value="rating">Rating</option>
+                <option value="ord">Number Orders</option>
+                </select>
+
+                <label for="order">Order by:</label>
+                <select id="order" name="order">
+                <option value="none">None</option>
+                <option value="asc">Ascendent</option>
+                <option value="desc">Descendent</option>
+                </select>
+            </div>
+
+            <div class="filter-group price-rating">
+                <label for="min">Min Price:</label>
+                <input type="number" id="min" name="min" min="1">
+                <span class="error-message"></span>
+
+                <label for="max">Max Price:</label>
+                <input type="number" id="max" name="max">
+                <span class="error-message"></span>
+
+                <label for="rat">Min Rating:</label>
+                <input type="number" id="rat" name="rat">
+                <span class="error-message"></span>
+
+                <label for="ord">Min Orders:</label>
+                <input type="number" id="ord" name="ord">
+                <span class="error-message"></span>
+            </div>
+            </div>
+
+        </div>
+
+        <div class="filter-buttons">
+            <button type="reset" class="btn-clear">Clear Filters</button>
+            <button type="submit" class="btn-apply">Apply Filters</button>   
+        </div>
+    </form>
+  </div>
 <?php } ?>
 
 
 <?php 
 function drawFilteredServices($status,$serviceList,$database) { ?>
 <div class="profile-content">
-    <?php if ($status === 'seller'): ?>
-        <section class="services-section">
-            <?php if (empty($serviceList)): ?>
-                <p class="no-data">This Category does't have any services</p>
-            <?php else: ?>
-                <div class="service-cards">
-                    <?php foreach ($serviceList as $service): ?>
-                        <div class="service-card">
-                            <a href="../pages/service.php?id=<?php echo $service['id']; ?>" class="service-card-link" aria-label="View <?php echo htmlspecialchars($service['title']); ?>"></a>
-                            <?php
+    <section class="services-section">
+        <?php if (empty($serviceList)): ?>
+            <p class="no-data">This Category does't have any services</p>
+        <?php else: ?>
+            <div class="service-cards">
+                <?php foreach ($serviceList as $service): ?>
+                    <div class="service-card">
+                        <a href="../pages/service.php?id=<?php echo $service['id']; ?>" class="service-card-link" aria-label="View <?php echo htmlspecialchars($service['title']); ?>"></a>
+                        <?php
                             $imgStmt = $database->prepare('SELECT image FROM ServiceImages WHERE service=:svc LIMIT 1');
                             $imgStmt->execute(['svc' => $service['id']]);
                             $img = $imgStmt->fetchColumn() ?: '../images/default_service.jpg';
@@ -49,7 +97,6 @@ function drawFilteredServices($status,$serviceList,$database) { ?>
                                 }
                             }     
                             ?>
-
                             <div class="service-image">
                                 <img src="<?php echo htmlspecialchars($img); ?>" alt="Service Image">
                             </div>
@@ -67,17 +114,17 @@ function drawFilteredServices($status,$serviceList,$database) { ?>
                                 </div>
                                 
                                 <div class="service-actions">
-                                    <a href="edit-service.php?id=<?php echo $service['id']; ?>" class="btn edit-service-btn">Edit</a>
                                     <a href="service.php?id=<?php echo $service['id']; ?>" class="btn view-btn">View</a>
                                 </div>
                             </div>
                         </div>
                     <?php endforeach; ?>
-                </div>
+                </div>  
             <?php endif; ?>
-        </section>
-    <?php endif; ?>
+    </section>
 </div>
+<script src="../js/filter.js"></script>
+</main>
 <?php 
 } 
 ?>

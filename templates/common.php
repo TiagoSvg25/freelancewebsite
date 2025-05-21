@@ -15,6 +15,7 @@ require_once(__DIR__ . '/../model/authenticationClass.php');
         <link rel="stylesheet" href="../css/profile.css">
         <link rel="stylesheet" href="../css/newservice.css">
         <link rel="stylesheet" href="../css/service.css">
+        <link rel="stylesheet" href="../css/filter.css">
     </head>
     <body>
 <?php } ?>
@@ -22,8 +23,9 @@ require_once(__DIR__ . '/../model/authenticationClass.php');
 <?php function drawTopBar($status) { ?>
     <header id="TopBar">
         <h1><a href="../pages/homepage.php">FreeLance</a></h1>
-        <form action="search.php" method="get" role="search">
-            <input class="searchbar" type="search" name="search" placeholder="Search…">
+        <form method="get" role="search" class="search-wrapper" autocomplete="off">
+            <input id="search-input" class="searchbar" type="search" name="search" placeholder="Search…">
+            <div id="results-box"></div>
         </form>
         <nav class="user-nav">
             <ul id="user-controls">
@@ -60,6 +62,7 @@ require_once(__DIR__ . '/../model/authenticationClass.php');
         <p>Follow us on social media</p>
         <p>© 2023 Freelance Inc.</p>
     </footer>
+    <script src="../js/search.js"></script>
     </body>
     </html>
 <?php } ?>

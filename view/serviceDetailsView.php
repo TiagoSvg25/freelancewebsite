@@ -12,7 +12,7 @@
         <div class="service-breadcrumb">
             <a href="index.php">Home</a> &gt;
             <?php if (!empty($serviceInfo['category_name'])): ?>
-                <a href="../controller/filterController.php?category=<?php echo $serviceInfo['category']; ?>"><?php echo htmlspecialchars($serviceInfo['category_name']); ?></a> &gt;
+                <a href="../pages/filter.php?category=<?php echo $serviceInfo['category']; ?>"><?php echo htmlspecialchars($serviceInfo['category_name']); ?></a> &gt;
             <?php endif; ?>
             <span class="breadcrumb-current"><?php echo htmlspecialchars($serviceInfo['title']); ?></span>
         </div>

@@ -22,6 +22,7 @@ if (cancelEditBtn) {
     });
 }
 
+
 // Profile dropdown functionality
 const profileDropdown = document.querySelector('.profile-dropdown');
 if (profileDropdown) {

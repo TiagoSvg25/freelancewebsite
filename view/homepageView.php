@@ -10,7 +10,7 @@
         <ul id="category">
             <?php foreach ($categories as $category): ?>
               <li>
-                <a href="../controller/filterController.php?category=<?php echo $category['id']; ?>" class="link-categories">
+                <a href="../pages/filter.php?category=<?php echo $category['id']; ?>" class="link-categories">
                   <img src="../icons/techicon.png" alt="icon_tech" width="35">
                   <?php echo htmlspecialchars($category['name']); ?>
                 </a>
