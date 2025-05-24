@@ -8,9 +8,9 @@
     $database = Database::getInstance();
     $authentication = Authentication::getInstance();
     $auth = $authentication->getUser();
-    
     $status = 'client';
-
+    $isAdmin = 0;
+    
     if ($auth != null){
         $user_repository = new UserRepository($database);
         $user = $user_repository->getUserbyId($auth);

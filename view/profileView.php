@@ -148,7 +148,7 @@ function drawServiceCard($status,$services,$db) { ?>
 ?>
 
 <?php
-function drawOrderStatus($status,$sellerOrders) { ?>
+function drawOrderStatus($status,$sellerOrders,$orders) { ?>
     <div class="orders-content">
 
         <?php if ($status === 'seller'): ?>
@@ -206,7 +206,7 @@ function drawOrderStatus($status,$sellerOrders) { ?>
                                 <th>Seller</th>
                                 <th>Amount</th>
                                 <th>Status</th>
-                                <th>Date</th>
+                                <th>Delivery Time</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
@@ -216,13 +216,13 @@ function drawOrderStatus($status,$sellerOrders) { ?>
                                     <td>#<?php echo htmlspecialchars($order['id']); ?></td>
                                     <td><?php echo htmlspecialchars($order['service_title']); ?></td>
                                     <td><?php echo htmlspecialchars($order['seller_name']); ?></td>
-                                    <td>$<?php echo htmlspecialchars(number_format($order['amount'], 2)); ?></td>
+                                    <td>$<?php echo htmlspecialchars(number_format($order['price'], 2)); ?></td>
                                     <td class="status-<?php echo strtolower(htmlspecialchars($order['orderStatus'])); ?>">
                                         <?php echo htmlspecialchars($order['orderStatus']); ?>
                                     </td>
-                                    <td><?php echo htmlspecialchars(isset($order['order_date']) ? date("Y-m-d", strtotime($order['order_date'])) : 'N/A'); ?></td>
+                                    <td><?php echo htmlspecialchars($order['deliverTime']); ?></td>
                                     <td>
-                                        <a href="order.php?id=<?php echo htmlspecialchars($order['id']); ?>" class="btn view-btn">View</a>
+                                        <a href="../pages/orderDetails.php?id=<?php echo htmlspecialchars($order['id']); ?>" class="btn view-btn">View</a>
                                         <?php if ($order['orderStatus'] === 'COMPLETED' && !$order['rating']): ?>
                                             <a href="rate-order.php?id=<?php echo htmlspecialchars($order['id']); ?>" class="btn rate-btn">Rate</a>
                                         <?php endif; ?>

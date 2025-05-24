@@ -122,7 +122,7 @@
                     <a href="edit-service.php?id=<?php echo $serviceInfo['id']; ?>" class="btn edit-btn">Edit Service</a>
                 <?php else: ?>
                     <?php if ($userId): ?>
-                        <form action="place-order.php" method="post" class="order-form">
+                        <form action="../pages/paymentOrder.php?id=<?php echo $serviceInfo['id']; ?>" method="post" class="order-form">
                             <input type="hidden" name="service_id" value="<?php echo $serviceInfo['id']; ?>">
                             <button type="submit" class="btn order-btn">Order Now</button>
                         </form>

@@ -72,7 +72,7 @@
 
         public function getOrdersClient(int $userId){
             $ordersStmt = $this->database->prepare("
-                SELECT o.*, s.title as service_title, u.name as seller_name 
+                SELECT o.*, s.title as service_title, u.name as seller_name, s.price, s.deliverTime
                 FROM ServiceOrder o
                 JOIN Service s ON o.service = s.id
                 JOIN User u ON s.seller = u.id
@@ -205,6 +205,51 @@
             $stmt = $this->database->prepare($query);
             $stmt->execute($params);
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+
+        function createServiceOrder($serviceId, $buyerId, $status, $rating = null, $review = null) {
+            try {
+                $stmt = $this->database->prepare("
+                    INSERT INTO ServiceOrder (
+                        service, 
+                        buyer, 
+                        orderStatus, 
+                        rating, 
+                        review
+                    )
+                    VALUES (?, ?, ?, ?, ?)
+                ");
+                
+                $stmt->execute([
+                    $serviceId,
+                    $buyerId,
+                    $status,
+                    $rating,
+                    $review
+                ]);
+                
+                return $this->database->lastInsertId(); 
+            } catch (PDOException $e) {
+                error_log("Error creating order: " . $e->getMessage());
+                return false;
+            }
+        }
+
+        public function getOrderServicebyId (int $order_id){
+            $st = $this->database->prepare(
+                'SELECT o.*, s.deliverTime as deliverTime
+                 FROM ServiceOrder o
+                 JOIN Service s ON o.service = s.id
+                 JOIN User u ON s.seller = u.id
+                 WHERE o.id = :id
+                '
+            );
+
+            $st->execute(['id' => $order_id]);
+            $order = $st->fetch(PDO::FETCH_ASSOC);
+            return $order;
+
+
         }
     }
 
