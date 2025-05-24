@@ -16,6 +16,7 @@ require_once(__DIR__ . '/../model/authenticationClass.php');
         <link rel="stylesheet" href="../css/newservice.css">
         <link rel="stylesheet" href="../css/service.css">
         <link rel="stylesheet" href="../css/filter.css">
+        <link rel="stylesheet" href="../css/admin.css">
     </head>
     <body>
 <?php } ?>

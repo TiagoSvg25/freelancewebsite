@@ -9,6 +9,42 @@
             $this->database = $db;
         }
 
+        public function getServices(){
+            $stmt = $this->database->prepare("
+                SELECT s.*, u.name as seller_name, u.username as seller_username, c.name as category_name
+                FROM Service s
+                LEFT JOIN User u ON s.seller = u.id
+                LEFT JOIN Categories c ON s.category = c.id
+                ORDER BY s.id DESC
+            ");
+            $stmt->execute();
+            $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            return $services;
+        }
+
+        public function deleteService(int $service_id){
+            $stmt = $this->database->prepare("DELETE FROM Service WHERE id = :id");
+            return $stmt->execute(['id' => $service_id]);
+        }
+
+        public function deleteReview(int $reviewId){
+            $stmt = $this->database->prepare("UPDATE ServiceOrder SET review = NULL WHERE id = :id");
+            return $stmt->execute(['id' => $reviewId]);
+        }
+        public function getReviews(){
+            $stmt = $this->database->prepare("
+                SELECT o.*, s.title as service_title, u.name as buyer_name, u.username as buyer_username,
+                    s.id as service_id
+                FROM ServiceOrder o
+                JOIN Service s ON o.service = s.id
+                JOIN User u ON o.buyer = u.id
+                WHERE o.rating IS NOT NULL
+                ORDER BY o.id DESC
+            ");
+            $stmt->execute();
+            $reviews = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            return $reviews;
+        }
 
         public function storeService(int $sellerId, string $title, string $description, float $price, int $categoryId, int $deliverTime){
             $stmt = $this->database->prepare("

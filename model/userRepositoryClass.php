@@ -31,6 +31,22 @@
             }
         }
 
+        public function getUsers(){
+            $stmt = $this->database->prepare("SELECT * FROM User ORDER BY id");
+            $stmt->execute();
+            $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            return $users;
+        }
+
+        public function deleteUser(int $user_id){
+            $stmt = $this->database->prepare("DELETE FROM User WHERE id = :id");
+            return $stmt->execute(['id' => $user_id]);
+        }
+
+        public function elevateUsertoAdmin(int $user_id){
+            $stmt = $this->database->prepare("UPDATE User SET isAdmin = 1 WHERE id = :id");
+            return $stmt->execute(['id' => $user_id]);
+        }
 
         public function setUserInfo(string $name, string $username, string $email, string $country, string $phoneNumber, int $userID) {
             $stmt = $this->database->prepare('
