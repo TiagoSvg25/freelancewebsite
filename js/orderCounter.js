@@ -6,7 +6,7 @@ function confirmCancel(orderId) {
 
 
 function updateOrderStatus() {
-    fetch(`../api/get_order.php?order_id=${orderId}`)
+    fetch(`../controller/orderCountController.php?order_id=${orderId}`)
         .then(response => response.json())
         .then(order => {
             document.getElementById('remaining-days').textContent = order.remaining_days;

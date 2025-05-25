@@ -21,18 +21,38 @@
 <?php } ?>
 
 
-<?php function drawSellers() { ?>
+<?php function drawSellers($topsellers){ ?>
 <main>
-<section id="sellers">
-    <header><h2>Top Sellers</h2></header>
-    <article><img src="../images/62.jpg" alt="user"><div><p class="name">John Walker</p><p class="job">placeholder</p></div></article>
-    <article><img src="../images/user1.jpg" alt="user1"><div><p class="name">John Walker</p><p class="job">placeholder</p></div></article>
-    <article><img src="../images/user2.png" alt="user2"><div><p class="name">John Walker</p><p class="job">placeholder</p></div></article>
-</section>
+  <section id="sellers">
+    <header>
+      <h2>Top Sellers</h2>
+    </header>
+    <div class="scrollable">
+      <?php if (empty($topsellers) || !is_array($topsellers)): ?>
+        <p>No Sellers</p>
+      <?php else: ?>
+        <?php foreach ($topsellers as $seller): ?>
+          <article class="seller">
+            <img class="profile_pic" src="<?php echo htmlspecialchars($seller['profileImage'] ?? '../images/default_profile.jpg'); ?>" alt="user">
+            <div class="information">
+              <div class="sellerName">
+                <p>Username: <?php echo htmlspecialchars($seller['username'] ?? 'Unknown'); ?></p>
+              </div>
+              <div class="sellerRating">
+                <p>Rating: <?php echo isset($seller['rating']) ? number_format($seller['rating'], 1) : 'No rating'; ?></p>
+              </div>
+            </div>
+          </article>
+        <?php endforeach ?>
+      <?php endif; ?>
+    </div>
+  </section>
+</main>
 <?php } ?>
 
+
 <?php 
-function drawServices($popularServices) { ?>
+function drawServices($popularServices,$database) { ?>
 <div class="profile-content">
     <section class="services-section">
         <?php if (empty($popularServices)): ?>
@@ -66,7 +86,7 @@ function drawServices($popularServices) { ?>
                                     <p class="price">$<?php echo htmlspecialchars(number_format($popularService['price'], 2)); ?></p>
                                     <p class="rating">
                                         <?php echo $popularService['average_rating'] ? number_format($popularService['average_rating'], 1) . ' ★' : 'Not rated'; ?>
-                                        (<?php echo $popularService['order_count']; ?> orders)
+                                        (<?php echo $popularService['total_orders']; ?> orders)
                                     </p>
                                 </div>
                                 

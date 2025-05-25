@@ -29,4 +29,13 @@
     }
 
     $tagsService = $tags->getTagsService($service_id);
+
+    if($_SERVER['REQUEST_METHOD'] === 'POST' && isset(($_POST['order_id'])) && isset($_POST['rating'])) {
+        $rating = $_POST['rating'];
+        $reviewText = $_POST['reviewText'];
+        $service->addReview($_POST['order_id'], $rating, $reviewText);
+        header("Location: /pages/orderDetails.php?id=$order_id");
+        exit;
+    }
+
 ?>

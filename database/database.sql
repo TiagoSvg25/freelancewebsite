@@ -23,6 +23,7 @@ CREATE TABLE User (
     phoneNumber TEXT,
     userStatus TEXT CHECK (userStatus IN ('client', 'seller', 'admin')) NOT NULL DEFAULT 'client',
     isAdmin INTEGER CHECK (isAdmin IN (0, 1)) DEFAULT 0,
+    rating REAL DEFAULT 0,
     currency TEXT
 );
 
@@ -46,10 +47,11 @@ CREATE TABLE Service (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     seller INTEGER NOT NULL,
     title TEXT NOT NULL,
-    descript TEXT,
+    description TEXT,
     price REAL NOT NULL,
     category INTEGER,
     deliverTime INTEGER,
+    rating REAL DEFAULT 0,
     FOREIGN KEY (seller) REFERENCES User(id)
         ON DELETE CASCADE ON UPDATE CASCADE,
     FOREIGN KEY (category) REFERENCES Categories(id)
@@ -117,4 +119,32 @@ BEGIN
         original_days = (SELECT deliverTime FROM Service WHERE id = NEW.service),
         remaining_days = (SELECT deliverTime FROM Service WHERE id = NEW.service)
     WHERE id = NEW.id;
+END;
+-- Triggers
+
+CREATE TRIGGER IF NOT EXISTS service_rating
+AFTER Update ON ServiceOrder
+when New.rating IS  NOT NULL
+BEGIN
+    UPDATE Service
+    SET rating = (SELECT AVG(rating) FROM ServiceOrder WHERE service = New.service)
+    WHERE id = New.service;
+END;
+
+CREATE TRIGGER IF NOT EXISTS USER_RATING
+AFTER UPDATE ON service
+WHEN New.rating IS NOT NULL
+BEGIN
+    UPDATE User
+    SET rating = (SELECT AVG(rating) FROM Service WHERE seller = New.seller)
+    WHERE id = New.seller;
+END;
+
+
+CREATE TRIGGER IF NOT EXISTS service_updates
+AFTER DELETE ON Service
+BEGIN
+    DELETE FROM ServiceOrder WHERE service = Old.id;
+    DELETE FROM ServiceTags WHERE service = Old.id;
+    DELETE FROM ServiceImages WHERE service = Old.id;
 END;

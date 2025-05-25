@@ -83,8 +83,8 @@
             </div>
 
             <div class="seller-info">
-                <a href="../pages/profile.php?id=<?php echo $serviceInfo['seller_id']; ?>" class="seller-link">
-                    <img src="<?php echo htmlspecialchars($serviceInfo['seller_image'] ?? '../images/default_user.jpg'); ?>" alt="<?php echo htmlspecialchars($serviceInfo['seller_name']); ?>">
+                <a href="/pages/profile.php?id=<?php echo $serviceInfo['seller_id']; ?>" class="seller-link">
+                    <img src="<?php echo htmlspecialchars($serviceInfo['seller_image'] ?? '/images/default_user.png'); ?>" alt="<?php echo htmlspecialchars($serviceInfo['seller_name']); ?>">
                     <div class="seller-text">
                         <span class="seller-name"><?php echo htmlspecialchars($serviceInfo['seller_name']); ?></span>
                         <span class="seller-username">@<?php echo htmlspecialchars($serviceInfo['seller_username']); ?></span>
@@ -108,17 +108,35 @@
             <?php endif; ?>
 
             <div class="service-actions">
-                <form action="../controller/order_deleteController.php" method="post" class="order-form">
+                <?php if($orderInfo[' orderStatus']==='DELIVERED'):?>
+                    <span class="order-status delivered">Order delivered. Awaiting review.</span>
+                    <form action="/controller/orderDetailsController.php" method="post" class="review-form">
+                        <input type="hidden" name="order_id" value="<?php echo htmlspecialchars($orderInfo['id']); ?>">
+                        <label for="rating">Rating:</label>
+                        <select name="rating" id="rating" required>
+                        <option value="">Select</option>
+                        <?php for ($i = 5; $i >= 1; $i--): ?>
+                            <option value="<?php echo $i; ?>"><?php echo $i; ?>★</option>
+                        <?php endfor; ?>
+                        </select>
+                        <br>
+                        <label for="review">Review:</label>
+                        <textarea name="review" id="review" rows="3" maxlength="500"></textarea>
+                        <br>
+                        <button type="submit" class="review-button">Submit Review</button>
+                    </form>
+                <?php endif; ?>
+                <form action="/controller/order_deleteController.php" method="post" class="order-form">
                     <input type="hidden" name="order_id" value="<?php echo $orderInfo['id']; ?>">
                     <button type="submit" class="btn order-btn"  name="action" value="cancel" onclick="confirmCancel()">Cancel Order</button>
                 </form>
-            <a href="../pages/messages.php?contact_id=<?php echo $serviceInfo['seller_id']; ?>" class="btn message-btn">
+            <a href="pages/messages.php?contact_id=<?php echo $serviceInfo['seller_id']; ?>" class="btn message-btn">
             Message <?php echo ($user_id == 'seller') ? 'seller' : 'buyer'; ?>
             </a>
             </div>
         </div>
     </div>
 </main> 
-<script src="../js/orderCount.js"></script>
+<script src="/js/orderCount.js"></script>
 <script>setupDeliveryCounter(<?= $orderInfo['id'] ?>);</script> 
 <?php }?>

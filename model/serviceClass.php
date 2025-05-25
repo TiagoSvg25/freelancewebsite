@@ -350,21 +350,59 @@
                 return false;
             }
         }
+
         public function getPopularServices(){
-            $popularServices=$this->database->prepare("
-            Select S.id, S.rating as ,S.Title,U.username,U.profileImage,S.price From Service S
-            join User U on S.seller = U.id
-            Where S.id in (Select service From ServiceOrder Group By service Order By Count(service) Desc Limit 5)
+            $popularServices = $this->database->prepare("
+                SELECT 
+                    S.id, 
+                    S.rating AS average_rating, 
+                    S.title, 
+                    U.username, 
+                    U.profileImage, 
+                    S.price, 
+                    S.description,
+                    OrderCounts.total_orders
+                FROM Service S
+                JOIN User U ON S.seller = U.id
+                JOIN (
+                    SELECT service, COUNT(*) AS total_orders
+                    FROM ServiceOrder
+                    GROUP BY service
+                    ORDER BY total_orders DESC
+                    LIMIT 5
+                ) AS OrderCounts ON S.id = OrderCounts.service
             ");
+            
             $popularServices->execute();
             $popularServices = $popularServices->fetchAll(PDO::FETCH_ASSOC);
-            foreach ($popularServices as &$service){
-                $popularServicesImages=$this->database->prepare("Select image from ServiceImages where service= :id;");
-                $popularServicesImages->execute(['id'=>$service['id']]);
-                $service['images']= $popularServicesImages->fetchAll(PDO::FETCH_COLUMN);
+
+            foreach ($popularServices as &$service) {
+                $popularServicesImages = $this->database->prepare("
+                    SELECT image 
+                    FROM ServiceImages 
+                    WHERE service = :id
+                ");
+                $popularServicesImages->execute(['id' => $service['id']]);
+                $service['images'] = $popularServicesImages->fetchAll(PDO::FETCH_COLUMN);
             }
+
             return $popularServices;
-        }   
+        }
+
+        public function addReview(int $orderId, int $rating, string $reviewText){
+            $newreview = $this->database->prepare("
+                UPDATE ServiceOrder 
+                SET rating = :rating, review = :review 
+                WHERE id = :orderId
+            ");
+            return $newreview->execute([
+                'rating' => $rating,
+                'review' => $reviewText,
+                'orderId' => $orderId,
+                'status' => 'COMPLETED'
+            ]);
+        }
+        
     }
 
 ?>

@@ -1,9 +1,9 @@
-<?php function drawViewService($serviceInfo,$imagesService){ ?>
+<?php function drawViewService($serviceInfo, $imagesService) { ?>
     <?php 
     // Corrigir os caminhos das imagens antes do uso
     foreach ($imagesService as $index => $image) {
-        if (substr($image, 0, 3) !== '../') {
-            $imagesService[$index] = '../' . $image;
+        if (isset($image['image']) && substr($image['image'], 0, 3) !== '../') {
+            $imagesService[$index]['image'] = '../' . $image['image'];
         }
     }
     ?>
@@ -12,7 +12,9 @@
         <div class="service-breadcrumb">
             <a href="index.php">Home</a> &gt;
             <?php if (!empty($serviceInfo['category_name'])): ?>
-                <a href="../pages/filter.php?category=<?php echo $serviceInfo['category']; ?>"><?php echo htmlspecialchars($serviceInfo['category_name']); ?></a> &gt;
+                <a href="../pages/filter.php?category=<?php echo $serviceInfo['category']; ?>">
+                    <?php echo htmlspecialchars($serviceInfo['category_name']); ?>
+                </a> &gt;
             <?php endif; ?>
             <span class="breadcrumb-current"><?php echo htmlspecialchars($serviceInfo['title']); ?></span>
         </div>
@@ -20,14 +22,14 @@
         <div class="service-content">
             <div class="service-gallery">
                 <div class="main-image">
-                    <img id="current-image" src="<?php echo htmlspecialchars($imagesService[0]); ?>" alt="<?php echo htmlspecialchars($serviceInfo['title']); ?>">
+                    <img id="current-image" src="<?php echo htmlspecialchars($imagesService[0]['image'] ?? '../images/default_service.jpg'); ?>" alt="<?php echo htmlspecialchars($serviceInfo['title']); ?>">
                 </div>
 
                 <?php if (count($imagesService) > 1): ?>
                     <div class="thumbnail-container">
                         <?php foreach ($imagesService as $index => $image): ?>
                             <div class="thumbnail <?php echo $index === 0 ? 'active' : ''; ?>" data-index="<?php echo $index; ?>">
-                                <img src="<?php echo htmlspecialchars($image); ?>" alt="Thumbnail <?php echo $index + 1; ?>">
+                                <img src="<?php echo htmlspecialchars($image['image']); ?>" alt="Thumbnail <?php echo $index + 1; ?>">
                             </div>
                         <?php endforeach; ?>
                     </div>
@@ -119,7 +121,7 @@
 
             <div class="service-actions">
                 <?php if ($isOwner): ?>
-                    <a href="edit-service.php?id=<?php echo $serviceInfo['id']; ?>" class="btn edit-btn">Edit Service</a>
+                    <a href="../pages/editService.php?id=<?php echo $serviceInfo['id']; ?>" class="btn edit-btn">Edit Service</a>
                 <?php else: ?>
                     <?php if ($userId): ?>
                         <form action="../pages/paymentOrder.php?id=<?php echo $serviceInfo['id']; ?>" method="post" class="order-form">

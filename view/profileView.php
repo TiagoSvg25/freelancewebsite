@@ -132,7 +132,7 @@ function drawServiceCard($status,$services,$db) { ?>
                                 </div>
                                 
                                 <div class="service-actions">
-                                    <a href="edit-service.php?id=<?php echo $service['id']; ?>" class="btn edit-service-btn">Edit</a>
+                                    <a href="../pages/editService.php?id=<?php echo $service['id']; ?>" class="btn edit-service-btn">Edit</a>
                                     <a href="service.php?id=<?php echo $service['id']; ?>" class="btn view-btn">View</a>
                                 </div>
                             </div>

@@ -12,6 +12,8 @@ const userId = window.appData.userId;
 const placeholder = document.getElementById('chatPlaceholder');
 const chatBox = document.getElementById('chatMessages');
 const messagesList = document.getElementById('messagesList');
+const sidebar = document.querySelector('.conversation-sidebar');
+const chatArea=document.querySelector('.chat-area');
 const chatWith = document.getElementById('chatWith');
 const msgInput = document.getElementById('messageInput');
 const sendBtn = document.getElementById('sendMessage');
@@ -75,8 +77,9 @@ async function loadConversation(item) {
     document.querySelectorAll('.conversation-item').forEach(el => el.classList.remove('active'));
     item.classList.add('active');
 
+
     try {
-        const res = await fetch(`../controller/chatAreaController.php?action=fetch&other_id=${currentOtherId}`);
+        const res = await fetch(`/controller/chatAreaController.php?action=fetch&other_id=${currentOtherId}`);
         const data = await res.json();
 
         messagesList.innerHTML = data.map(msgHTML).join('');
@@ -124,7 +127,7 @@ async function sendMessage() {
     if (!text || !currentOtherId) return;
         msgInput.value = '';
         try {
-            const res = await fetch('../controller/chatAreaController.php', {
+            const res = await fetch('/controller/chatAreaController.php', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded'
@@ -179,7 +182,11 @@ function refreshSidebarPreview(otherId, msg) {
 /* =========================
  *  EVENT LISTENERS
  * ========================= */
-document.querySelectorAll('.conversation-item').forEach(el => el.addEventListener('click', () => loadConversation(el)));
+document.querySelectorAll('.conversation-item').forEach(el => el.addEventListener('click', () =>{ 
+    loadConversation(el);
+    sidebar.classList.remove('active');
+    chatArea.classList.add('active');
+}));
 sendBtn.addEventListener('click', sendMessage);
 msgInput.addEventListener('keydown', e => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -187,3 +194,5 @@ msgInput.addEventListener('keydown', e => {
         sendMessage();
     }
 });
+
+
