@@ -14,7 +14,7 @@
     $service_id = (int) $_POST['service_id'];
     $buyer_id = (int) $_POST['user_id'];
 
-    $status = 'In progress';
+    $status = 'IN_PROGRESS';
     $serviceInformation = $service->getServiceDetails($service_id);
     
     $service->createServiceOrder($service_id, $buyer_id, $status);

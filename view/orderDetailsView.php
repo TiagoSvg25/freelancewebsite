@@ -108,13 +108,17 @@
             <?php endif; ?>
 
             <div class="service-actions">
-                <form action="../pages/paymentOrder.php?id=<?php echo $serviceInfo['id']; ?>" method="post" class="order-form">
-                    <input type="hidden" name="service_id" value="<?php echo $serviceInfo['id']; ?>">
-                    <button type="submit" class="btn order-btn">Cancel Order</button>
+                <form action="../controller/order_deleteController.php" method="post" class="order-form">
+                    <input type="hidden" name="order_id" value="<?php echo $orderInfo['id']; ?>">
+                    <button type="submit" class="btn order-btn"  name="action" value="cancel" onclick="confirmCancel()">Cancel Order</button>
                 </form>
-                        <a href="../pages/messages.php?contact_id=<?php echo $serviceInfo['seller_id']; ?>" class="btn message-btn">Message Seller</a>
+            <a href="../pages/messages.php?contact_id=<?php echo $serviceInfo['seller_id']; ?>" class="btn message-btn">
+            Message <?php echo ($user_id == 'seller') ? 'seller' : 'buyer'; ?>
+            </a>
             </div>
         </div>
     </div>
-</main>  
+</main> 
+<script src="../js/orderCount.js"></script>
+<script>setupDeliveryCounter(<?= $orderInfo['id'] ?>);</script> 
 <?php }?>

@@ -7,6 +7,11 @@ const fullNameInput = document.getElementById("fullName");
 const termsCheckbox = document.getElementById("termsCheckbox");
 
 
+
+window.addEventListener('DOMContentLoaded', function() {
+        toggleForm('mb'); 
+});
+
 function validatePhoneNumber(phoneElement) {
     const phone = phoneElement.value;
 

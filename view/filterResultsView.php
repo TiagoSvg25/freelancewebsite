@@ -1,15 +1,14 @@
 <?php function drawTitle($categoryName){ ?>
         <main>
             <header>
-                <h1><?php echo htmlspecialchars($categoryName)?></h1>
+                <h1>Results</h1>
+                <img src="../icons/filter.png" alt="Filter icon" class="filter-icon" id="filterToggle">
             </header>
 <?php } ?>
 
 <?php function drawFilterOptions($categories) { ?>
   <link rel="stylesheet" href="../styles/filter.css">
   <div class="filter-container">
-    <img src="../icons/filter.png" alt="Filter icon" class="filter-icon" id="filterToggle">
-
     <form method="get" action="filter.php" id="filterForm">
         <div class="filter-main">
             <div class="filter-categories">
@@ -35,28 +34,30 @@
                 <option value="rating">Rating</option>
                 <option value="ord">Number Orders</option>
                 </select>
-
+                <span class="error-message"></span>
+                
                 <label for="order">Order by:</label>
                 <select id="order" name="order">
                 <option value="none">None</option>
                 <option value="asc">Ascendent</option>
                 <option value="desc">Descendent</option>
                 </select>
-            </div>
-
-            <div class="filter-group price-rating">
-                <label for="max">Max Price:</label>
-                <input type="number" id="max" name="max">
-                <span class="error-message"></span>
-
-                <label for="rat">Min Rating:</label>
-                <input type="number" id="rat" name="rat">
-                <span class="error-message"></span>
-
-                <label for="ord">Min Orders:</label>
-                <input type="number" id="ord" name="ord">
                 <span class="error-message"></span>
             </div>
+
+                <div class="filter-group price-rating">
+                    <label for="max">Max Price:</label>
+                    <input type="number" id="max" name="max">
+                    <span class="error-message"></span>
+
+                    <label for="rat">Min Rating:</label>
+                    <input type="number" id="rat" name="rat">
+                    <span class="error-message"></span>
+
+                    <label for="ord">Min Orders:</label>
+                    <input type="number" id="ord" name="ord">
+                    <span class="error-message"></span>
+                </div>
             </div>
 
         </div>

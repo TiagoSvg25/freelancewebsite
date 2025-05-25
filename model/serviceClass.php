@@ -48,13 +48,13 @@
 
         public function storeService(int $sellerId, string $title, string $description, float $price, int $categoryId, int $deliverTime){
             $stmt = $this->database->prepare("
-                    INSERT INTO Service (seller, title, description, price, category, deliverTime)
+                    INSERT INTO Service (seller, title, descript, price, category, deliverTime)
                     VALUES (:seller, :title, :description, :price, :category, :deliverTime)
                 ");
             $stmt->execute([
                 'seller'      => $sellerId,
                 'title'       => $title,
-                'description' => $description,
+                'descript' => $description,
                 'price'       => $price,
                 'category'    => $categoryId,
                 'deliverTime' => $deliverTime,
@@ -65,7 +65,7 @@
 
         public function getServicebyCategory(int $categoryID){
             $st = $this->database->prepare('SELECT * FROM Service WHERE category = :categoryId');
-            $st->execute();
+            $st->execute(['categoryId' => $categoryID]);
             return $st->fetchAll();
         }
 
@@ -286,6 +286,41 @@
             return $order;
 
 
+        }
+
+        public function updateOrderDeliveryDays($orderId, $remainingDays) {
+            // Determina o novo status baseado nos dias restantes
+            $newStatus = ($remainingDays <= 0) ? 'Delayed' : 'In progress';
+            
+            $stmt = $this->database->prepare("
+                UPDATE ServiceOrder 
+                SET remaining_days = :remainingDays, 
+                    last_updated = CURRENT_TIMESTAMP,
+                    orderStatus = :status
+                WHERE id = :orderId
+            ");
+            
+            return $stmt->execute([
+                'remainingDays' => $remainingDays,
+                'status' => $newStatus,
+                'orderId' => $orderId
+            ]);
+        }
+
+        public function deleteOrder($order_id){
+            $stmt = $this->database->prepare("DELETE FROM ServiceOrder WHERE id = :id");
+            return $stmt->execute(['id' => $order_id]);
+        }
+
+        public function deliverOrder($order_id){
+            try {
+                $stmt = $this->database->prepare("UPDATE ServiceOrder SET orderStatus = 'DELIVERED' WHERE id = :id");
+                $stmt->bindParam(':id', $order_id, PDO::PARAM_INT);
+                return $stmt->execute();
+            } catch (PDOException $e) {
+                error_log("Error in deliverOrder: " . $e->getMessage());
+                return false;
+            }
         }
     }
 

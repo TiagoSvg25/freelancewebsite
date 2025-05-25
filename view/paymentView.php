@@ -24,15 +24,16 @@
     <section>
         <h2>Select a payment method</h2>
         <div class="payment-methods">
-            <label>
-                <input type="radio" name="payment_method" value="mb" onclick="toggleForm('mb')" required>
-                <img src="../images/mbWay.png" alt="MBway" width="100">
-                MBWay
+            <input type="radio" name="payment_method" id="mbway" value="mb" checked onclick="toggleForm('mb')">
+            <label for="mbway">
+                <img src="../images/mbWay.png" alt="MBWay">
+                <span>MBWay</span>
             </label>
-            <label>
-                <input type="radio" name="payment_method" value="card" onclick="toggleForm('card')" required>
-                <img src="../images/mastercard.png" alt="MasterCard" width="100">
-                MasterCard
+
+            <input type="radio" name="payment_method" id="mastercard" value="card" onclick="toggleForm('card')">
+            <label for="mastercard">
+                <img src="../images/mastercard.png" alt="MasterCard">
+                <span>MasterCard</span>
             </label>
         </div>
     </section>
@@ -48,12 +49,11 @@
         </div>
     </section>
     
-    <div>
+    <div class="price-box">
         <p>Value to Pay</p>
-        <p><?php echo htmlspecialchars($serviceInfo['price']); ?></p>
-        <button type="submit" id="submitBtn">Confirm Payment</button>
+        <p><?php echo htmlspecialchars($serviceInfo['price']); ?> €</p>
     </div>
-    
+    <button type="submit" id="submitBtn">Confirm Payment</button>
     <label>
         <input type="checkbox" name="terms" required> 
         I accept the Terms & Conditions

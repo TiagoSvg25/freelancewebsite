@@ -151,32 +151,129 @@
 
 
 /*------ Filters ----------*/
-.filter-container {
-  display: flex;
-  align-items: flex-start;
-  gap: 1em;
-  font-size: 1em;
+
+.filter-container { 
+  position: relative;
   max-width: 60em;
   margin: 0 auto;
-  padding: 1em;
+  padding: 0 1em 1em;
 }
 
+
 .filter-icon {
-  height: 2.5em;
+  height: 2em;
   cursor: pointer;
   transition: transform 0.3s ease;
+  margin-left: 1em;
+}
+
+.filter-icon:hover {
+  transform: scale(1.1);
 }
 
 #filterForm {
-  overflow: hidden;
-  max-height: 0;
-  opacity: 0;
-  transition: max-height 0.4s ease, opacity 0.3s ease;
+  display: none;
+  background: white;
+  padding: 1.5em;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  margin-top: 0.5em;
   width: 100%;
 }
 
 #filterForm.active {
-  max-height: 100em;
-  opacity: 1;
+  display: block;
 }
 
+
+.filter-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+}
+
+.filter-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+  align-items: center;
+}
+
+.filter-categories p {
+  margin: 0 0 0.5em 0;
+  font-weight: bold;
+  width: 100%;
+}
+
+.category-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  white-space: nowrap;
+}
+
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5em;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+  min-width: 200px;
+}
+
+.filter-group label {
+  font-weight: 500;
+  font-size: 0.9em;
+}
+
+.filter-group select, 
+.filter-group input {
+  padding: 0.5em;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  width: 100%;
+}
+
+.price-rating {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1.5em;
+}
+
+.price-rating .filter-group {
+  min-width: 120px;
+}
+
+.filter-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1em;
+  margin-top: 1em;
+}
+
+.btn-clear, .btn-apply {
+  padding: 0.6em 1.2em;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-clear {
+  background: #f5f5f5;
+}
+
+.btn-apply {
+  background: #007bff;
+  color: white;
+}
+
+.error-message {
+  color: #dc3545;
+  font-size: 0.8em;
+}

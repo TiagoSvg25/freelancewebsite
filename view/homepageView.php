@@ -80,7 +80,10 @@
         <h3>Login</h3>
         <form action="../controller/loginController.php" method="post">
           <input type="text" name="username" placeholder="Username" required>
+          <span class="error-message" id="username-error"></span>
+          
           <input type="password" name="password" placeholder="Password" required>
+          <span class="error-message" id="password-error"></span>
           <button type="submit">Login</button>
         </form>
         <p>Don't have an account? <a href="#" onclick="showAuthForm('register')">Register here</a></p>

@@ -179,9 +179,12 @@ function drawOrderStatus($status,$sellerOrders,$orders) { ?>
                                     </td>
                                     <td><?php echo $order['rating'] ? htmlspecialchars($order['rating']) . ' ★' : 'Not rated'; ?></td>
                                     <td>
-                                        <a href="order.php?id=<?php echo htmlspecialchars($order['id']); ?>" class="btn view-btn">View</a>
+                                        <a href="../pages/orderDetails.php?id=<?php echo htmlspecialchars($order['id']); ?>" class="btn view-btn">View</a>
                                         <?php if ($order['orderStatus'] === 'IN_PROGRESS'): ?>
-                                            <a href="deliver-order.php?id=<?php echo htmlspecialchars($order['id']); ?>" class="btn deliver-btn">Deliver</a>
+                                            <form action="../controller/order_deleteController.php" method="post" class="order-form">
+                                                <input type="hidden" name="order_id" value="<?php echo $order['id']; ?>">
+                                                <button type="submit" class="btn view-btn" name="action" value="deliver" style="background-color: green;">Deliver</button>
+                                            </form>
                                         <?php endif; ?>
                                     </td>
                                 </tr>
@@ -220,10 +223,16 @@ function drawOrderStatus($status,$sellerOrders,$orders) { ?>
                                     <td class="status-<?php echo strtolower(htmlspecialchars($order['orderStatus'])); ?>">
                                         <?php echo htmlspecialchars($order['orderStatus']); ?>
                                     </td>
-                                    <td><?php echo htmlspecialchars($order['deliverTime']); ?></td>
+                                    <td>
+                                        <?php if ($order['orderStatus'] === 'DELIVERED'): ?>
+                                            <?php echo htmlspecialchars(0) ?>
+                                        <?php endif; ?>
+                                        <?php if ($order['orderStatus'] !== 'DELIVERED'): ?>
+                                            <?php echo htmlspecialchars($s = $order['remaining_days'] <= 0 ? 0 :  $order['remaining_days']); ?></td>
+                                        <?php endif; ?>    
                                     <td>
                                         <a href="../pages/orderDetails.php?id=<?php echo htmlspecialchars($order['id']); ?>" class="btn view-btn">View</a>
-                                        <?php if ($order['orderStatus'] === 'COMPLETED' && !$order['rating']): ?>
+                                        <?php if ($order['orderStatus'] === 'DELIVERED' && !$order['rating']): ?>
                                             <a href="rate-order.php?id=<?php echo htmlspecialchars($order['id']); ?>" class="btn rate-btn">Rate</a>
                                         <?php endif; ?>
                                     </td>

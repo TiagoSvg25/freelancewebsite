@@ -268,8 +268,27 @@ input:checked+.slider:before {
     transition: background-color 0.2s;
 }
 
+
 .btn:hover {
     background-color: #1976d2;
+}
+
+#bt {
+    padding-top: 0.2em;
+    /* General button style */
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    background-color: #f32121;
+    /* Default blue for general .btn */
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+#bt:hover {
+    background-color: #d21919;
 }
 
 .service-cards {
@@ -373,6 +392,12 @@ input:checked+.slider:before {
     padding: 1rem;
     border-bottom: 1px solid #eee;
     text-align: left;
+}
+.orders-table td:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; /* Espaçamento entre os botões */
+  align-items: flex-start; /* Alinha à esquerda */
 }
 
 .orders-table th {
