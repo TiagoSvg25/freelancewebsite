@@ -32,8 +32,8 @@
         <p>No Sellers</p>
       <?php else: ?>
         <?php foreach ($topsellers as $seller): ?>
-          <article class="seller">
-            <img class="profile_pic" src="<?php echo htmlspecialchars($seller['profileImage'] ?? '../images/default_profile.jpg'); ?>" alt="user">
+          <a href="" class="seller">
+            <img class="profile_pic" src="<?php echo htmlspecialchars($seller['profileImage'] ?: '/images/default_profile.jpg'); ?>" alt="user">
             <div class="information">
               <div class="sellerName">
                 <p><?php echo htmlspecialchars($seller['username'] ?? 'Unknown'); ?></p>
@@ -42,7 +42,7 @@
                 <p>Rating: <?php echo isset($seller['rating']) ? number_format($seller['rating'], 1) : 'No rating'; ?></p>
               </div>
             </div>
-          </article>
+          </a>
         <?php endforeach ?>
       <?php endif; ?>
     </div>
@@ -145,8 +145,9 @@ function drawServices($popularServices,$database) { ?>
         <p>Already have an account? <a href="#" onclick="showAuthForm('login')">Login here</a></p>
       </div>
     </div>
-  </div>
 </div>
+</div>
+<script src="/js/authPopup.js"></script>
 <?php } ?>
 
 
