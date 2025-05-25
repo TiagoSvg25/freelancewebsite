@@ -21,16 +21,34 @@ require_once(__DIR__ . '/../model/authenticationClass.php');
     <body>
 <?php } ?>
 
-<?php function drawTopBar($status,$isAdmin) { ?>
+<?php function drawTopBar($status, $isAdmin) { ?>
     <header id="TopBar">
-        <h1><a href="../pages/homepage.php">FreeLance</a></h1>
-        <form method="get" role="search" class="search-wrapper" autocomplete="off">
+        <a href="../pages/homepage.php"><h1>FreeLance</h1></a>
+        <form method="get" action="../pages/filter.php" role="search" autocomplete="off" id="search-form">
             <input id="search-input" class="searchbar" type="search" name="search" placeholder="Search…">
             <div id="results-box"></div>
         </form>
         <nav class="user-nav">
             <ul id="user-controls">
-                <?php if (Authentication::getInstance()->getUser()) drawLogoutForm($status,$isAdmin); else drawLoginForm(); ?>
+                <?php if (!Authentication::getInstance()->getUser()): ?>
+                    <li><a href="#" onclick="openAuthPopup('login')">Login</a></li>
+                    <li><a class="register" href="#" onclick="openAuthPopup('register')">Join Now</a></li>
+                <?php else: ?>
+                    <?php if ($isAdmin == 1): ?>
+                        <li><a href="admin.php">Admin Panel</a></li>
+                    <?php endif; ?>
+                    <li><a href="../pages/messages.php">Messages</a></li>
+                    <li class="profile-dropdown">
+                        <div class="profile-icon">
+                            <img src="<?php echo htmlspecialchars($_SESSION['profileImage'] ?? '../images/default_user.jpg'); ?>" alt="Avatar">
+                            <span><?php echo htmlspecialchars($_SESSION['username']); ?></span>
+                        </div>
+                        <ul class="dropdown-menu">
+                            <li><a href="../pages/profile.php">Profile</a></li>
+                            <li><a href="../controller/logoutController.php" class="logout">Logout</a></li>
+                        </ul>
+                    </li>
+                <?php endif; ?>
             </ul>
         </nav>
     </header>
@@ -44,7 +62,7 @@ require_once(__DIR__ . '/../model/authenticationClass.php');
 <?php function drawLogoutForm($status, $isAdmin) { ?>
     <?php if ($isAdmin == 1): ?>
         <li><a href="admin.php">Admin Panel</a></li>
-                    <?php endif; ?>
+    <?php endif; ?>
     <li><a href="../pages/messages.php">Messages</a></li>
     <li class="profile-dropdown">
         <div class="profile-icon">
@@ -58,7 +76,6 @@ require_once(__DIR__ . '/../model/authenticationClass.php');
     </li>
 <?php } ?>
 
-
 <?php function drawFooter() { ?>
     <footer>
         <h3>About us</h3>
@@ -67,6 +84,7 @@ require_once(__DIR__ . '/../model/authenticationClass.php');
         <p>© 2023 Freelance Inc.</p>
     </footer>
     <script src="../js/search.js"></script>
+    <script src="../js/search-redirect.js"></script>
     </body>
     </html>
 <?php } ?>

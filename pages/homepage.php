@@ -15,7 +15,6 @@
     drawNavCategories($categories,$logged);
     drawSellers($topsellers);
     drawServices($popularServices,$database);
-    drawCommunity();
     drawPopup();
     drawFooter();         
 ?>
