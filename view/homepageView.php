@@ -36,7 +36,7 @@
             <img class="profile_pic" src="<?php echo htmlspecialchars($seller['profileImage'] ?? '../images/default_profile.jpg'); ?>" alt="user">
             <div class="information">
               <div class="sellerName">
-                <p>Username: <?php echo htmlspecialchars($seller['username'] ?? 'Unknown'); ?></p>
+                <p><?php echo htmlspecialchars($seller['username'] ?? 'Unknown'); ?></p>
               </div>
               <div class="sellerRating">
                 <p>Rating: <?php echo isset($seller['rating']) ? number_format($seller['rating'], 1) : 'No rating'; ?></p>
@@ -105,21 +105,6 @@ function drawServices($popularServices,$database) { ?>
 <?php 
 } 
 ?>
-
-
-<?php function drawCommunity() { ?>
-  <section id="freelance">
-      <img src="../icons/image1.jpg" alt="Community">
-      <aside class="cta-content">
-          <h2>ty?</h2>
-          <p>Check out all the available services—and if you've got skills to offer, why not become a freelancer?</p>
-          <button onclick="openAuthPopup('register')">Join Now</button>
-      </aside>
-  </section>
-  </main>
-  <script src="../js/authPopup.js"></script>
-  <script src="../js/mainlogic.js"></script>
-<?php } ?>
 
 
 <?php function drawPopup() { ?>
