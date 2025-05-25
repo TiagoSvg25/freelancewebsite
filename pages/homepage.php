@@ -12,8 +12,8 @@
     drawHeader();         
     drawTopBar($status,$isAdmin);         
     drawNavCategories($categories,$logged);
-    drawSellers();
-    drawServices();
+    drawSellers($topsellers);
+    drawServices($popularServices);
     drawCommunity();
     drawPopup();
     drawFooter();         

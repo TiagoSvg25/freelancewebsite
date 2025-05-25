@@ -54,10 +54,15 @@
         }
 
         public function getServiceImages(int $serviceId){
-            $imgStmt = $this->database->prepare("SELECT image FROM ServiceImages WHERE service = :id");
+            $imgStmt = $this->database->prepare("SELECT ServiceImages.id,image FROM ServiceImages WHERE service = :id");
             $imgStmt->execute(['id' => $serviceId]);
-            $images = $imgStmt->fetchAll(PDO::FETCH_COLUMN);
+            $images = $imgStmt->fetchAll(PDO::FETCH_ASSOC);
             return $images;
+        }
+        public function deleteServiceImage($imageid){
+            $result = $this->database->prepare("DELETE FROM ServiceImages WHERE id = :imageid");
+            $result->execute(['imageid' => $imageid]);
+            
         }
     }
 

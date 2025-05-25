@@ -48,13 +48,13 @@
 
         public function storeService(int $sellerId, string $title, string $description, float $price, int $categoryId, int $deliverTime){
             $stmt = $this->database->prepare("
-                    INSERT INTO Service (seller, title, descript, price, category, deliverTime)
+                    INSERT INTO Service (seller, title, description, price, category, deliverTime)
                     VALUES (:seller, :title, :description, :price, :category, :deliverTime)
                 ");
             $stmt->execute([
                 'seller'      => $sellerId,
                 'title'       => $title,
-                'descript' => $description,
+                'description' => $description,
                 'price'       => $price,
                 'category'    => $categoryId,
                 'deliverTime' => $deliverTime,
@@ -62,7 +62,21 @@
             $serviceId = $this->database->lastInsertId();
             return $serviceId;
         }
-
+        public function updateService(int $serviceId, string $title, string $description, float $price, int $categoryId, int $deliverTime){
+            $update = $this->database->prepare("
+                UPDATE Service 
+                SET title = :title, description = :description, price = :price, category = :category, deliverTime = :deliverTime
+                WHERE id = :id
+            ");
+            return $update->execute([
+                'id'          => $serviceId,
+                'title'       => $title,
+                'description' => $description,
+                'price'       => $price,
+                'category'    => $categoryId,
+                'deliverTime' => $deliverTime,
+            ]);
+        }
         public function getServicebyCategory(int $categoryID){
             $st = $this->database->prepare('SELECT * FROM Service WHERE category = :categoryId');
             $st->execute(['categoryId' => $categoryID]);
@@ -133,7 +147,6 @@
             return $sellerOrders;
         }
         public function getServiceDetails(int $serviceId){
-            // Fetch service details
             $stmt = $this->database->prepare("
                 SELECT s.*, u.id as seller_id, u.name as seller_name, u.username as seller_username, 
                     u.profileImage as seller_image, c.name as category_name,
@@ -149,7 +162,22 @@
             $service = $stmt->fetch(PDO::FETCH_ASSOC);
             return $service;
         }
-
+        public function getServiceDetailsWithCategoryId(int $serviceId){
+            $stmt = $this->database->prepare("
+                SELECT s.*, u.id as seller_id, u.name as seller_name, u.username as seller_username, 
+                    u.profileImage as seller_image, c.name as category_name,c.id as category_id,
+                    AVG(o.rating) as average_rating, COUNT(o.id) as total_orders
+                FROM Service s
+                JOIN User u ON s.seller = u.id
+                LEFT JOIN Categories c ON s.category = c.id
+                LEFT JOIN ServiceOrder o ON s.id = o.service
+                WHERE s.id = :id
+                GROUP BY s.id
+            ");
+            $stmt->execute(['id' => $serviceId]);
+            $service = $stmt->fetch(PDO::FETCH_ASSOC);
+            return $service;
+        }
         public function recommendServices(int $serviceId, string $category){
             $relatedStmt = $this->database->prepare("
                 SELECT s.id, s.title, s.price, si.image 
@@ -322,6 +350,21 @@
                 return false;
             }
         }
+        public function getPopularServices(){
+            $popularServices=$this->database->prepare("
+            Select S.id, S.rating as ,S.Title,U.username,U.profileImage,S.price From Service S
+            join User U on S.seller = U.id
+            Where S.id in (Select service From ServiceOrder Group By service Order By Count(service) Desc Limit 5)
+            ");
+            $popularServices->execute();
+            $popularServices = $popularServices->fetchAll(PDO::FETCH_ASSOC);
+            foreach ($popularServices as &$service){
+                $popularServicesImages=$this->database->prepare("Select image from ServiceImages where service= :id;");
+                $popularServicesImages->execute(['id'=>$service['id']]);
+                $service['images']= $popularServicesImages->fetchAll(PDO::FETCH_COLUMN);
+            }
+            return $popularServices;
+        }   
     }
 
 ?>

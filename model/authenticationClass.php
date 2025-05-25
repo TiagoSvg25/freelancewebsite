@@ -74,5 +74,13 @@
         public function getUser(){
             return isset($_SESSION['user_id']) ? $_SESSION['user_id'] : null;
         }
+        
+        public function getProfileImage(){
+            $stmt = $this->db->prepare('SELECT profileImage FROM User WHERE id = :id');
+            $stmt->execute(['id' => $_SESSION['user_id']]);
+            $result = $stmt->fetch(PDO::FETCH_ASSOC);
+            return $result['profileImage'] ?? '/images/default_user.jpg';
+        }
     }
+
 ?>

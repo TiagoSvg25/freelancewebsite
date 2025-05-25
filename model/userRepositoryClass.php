@@ -1,5 +1,6 @@
 <?php
     require_once(__DIR__ . '/../database/db.php');
+    require_once(__DIR__ . '/../model/userClass.php');
 
     class UserRepository {
         private PDO $database;
@@ -67,6 +68,12 @@
             } else {
                 echo "Erro ao atualizar as informações: " . implode(" | ", $stmt->errorInfo());
             }
+        }
+
+        public function getTopSellers(){
+            $topsellers =$this->database->prepare('Select * FROM User WHERE userStatus = "seller" ORDER BY rating DESC LIMIT 10');
+            $topsellers->execute();
+            return $topsellers->fetchAll(PDO::FETCH_ASSOC);
         }
     }
 ?>

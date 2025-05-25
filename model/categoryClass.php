@@ -39,6 +39,7 @@
             $st = $this->database->prepare('INSERT INTO Categories (name) VALUES (:name)');
             $st->execute(array($st));
         }  
+
     }
 
 ?>

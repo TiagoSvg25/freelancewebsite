@@ -31,26 +31,60 @@
 </section>
 <?php } ?>
 
-<?php function drawServices() { ?>
-<section id="services">
-    <header><h2>Trending Services</h2></header>
-
-    <?php for ($i = 0; $i < 3; $i++): ?>
-    <article>
-        <img src="../images/art.jpg" alt="service">
-        <div id="information">
-            <img src="../icons/profile.png">
-            <p>name</p>
-        </div>
-        <p>Description</p>
-        <div class="money">
-            <p>Rating</p>
-            <p>Price</p>
-        </div>
-    </article>
-    <?php endfor; ?>
-</section>
-<?php } ?>
+<?php 
+function drawServices($popularServices) { ?>
+<div class="profile-content">
+    <section class="services-section">
+        <?php if (empty($popularServices)): ?>
+            <p class="no-data">No Services</p>
+        <?php else: ?>
+            <div class="service-cards">
+                <?php foreach ($popularServices as $popularService): ?>
+                    <div class="service-card">
+                        <a href="../pages/service.php?id=<?php echo $popularService['id']; ?>" class="service-card-link" aria-label="View <?php echo htmlspecialchars($popularService['title']); ?>"></a>
+                        <?php
+                            $imgStmt = $database->prepare('SELECT image FROM ServiceImages WHERE service=:svc LIMIT 1');
+                            $imgStmt->execute(['svc' => $popularService['id']]);
+                            $img = $imgStmt->fetchColumn() ?: '../images/default_service.jpg';
+                            if (!$img) {
+                                $img = '../images/default_service.jpg';
+                            } else {
+                                if (substr($img, 0, 3) !== '../') {
+                                    $img = '../' . $img;
+                                }
+                            }     
+                            ?>
+                            <div class="service-image">
+                                <img src="<?php echo htmlspecialchars($img); ?>" alt="Service Image">
+                            </div>
+                            
+                            <div class="service-details">
+                                <h3><?php echo htmlspecialchars($popularService['title']); ?></h3>
+                                <p class="service-description"><?php echo htmlspecialchars($popularService['description']); ?></p>
+                                
+                                <div class="service-meta">
+                                    <p class="price">$<?php echo htmlspecialchars(number_format($popularService['price'], 2)); ?></p>
+                                    <p class="rating">
+                                        <?php echo $popularService['average_rating'] ? number_format($popularService['average_rating'], 1) . ' ★' : 'Not rated'; ?>
+                                        (<?php echo $popularService['order_count']; ?> orders)
+                                    </p>
+                                </div>
+                                
+                                <div class="service-actions">
+                                    <a href="service.php?id=<?php echo $service['id']; ?>" class="btn view-btn">View</a>
+                                </div>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>  
+            <?php endif; ?>
+    </section>
+</div>
+<script src="../js/filter.js"></script>
+</main>
+<?php 
+} 
+?>
 
 
 <?php function drawCommunity() { ?>

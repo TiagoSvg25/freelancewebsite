@@ -35,6 +35,22 @@
             $tags = $tagsStmt->fetchAll(PDO::FETCH_COLUMN);
             return $tags;
         }
+        public function getTagsID(int $serviceId){
+            $tagsId=$this->database->prepare("
+                SELECT t.id 
+                FROM ServiceTags st
+                JOIN Tags t ON st.tag = t.id
+                WHERE st.service = :id
+            ");
+            $tagsId->execute(['id' => $serviceId]);
+            $tags = $tagsId->fetchAll(PDO::FETCH_COLUMN);
+            return $tags;
+        } 
+        public function updateTags(int $serviceId,$selectedTags){
+            $deleteoldtags=$this->database->prepare("DELETE FROM ServiceTags WHERE service = :service");
+            $deleteoldtags->execute(['service' => $serviceId]);
+            $this->insertTags($serviceId, $selectedTags);
+        }
     }
 
 
