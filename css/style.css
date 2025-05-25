@@ -501,7 +501,8 @@ nav h2 {
     background: #fff;
     border-radius: 20px;
     width: min(90vw, 900px);
-    height: min(80vh, 600px);
+    height: auto;
+    max-height: 90vh;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
     overflow: hidden;
 }
@@ -556,6 +557,10 @@ nav h2 {
     font-size: 1em;
     transition: border-color 0.3s ease;
     background: #fff;
+    color: #333;
+    height: auto;
+    min-height: 3em;
+    line-height: 1.4;
 }
 
 .form-wrapper input:focus,
@@ -1017,4 +1022,11 @@ body {
 
 a{
     text-decoration: none;
+}
+
+select {
+    color: #333;
+    height: auto;
+    min-height: 3em;
+    line-height: 1.4;
 }
