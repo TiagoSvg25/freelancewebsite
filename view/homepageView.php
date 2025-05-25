@@ -91,7 +91,7 @@ function drawServices($popularServices,$database) { ?>
                                 </div>
                                 
                                 <div class="service-actions">
-                                    <a href="service.php?id=<?php echo $service['id']; ?>" class="btn view-btn">View</a>
+                                    <a href="service.php?id=<?php echo $popularService['id']; ?>" class="btn view-btn">View</a>
                                 </div>
                             </div>
                         </div>
@@ -100,7 +100,7 @@ function drawServices($popularServices,$database) { ?>
             <?php endif; ?>
     </section>
 </div>
-<script src="../js/filter.js"></script>
+<script src="/js/filter.js"></script>
 </main>
 <?php 
 } 

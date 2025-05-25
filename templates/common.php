@@ -66,7 +66,7 @@ require_once(__DIR__ . '/../model/authenticationClass.php');
     <li><a href="../pages/messages.php">Messages</a></li>
     <li class="profile-dropdown">
         <div class="profile-icon">
-            <img src="<?php echo htmlspecialchars($_SESSION['profileImage'] ?? '../images/default_user.jpg'); ?>" alt="Avatar">
+            <img src="<?php echo htmlspecialchars(Authentication::getInstance()->getProfileImage() ?? '/images/default_user.jpg'); ?>" alt="Avatar">
             <span><?php echo htmlspecialchars($_SESSION['username']); ?></span>
         </div>
         <ul class="dropdown-menu">
