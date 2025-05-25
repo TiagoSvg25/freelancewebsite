@@ -3,6 +3,7 @@ const creditElement = document.getElementById("credit-form");
 const mbWayElement = document.getElementById("mbWay-form");
 const submitButton = document.getElementById("submitBtn");
 const phoneInput = document.getElementById("phoneInput");
+const cardInput = document.getElementById("cardNumber");
 const fullNameInput = document.getElementById("fullName");
 const termsCheckbox = document.getElementById("termsCheckbox");
 
@@ -15,10 +16,17 @@ window.addEventListener('DOMContentLoaded', function() {
 function validatePhoneNumber(phoneElement) {
     const phone = phoneElement.value;
 
-    const regex = /^\+?[0-9]{9,15}$/;
+    const regex = /^\d{3}-\d{3}-\d{3}$/;
     return regex.test(phone);
 }
 
+
+function validateCardNumber(cardElement) {
+    const cardNumber = cardElement.value;
+
+    const regex = /^\d{4} \d{4} \d{4} \d{4}$/;
+    return regex.test(cardNumber);
+}
 
 function isEmpty(inputElement) {
     return inputElement.value.trim() === '';
@@ -51,7 +59,7 @@ submitButton.addEventListener('click', function(e) {
         }
     } else if (creditElement.style.display === "block") {
 
-        if (isEmpty(document.getElementById("cardNumber"))) {
+        if (!validateCardNumber(cardInput)) {
             document.getElementById("cardNumber").style.border = '2px solid red';
             isValid = false;
         }
@@ -88,6 +96,14 @@ phoneInput.addEventListener('input', function() {
 
 fullNameInput.addEventListener('input', function() {
     if (isEmpty(this)) {
+        this.style.border = '2px solid orange';
+    } else {
+        this.style.border = '';
+    }
+});
+
+cardInput.addEventListener('input', function() {
+    if (this.value && !validateCardNumber(this)) {
         this.style.border = '2px solid orange';
     } else {
         this.style.border = '';

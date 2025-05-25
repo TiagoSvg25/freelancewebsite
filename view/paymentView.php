@@ -40,11 +40,11 @@
     
     <section>
         <div id="credit-form" class="form-section">
-            <input type="text" id="cardNumber" name="card_number" placeholder="Card Number">
+            <input type="text" id="cardNumber" name="card_number" placeholder="Card Number (Format: 0000 0000 0000 0000)">
             <input type="text" id="cardName" name="card_name" placeholder="Cardholder Name">
         </div>
         <div id="mbWay-form" class="form-section">
-            <input type="tel" id="phoneInput" name="phone_number" placeholder="Phone Number">
+            <input type="tel" id="phoneInput" name="phone_number" placeholder="Phone Number (Format: 000 000 000)">
             <input type="text" id="fullName" name="full_name" placeholder="Full Name">
         </div>
     </section>
