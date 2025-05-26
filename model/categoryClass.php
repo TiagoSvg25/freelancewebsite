@@ -34,12 +34,17 @@
 
             return $cat->fetchAll(PDO::FETCH_ASSOC);
         }
-
         public function createNewCategory(string $name){
             $st = $this->database->prepare('INSERT INTO Categories (name) VALUES (:name)');
-            $st->execute(array($st));
+            $st->execute(['name'=>$name]);
         }  
+        public function deleteCategory(int $id){
+            $deleteCat=$this->database->prepare('DELETE FROM Categories WHERE id = :id');
+            $deleteCat->execute(
+                ['id'=>$id]
+            );
 
+        }
     }
 
 ?>

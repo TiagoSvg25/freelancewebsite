@@ -393,7 +393,6 @@ document.addEventListener("DOMContentLoaded", function () {
   function updateCategoriesList(categories) {
     const categoriesList = document.getElementById("categories-list");
     if (!categoriesList) return;
-
     categoriesList.innerHTML = "";
     categories.forEach((category) => {
       const categoryDiv = document.createElement("div");

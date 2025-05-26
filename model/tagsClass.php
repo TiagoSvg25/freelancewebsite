@@ -54,6 +54,18 @@
             return $tags->fetchAll(PDO::FETCH_ASSOC);
 
         }
+        public function addTag(string $tagName, int $categoryid){
+            $newtag=$this->database->prepare(
+                "Insert into Tags (name,category) VAlues (:name,:category)"
+            );
+            $newtag->execute(['name'=>$tagName,'category'=>$categoryid]);
+        }
+        public function deleteTag(int $tagId){
+            $deleteTag=$this->database->prepare(
+                "Delete From Tags where id = :id"
+            );
+            $deleteTag->execute(['id',$tagId]);
+        }
         public function updateTags(int $serviceId,$selectedTags){
             $deleteoldtags=$this->database->prepare("DELETE FROM ServiceTags WHERE service = :service");
             $deleteoldtags->execute(['service' => $serviceId]);

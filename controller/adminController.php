@@ -58,4 +58,54 @@
             $categories;
             break;
     }
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
+        header('Content-Type: application/json');
+        $response = ['success' => false];
+    
+        if ($_POST['action'] === 'add_category' && !empty($_POST['categoryName'])) {
+            $categoryName = trim($_POST['categoryName']);
+            $category->createNewCategory($categoryName);
+            $categories = $category->getAllCategories();
+            $response['success'] = true;
+            $response['categories'] = $categories;
+            echo json_encode($response);
+            exit;
+        }
+    
+        if ($_POST['action'] === 'delete_category' && !empty($_POST['categoryId'])) {
+            $categoryId = (int)$_POST['categoryId'];
+            $category->deleteCategory($categoryId);
+            $categories = $category->getAllCategories();
+            $response['success'] = true;
+            $response['categories'] = $categories;
+            echo json_encode($response);
+            exit;
+        }
+        if ($_POST['action'] === 'add_tag' && !empty($_POST['tagName']) &&!empty($_POST['categoryId'])) {
+            $tagName = trim($_POST['tagName']);
+            $categoryId=trim($_POST['categoryId']);
+            $tag->addTag($tagName,$categoryId);
+            $tags = $tag->getAllTags();
+            $response['success'] = true;
+            $response['tags'] = $tags;
+            echo json_encode($response);
+            exit;
+        }
+    
+        if ($_POST['action'] === 'delete_tag' && !empty($_POST['tagId'])) {
+            $tagId = (int)$_POST['tagId'];
+            $tag->deleteTag($tagId);
+            $tags = $tag->getAllTags();
+            $response['success'] = true;
+            $response['tags'] = $tags;
+            echo json_encode($response);
+            exit;
+        }
+
+    
+        $response['message'] = 'Invalid request.';
+        echo json_encode($response);
+        exit;
+    }
 ?>
