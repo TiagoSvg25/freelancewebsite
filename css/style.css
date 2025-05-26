@@ -1017,7 +1017,7 @@ body {
     background-color: #1e1e2f;
     height: auto;
     padding: 1em;
-    margin-top: 1em;
+    margin: auto 0;
 }
 
 a{
