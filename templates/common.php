@@ -19,6 +19,7 @@ require_once(__DIR__ . '/../model/authenticationClass.php');
         <link rel="stylesheet" href="../css/admin.css">
     </head>
     <body>
+        <script src="../js/authPopup.js" defer></script>
 <?php } ?>
 
 <?php function drawTopBar($status, $isAdmin) { ?>

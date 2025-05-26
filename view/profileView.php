@@ -87,7 +87,6 @@
 
 <?php 
 function drawServiceCard($status,$services,$db) { ?>
-<div class="profile-content">
     <?php if ($status === 'seller'): ?>
         <section class="services-section">
             <div class="section-header">
@@ -142,7 +141,6 @@ function drawServiceCard($status,$services,$db) { ?>
             <?php endif; ?>
         </section>
     <?php endif; ?>
-</div>
 <?php 
 } 
 ?>

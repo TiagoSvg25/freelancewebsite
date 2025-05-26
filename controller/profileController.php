@@ -60,6 +60,7 @@
 
             if (move_uploaded_file($_FILES['profile_image']['tmp_name'], $targetFile)) {
                 // Delete old profile image if it exists and is not the default
+                $_SESSION['profileImage'] = $targetFile; // Update session immediately
                 if (!empty($user->getProfileImage()) && $user->getProfileImage() !== '../images/default_user.jpg' && file_exists($user->getProfileImage())) {
                     @unlink($user->getProfileImage());
                 }
