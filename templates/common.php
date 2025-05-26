@@ -25,10 +25,12 @@ require_once(__DIR__ . '/../model/authenticationClass.php');
 <?php function drawTopBar($status, $isAdmin) { ?>
     <header id="TopBar">
         <a href="../pages/homepage.php"><h1>FreeLance</h1></a>
-        <form method="get" action="../pages/filter.php" role="search" autocomplete="off" id="search-form">
-            <input id="search-input" class="searchbar" type="search" name="search" placeholder="Search…">
-            <div id="results-box"></div>
-        </form>
+        <div class="search-wrapper">
+            <form method="get" action="../pages/filter.php" role="search" autocomplete="off" id="search-form">
+                <input id="search-input" class="searchbar" type="search" name="search" placeholder="Search…">
+                <div id="results-box"></div>
+            </form>
+        </div>
         <nav class="user-nav">
             <ul id="user-controls">
                 <?php if (!Authentication::getInstance()->getUser()): ?>
