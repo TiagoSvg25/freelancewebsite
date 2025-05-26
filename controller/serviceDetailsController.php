@@ -18,14 +18,14 @@
 
     // Check if service ID is provided
     if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
-        header("Location: index.php");
+        header("Location: /pages/homepage.php");
         exit;
     }  
     $serviceId = (int)$_GET['id'];
     $serviceInfo = $service->getServiceDetails($serviceId);
 
     if (!$serviceInfo) {
-        header("Location: index.php");
+        header("Location: /pages/homepage.php");
         exit;
     }
 
