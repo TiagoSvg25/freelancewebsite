@@ -1,42 +1,42 @@
-const imageContainer = document.querySelectorAll('.contains_service_image')
+document.addEventListener("DOMContentLoaded", () => {
+  const containers = document.querySelectorAll(".contains_service_image");
 
+  if (containers.length === 0) {
+    console.error("No .contains_service_image elements found.");
+    return;
+  }
 
-if (imageContainer.length === 0) {
-    console.error('No element with class "contains_service_image" found.');
-} else {
-    imageContainer.forEach(imageContainer => {
-        const imageId = imageContainer.getAttribute('data-image-id');
-        const button = imageContainer.querySelector('.deleteImage');
-        imageContainer.addEventListener('click', function (e) {
-            if (e.target == button) {
-                button.addEventListener('click', function (e) {
-                    e.stopPropagation();
-                    fetch('/controller/serviceDetailsController.php', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/x-www-form-urlencoded',
-                        },
-                        body: `action=delete&imageId=${encodeURIComponent(imageId)}`,
-                    })
-                        .then(response => response.json())
-                        .then(data => {
-                            if (data.status === 'success') {
-                                imageContainer.remove();
-                            } else {
-                                console.error('Error deleting image');
-                            }
-                        })
-                });
-                return; 
-            }
-            if (button.classList.contains('hidden')) {
-                button.classList.remove('hidden');
-            } else {
-                button.classList.add('hidden');
-            }
+  containers.forEach((container) => {
+    const btn = container.querySelector(".deleteImage");
+    const imageId = container.getAttribute("data-image-id");
 
+    // 1) Toggle button visibility
+    container.addEventListener("click", (e) => {
+      if (e.target === btn) return;
+      btn.classList.toggle("hidden");
+    });
 
+    // 2) Handle delete click
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!confirm("Delete this image?")) return;
+
+      fetch("/controller/serviceDetailsController.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: `action=delete&imageId=${encodeURIComponent(imageId)}`,
+      })
+        .then((r) => r.json())
+        .then((data) => {
+          if (data.status === "success") {
+            container.remove();
+          } else {
+            console.error("Delete failed:", data);
+          }
+        })
+        .catch((err) => {
+          console.error("Fetch error:", err);
         });
     });
-   
-}
+  });
+});

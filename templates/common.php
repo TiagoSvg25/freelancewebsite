@@ -17,6 +17,7 @@ require_once(__DIR__ . '/../model/authenticationClass.php');
         <link rel="stylesheet" href="../css/service.css">
         <link rel="stylesheet" href="../css/filter.css">
         <link rel="stylesheet" href="../css/admin.css">
+        <link rel="stylesheet" href="../css/editService.css">
     </head>
     <body>
         <script src="../js/authPopup.js" defer></script>
