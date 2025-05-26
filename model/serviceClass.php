@@ -402,7 +402,30 @@
                 'status' => 'COMPLETED'
             ]);
         }
-        
+    public function getServicesBySearch(string $search): array
+    {
+        $query = "
+                SELECT 
+                    S.*,
+                    AVG(O.rating) AS average_rating,
+                    COUNT(O.id) AS order_count
+                FROM Service S
+                LEFT JOIN Categories C ON S.category = C.id
+                LEFT JOIN ServiceTags ST ON S.id = ST.service
+                LEFT JOIN Tags T ON ST.tag = T.id
+                LEFT JOIN ServiceOrder O ON S.id = O.service
+                WHERE
+                    S.title LIKE :search
+                    OR S.description LIKE :search
+                    OR C.name LIKE :search
+                    OR T.name LIKE :search
+                GROUP BY S.id
+            ";
+
+        $stmt = $this->database->prepare($query);
+        $stmt->execute([':search' => '%' . $search . '%']);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+}
 
 ?>
