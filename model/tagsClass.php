@@ -46,6 +46,14 @@
             $tags = $tagsId->fetchAll(PDO::FETCH_COLUMN);
             return $tags;
         } 
+        public function getAllTags(){
+            $tags=$this->database->prepare("
+                select T.* from Tags T;
+            ");
+            $tags->execute();
+            return $tags->fetchAll(PDO::FETCH_ASSOC);
+
+        }
         public function updateTags(int $serviceId,$selectedTags){
             $deleteoldtags=$this->database->prepare("DELETE FROM ServiceTags WHERE service = :service");
             $deleteoldtags->execute(['service' => $serviceId]);
