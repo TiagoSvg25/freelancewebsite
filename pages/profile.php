@@ -12,7 +12,7 @@ require_once(__DIR__ . '/../view/profileView.php');
 require_once(__DIR__ . '/../controller/profileController.php');
 
 // Get current user ID (from your existing auth system)
-$userId = $auth; // This should be the logged-in user's ID from userController.php
+$userId = $_SESSION['user_id']; // This should be the logged-in user's ID from userController.php
 
 // Check if viewing someone else's profile
 $viewedUserId = isset($_GET['id']) ? (int)$_GET['id'] : null;

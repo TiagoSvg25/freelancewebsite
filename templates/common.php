@@ -87,7 +87,6 @@ require_once(__DIR__ . '/../model/authenticationClass.php');
         <p>© 2025 Freelance Inc.</p>
     </footer>
     <script src="../js/search.js"></script>
-    <script src="../js/search-redirect.js"></script>
     </body>
     </html>
 <?php } ?>
