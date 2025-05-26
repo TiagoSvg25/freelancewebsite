@@ -3,7 +3,7 @@
   position: relative;
   width: 100%;
   max-width: 800px; /* Increased from 70em to give more space */
-  margin: 5em auto 0 auto;
+  margin: auto;
 }
 
 /* Search bar */
