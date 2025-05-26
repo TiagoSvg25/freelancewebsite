@@ -38,6 +38,7 @@
             if ($user && password_verify($password, $user['passwordHash'])) {
                 $_SESSION['user_id'] = $user['id'];
                 $_SESSION['username'] = $user['username'];
+                $_SESSION['profileImage'] = $user['profileImage'] ?? '/images/default_user.jpg';
                 return true;
             } else {
                 return false;
@@ -61,6 +62,7 @@
             
             $_SESSION['user_id'] = $this->db->lastInsertId();
             $_SESSION['username'] = $username;
+            $_SESSION['profileImage'] = '/images/default_user.jpg';
         }
 
         

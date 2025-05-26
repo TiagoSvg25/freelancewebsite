@@ -9,8 +9,9 @@
 .alert {
     padding: 1rem;
     margin-bottom: 1.5rem;
-    border-radius: 4px;
+    border-radius: 8px;
     font-weight: 500;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .alert.success {
@@ -24,22 +25,24 @@
     align-items: center;
     margin-bottom: 2rem;
     padding: 2rem;
-    background-color: #ffffff;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e9ecef;
 }
 
 .profile-avatar {
     margin-right: 2rem;
+    position: relative;
 }
 
 .profile-avatar img {
-    /* General style for profile images */
     width: 150px;
     height: 150px;
     border-radius: 50%;
     object-fit: cover;
-    border: 4px solid #f0f0f0;
+    border: 4px solid #ffffff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
 }
 
 .profile-info {
@@ -48,32 +51,38 @@
 
 .profile-info h1 {
     margin: 0 0 0.5rem 0;
-    font-size: 2rem;
-    color: #333;
+    font-size: 2.2rem;
+    color: #2c3e50;
+    font-weight: 600;
 }
 
 .username {
-    color: #666;
+    color: #6c757d;
     font-size: 1.1rem;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.8rem;
+    font-weight: 500;
 }
 
 /* Status Toggle Styles */
 .user-status-container {
-    margin-bottom: 1rem;
+    margin-bottom: 1.2rem;
 }
 
 .status-toggle {
     display: flex;
     align-items: center;
     margin-bottom: 1rem;
-    /* General margin for status toggle wrapper */
+    padding: 0.5rem;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    width: fit-content;
 }
 
 .status-label {
     font-weight: 500;
-    color: #777;
-    transition: color 0.3s;
+    color: #6c757d;
+    transition: color 0.3s ease;
+    font-size: 0.95rem;
 }
 
 .status-label.active {
@@ -104,7 +113,7 @@
     right: 0;
     bottom: 0;
     background-color: #ccc;
-    transition: .4s;
+    transition: 0.4s ease;
 }
 
 .slider:before {
@@ -115,7 +124,8 @@
     left: 4px;
     bottom: 4px;
     background-color: white;
-    transition: .4s;
+    transition: 0.4s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 input:checked+.slider {
@@ -123,7 +133,7 @@ input:checked+.slider {
 }
 
 input:focus+.slider {
-    box-shadow: 0 0 1px #2196f3;
+    box-shadow: 0 0 8px rgba(33, 150, 243, 0.3);
 }
 
 input:checked+.slider:before {
@@ -139,67 +149,80 @@ input:checked+.slider:before {
 }
 
 .user-country {
-    color: #666;
+    color: #6c757d;
     margin-bottom: 1.5rem;
     line-height: 1.5;
+    font-size: 1rem;
 }
 
 /* Base common styles for .edit-btn */
 .edit-btn {
     color: white;
     border: none;
-    padding: 0.7rem 1.5rem;
-    border-radius: 4px;
+    padding: 0.8rem 1.6rem;
+    border-radius: 6px;
     cursor: pointer;
     font-weight: 500;
-    transition: background-color 0.2s;
-    /* Default background-color is set by the next .edit-btn rule */
-}
-
-/* This rule now defines the default orange background for .edit-btn */
-.edit-btn {
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 0.95rem;
     background-color: #ff9800;
-    /* Default Orange */
+    box-shadow: 0 2px 8px rgba(255, 152, 0, 0.3);
 }
 
 .edit-btn:hover {
     background-color: #f57c00;
-    /* Default Darker Orange */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 152, 0, 0.4);
 }
 
 /* Edit Profile Form */
 .edit-profile-form {
     background-color: #fff;
-    padding: 2rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     margin-bottom: 2rem;
+    border: 1px solid #e9ecef;
 }
 
 .edit-profile-form h2 {
     margin-top: 0;
-    margin-bottom: 1.5rem;
-    color: #333;
+    margin-bottom: 2rem;
+    color: #2c3e50;
+    font-size: 1.8rem;
+    font-weight: 600;
 }
 
 .form-group {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.8rem;
 }
 
 .form-group label {
     display: block;
-    margin-bottom: 0.5rem;
-    color: #555;
+    margin-bottom: 0.6rem;
+    color: #495057;
     font-weight: 500;
+    font-size: 0.95rem;
 }
 
 .form-group input,
 .form-group textarea {
     width: 100%;
-    padding: 0.8rem;
-    border: 1px solid #ddd;
-    border-radius: 4px;
+    padding: 0.9rem;
+    border: 2px solid #e9ecef;
+    border-radius: 6px;
     font-size: 1rem;
+    transition: border-color 0.3s ease;
+    box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #2196f3;
+    box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
 }
 
 .form-group textarea {
@@ -210,130 +233,181 @@ input:checked+.slider:before {
 .form-actions {
     display: flex;
     gap: 1rem;
+    margin-top: 2rem;
 }
 
 .save-btn {
-    background-color: #4caf50;
+    background-color: #28a745;
     color: white;
     border: none;
-    padding: 0.7rem 1.5rem;
-    border-radius: 4px;
+    padding: 0.8rem 1.6rem;
+    border-radius: 6px;
     cursor: pointer;
     font-weight: 500;
-    transition: background-color 0.2s;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
 }
 
 .save-btn:hover {
-    background-color: #388e3c;
+    background-color: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
 }
 
 .cancel-btn {
-    background-color: #f44336;
+    background-color: #dc3545;
     color: white;
     border: none;
-    padding: 0.7rem 1.5rem;
-    border-radius: 4px;
+    padding: 0.8rem 1.6rem;
+    border-radius: 6px;
     cursor: pointer;
     font-weight: 500;
-    transition: background-color 0.2s;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
 }
 
 .cancel-btn:hover {
-    background-color: #d32f2f;
+    background-color: #c82333;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.4);
 }
 
-/* Services Section */
+/* Services Section - FIXED LAYOUT */
+.services-section {
+    background-color: #fff;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    margin-bottom: 2rem;
+    border: 1px solid #e9ecef;
+}
+
 .section-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
 }
 
 .section-header h2 {
     margin: 0;
-    color: #333;
+    color: #2c3e50;
+    font-size: 1.8rem;
+    font-weight: 600;
+    flex-shrink: 0;
+    /* Prevents title from shrinking */
+}
+
+/* FIXED: Add New Service Button */
+.section-header .btn {
+    padding: 0.6rem 1.2rem;
+    /* Smaller padding */
+    font-size: 0.9rem;
+    /* Smaller font */
+    white-space: nowrap;
+    /* Prevents text wrapping */
+    flex-shrink: 0;
+    /* Prevents button from shrinking */
+    min-width: auto;
+    /* Allows button to be its natural size */
 }
 
 .btn {
-    /* General button style */
     display: inline-block;
-    padding: 0.6rem 1.2rem;
+    padding: 0.7rem 1.4rem;
     background-color: #2196f3;
-    /* Default blue for general .btn */
     color: white;
     text-decoration: none;
-    border-radius: 4px;
+    border-radius: 6px;
     font-weight: 500;
-    transition: background-color 0.2s;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
 }
-
 
 .btn:hover {
     background-color: #1976d2;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4);
 }
 
 #bt {
-    padding-top: 0.2em;
-    /* General button style */
+    padding: 0.7rem 1.4rem;
     display: inline-block;
-    padding: 0.6rem 1.2rem;
-    background-color: #f32121;
-    /* Default blue for general .btn */
+    background-color: #dc3545;
     color: white;
     text-decoration: none;
-    border-radius: 4px;
+    border-radius: 6px;
     font-weight: 500;
-    transition: background-color 0.2s;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
 }
 
 #bt:hover {
-    background-color: #d21919;
+    background-color: #c82333;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.4);
 }
 
 .service-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
     margin-bottom: 2rem;
 }
 
 .service-card {
     background-color: #fff;
-    border-radius: 8px;
+    border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    transition: transform 0.2s;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border: 1px solid #e9ecef;
+    position: relative;
 }
 
 .service-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-8px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.service-card-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
 }
 
 .service-image img {
     width: 100%;
-    height: 180px;
+    height: 200px;
     object-fit: cover;
 }
 
 .service-details {
-    padding: 1.5rem;
+    padding: 1.8rem;
 }
 
 .service-details h3 {
     margin-top: 0;
-    margin-bottom: 0.8rem;
-    color: #333;
+    margin-bottom: 1rem;
+    color: #2c3e50;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.3;
 }
 
 .service-description {
-    color: #666;
-    margin-bottom: 1rem;
+    color: #6c757d;
+    margin-bottom: 1.2rem;
     font-size: 0.95rem;
-    line-height: 1.4;
-    /* Remove fixed height and let content determine height */
-    max-height: none;
-    /* Still use text ellipsis but with a more natural height */
+    line-height: 1.5;
     overflow: hidden;
     text-overflow: ellipsis;
     display: -webkit-box;
@@ -341,186 +415,180 @@ input:checked+.slider:before {
     line-clamp: 2;
     -webkit-box-orient: vertical;
 }
+
 .service-meta {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 1rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
     font-size: 0.95rem;
 }
 
 .price {
-    font-weight: bold;
-    color: #2196f3;
+    font-weight: 700;
+    color: #28a745;
+    font-size: 1.1rem;
 }
 
 .rating {
-    color: #ff9800;
+    color: #ffc107;
+    font-weight: 500;
 }
 
 .service-actions {
     display: flex;
     gap: 0.8rem;
+    position: relative;
+    z-index: 2;
 }
 
-/* .view-btn already covered by .btn if it has class="btn view-btn" */
-/* .view-btn { background-color: #2196f3; } */
-/* .view-btn:hover { background-color: #1976d2; } */
-
+.service-actions .btn {
+    flex: 1;
+    text-align: center;
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+}
 
 /* Orders Section */
 .orders-section {
     background-color: #fff;
-    padding: 2rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     margin-bottom: 2rem;
+    border: 1px solid #e9ecef;
 }
 
 .orders-section h2 {
     margin-top: 0;
-    margin-bottom: 1.5rem;
-    color: #333;
+    margin-bottom: 2rem;
+    color: #2c3e50;
+    font-size: 1.8rem;
+    font-weight: 600;
 }
 
 .orders-table {
     width: 100%;
     border-collapse: collapse;
+    margin-top: 1rem;
 }
 
 .orders-table th,
 .orders-table td {
-    padding: 1rem;
-    border-bottom: 1px solid #eee;
+    padding: 1.2rem;
+    border-bottom: 1px solid #e9ecef;
     text-align: left;
+    vertical-align: middle;
 }
+
 .orders-table td:last-child {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem; /* Espaçamento entre os botões */
-  align-items: flex-start; /* Alinha à esquerda */
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    align-items: flex-start;
 }
 
 .orders-table th {
-    background-color: #f9f9f9;
-    color: #555;
-    font-weight: 500;
+    background-color: #f8f9fa;
+    color: #495057;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .orders-table tr:hover {
-    background-color: #f5f5f5;
+    background-color: #f8f9fa;
 }
 
+.orders-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+/* Status Colors */
 .status-pending {
-    color: #ff9800;
+    color: #ffc107;
+    font-weight: 600;
 }
 
 .status-completed {
-    color: #4caf50;
+    color: #28a745;
+    font-weight: 600;
 }
 
 .status-cancelled {
-    color: #f44336;
+    color: #dc3545;
+    font-weight: 600;
 }
 
 .status-in_progress {
     color: #2196f3;
+    font-weight: 600;
 }
 
-/* Corrected from status-in-progress */
-
+.status-delivered {
+    color: #28a745;
+    font-weight: 600;
+}
 
 .rate-btn {
-    /* Assuming .rate-btn also has .btn for other properties */
-    background-color: #ff9800;
+    background-color: #ffc107;
+    color: #212529;
 }
 
 .rate-btn:hover {
-    background-color: #f57c00;
+    background-color: #e0a800;
+    color: #212529;
 }
 
 .deliver-btn {
-    /* Assuming .deliver-btn also has .btn for other properties */
-    background-color: #4caf50;
+    background-color: #28a745;
 }
 
 .deliver-btn:hover {
-    background-color: #388e3c;
+    background-color: #218838;
 }
 
 .no-data {
-    color: #757575;
+    color: #6c757d;
     font-style: italic;
     text-align: center;
-    padding: 2rem;
+    padding: 3rem;
+    font-size: 1.1rem;
 }
-
-/* Responsive styles */
-@media (max-width: 768px) {
-    .profile-header {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .profile-avatar {
-        margin-right: 0;
-        margin-bottom: 1.5rem;
-    }
-
-    .service-cards {
-        grid-template-columns: 1fr;
-        /* Single column for services */
-    }
-
-    .orders-table {
-        display: block;
-        /* For horizontal scrolling on small screens */
-        overflow-x: auto;
-    }
-
-    .status-toggle {
-        justify-content: center;
-        /* Center toggle switch on smaller screens */
-    }
-}
-
-/* --- Styles from the previous update (now integrated and de-duplicated) --- */
-
-/* Profile image in the header, :id selector is for JS, styling via general .profile-avatar img */
-/* .profile-avatar img#currentProfilePicDisplay { ... } */
-/* Removed as it's identical to .profile-avatar img */
 
 /* Main "Edit Profile" button - ensuring it's blue */
 .edit-btn.main-edit-btn {
     background-color: #2196f3;
-    /* Blue */
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
 }
 
 .edit-btn.main-edit-btn:hover {
     background-color: #1976d2;
-    /* Darker Blue */
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4);
 }
 
-/* --- Improved Image Upload Styles --- */
+/* Image Upload Styles */
 .image-upload-box {
-    border: 2px dashed #ccc;
+    border: 2px dashed #dee2e6;
     border-radius: 8px;
     padding: 2rem;
     text-align: center;
     cursor: pointer;
-    transition: border-color 0.3s, background-color 0.3s;
+    transition: all 0.3s ease;
     position: relative;
     min-height: 150px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background-color: #f9f9f9;
+    background-color: #f8f9fa;
 }
 
 .image-upload-box:hover,
 .image-upload-box.drag-over {
     border-color: #2196f3;
-    background-color: #eef6ff;
+    background-color: #e3f2fd;
 }
 
 .upload-placeholder .upload-icon {
@@ -532,57 +600,141 @@ input:checked+.slider:before {
 .upload-placeholder p {
     margin: 0.5rem 0;
     font-weight: 500;
-    color: #555;
+    color: #495057;
 }
 
 .upload-placeholder span {
     font-size: 0.85rem;
-    color: #777;
+    color: #6c757d;
 }
 
 .image-preview {
     max-width: 100%;
     max-height: 200px;
-    border-radius: 4px;
+    border-radius: 6px;
     object-fit: contain;
     margin-top: 1rem;
-    /* Only visible if placeholder is also somehow visible */
 }
 
-/* Combined .hidden rule for broader application with !important */
-.image-upload-box .hidden,
-/* Hides elements within the upload box specifically if needed */
+/* Hidden utility class */
 .hidden {
-    /* General utility class */
     display: none !important;
 }
 
-/* Ensure the actual file input is truly hidden */
 input[type="file"].hidden {
-    /* More specific rule for the file input if it has .hidden class */
     width: 0;
     height: 0;
     opacity: 0;
     position: absolute;
     z-index: -1;
-    /* Ensure it's not interactable */
 }
 
-/* Edit button for services (within .service-actions) */
-/* HTML is <a href="..." class="btn edit-service-btn">Edit</a> */
-/* So, it gets .btn styling by default (blue). We need to make it orange. */
+/* Edit button for services */
 .service-actions .edit-service-btn {
     background-color: #ff9800;
-    /* Orange */
+    box-shadow: 0 2px 6px rgba(255, 152, 0, 0.3);
 }
 
 .service-actions .edit-service-btn:hover {
     background-color: #f57c00;
-    /* Darker Orange */
+    box-shadow: 0 4px 10px rgba(255, 152, 0, 0.4);
 }
 
-/* Specific styling for the status toggle form if needed */
-#statusToggleForm .status-toggle {
-    margin-bottom: 0;
-    /* Overrides general .status-toggle margin if necessary inside this specific form */
+/* Form styling for order actions */
+.order-form {
+    margin: 0;
+    z-index: 2;
+    position: relative;
+}
+
+.order-form .btn {
+    margin: 0;
+    font-size: 0.85rem;
+    padding: 0.5rem 1rem;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    .profile-container {
+        padding: 1rem;
+    }
+
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem;
+    }
+
+    .profile-avatar {
+        margin-right: 0;
+        margin-bottom: 1.5rem;
+    }
+
+    .profile-avatar img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .profile-info h1 {
+        font-size: 1.8rem;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .section-header .btn {
+        align-self: stretch;
+        text-align: center;
+    }
+
+    .service-cards {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .orders-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .orders-table th,
+    .orders-table td {
+        padding: 0.8rem;
+        font-size: 0.9rem;
+    }
+
+    .status-toggle {
+        justify-content: center;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        padding: 0.8rem;
+    }
+
+    .edit-profile-form,
+    .services-section,
+    .orders-section {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .service-actions {
+        flex-direction: column;
+    }
+
+    .orders-table td:last-child {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
 }
