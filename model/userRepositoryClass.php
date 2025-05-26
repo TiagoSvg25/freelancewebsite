@@ -16,10 +16,9 @@
             return $data ? new User($data) : null;
         }
         public function promote(int $user_id){
-            $promo= $this->database->prepare('Update User set is isAdmin=1 where id= :id');
+            $promo= $this->database->prepare('Update User set isAdmin=1 where id= :id');
             $promo->execute(['id'=>$user_id]);
         }
-
         public function setUserStatus(string $new_userStatus, string $old_userStatus, int $userID) {
 
             $stmt = $this->database->prepare("UPDATE User SET userStatus = :userStatus WHERE id = :userID");

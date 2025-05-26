@@ -13,11 +13,20 @@
     $tags = new Tags($db);
     $user_id = $auth->getUser();
     $serviceImages = new ServiceImage($db);
-    $order_id = $_GET['id'];
 
-
-    $orderInfo = $service->getOrderServicebyId($order_id);
-
+    if($_SERVER['REQUEST_METHOD'] === 'POST' && isset(($_POST['order_id'])) && isset($_POST['rating'])) {
+        $order_id=$_POST['order_id'];
+        $rating = $_POST['rating'];
+        $reviewText = trim($_POST['reviewText']);
+        $service->addReview($order_id, $rating, $reviewText);
+        header("Location: /pages/orderDetails.php?id=$order_id");
+        exit;
+    }
+    if(isset($_GET['id'])){
+        $order_id =(int)$_GET['id'];
+        $orderInfo = $service->getOrderServicebyId($order_id);   
+    }
+   
     $service_id = $orderInfo['service'];
 
     $serviceInfo = $service->getServiceDetails($service_id);
@@ -30,12 +39,5 @@
 
     $tagsService = $tags->getTagsService($service_id);
 
-    if($_SERVER['REQUEST_METHOD'] === 'POST' && isset(($_POST['order_id'])) && isset($_POST['rating'])) {
-        $rating = $_POST['rating'];
-        $reviewText = $_POST['reviewText'];
-        $service->addReview($_POST['order_id'], $rating, $reviewText);
-        header("Location: /pages/orderDetails.php?id=$order_id");
-        exit;
-    }
 
 ?>

@@ -254,9 +254,9 @@
                                                     <?php echo htmlspecialchars($s = $order['remaining_days'] <= 0 ? 0 :  $order['remaining_days']); ?></td>
                                         <?php endif; ?>
                                         <td>
-                                            <a href="../pages/orderDetails.php?id=<?php echo htmlspecialchars($order['id']); ?>" class="btn view-btn">View</a>
+                                            <a href="/pages/orderDetails.php?id=<?php echo htmlspecialchars($order['id']); ?>" class="btn view-btn">View</a>
                                             <?php if ($order['orderStatus'] === 'DELIVERED' && !$order['rating']): ?>
-                                                <a href="rate-order.php?id=<?php echo htmlspecialchars($order['id']); ?>" class="btn rate-btn">Rate</a>
+                                                <a href="/pages/orderDetails.php?id=<?php echo htmlspecialchars($order['id']); ?>" class="btn rate-btn">Rate</a>
                                             <?php endif; ?>
                                         </td>
                                         </tr>

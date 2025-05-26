@@ -386,18 +386,19 @@
             return $popularServices;
         }
 
-        public function addReview(int $orderId, int $rating, string $reviewText){
+        public function addReview(int $orderId, int $rating, $reviewText){
             $newreview = $this->database->prepare("
                 UPDATE ServiceOrder 
-                SET rating = :rating, review = :review 
+                SET rating = :rating, review = :review, orderStatus ='COMPLETED'
                 WHERE id = :orderId
             ");
-            return $newreview->execute([
+            $newreview->execute([
                 'rating' => $rating,
                 'review' => $reviewText,
                 'orderId' => $orderId,
-                'status' => 'COMPLETED'
             ]);
+
+
         }
     public function getServicesBySearch(string $search): array
     {

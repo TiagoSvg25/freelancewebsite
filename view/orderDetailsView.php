@@ -112,8 +112,9 @@
                         <label for="rating">Rating:</label>
                         <select name="rating" id="rating" required>
                         <option value="">Select</option>
-                        <?php for ($i = 5; $i >= 1; $i--): ?>
+                        <?php for ($i = 5; $i >= 1; $i-0.5): ?>
                             <option value="<?php echo $i; ?>"><?php echo $i; ?>★</option>
+
                         <?php endfor; ?>
                         </select>
                         <br>
