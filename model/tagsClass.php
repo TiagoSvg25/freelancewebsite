@@ -47,12 +47,12 @@
             return $tags;
         } 
         public function getAllTags(){
-            $tags=$this->database->prepare("
-                select T.* from Tags T;
-            ");
+            $tags=$this->database->prepare("SELECT T.*, C.name AS category_name
+            FROM Tags T
+            JOIN Categories C ON T.category = C.id;"
+            );
             $tags->execute();
             return $tags->fetchAll(PDO::FETCH_ASSOC);
-
         }
         public function addTag(string $tagName, int $categoryid){
             $newtag=$this->database->prepare(
