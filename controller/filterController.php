@@ -21,7 +21,7 @@ $category = new Category($database);
 $service = new Service($database);
 $userRepository = new UserRepository($database);
 
-$user = $userRepository->getUserbyId($user_id);
+$user = $userRepository->getUserbyId((int)$user_id);
 $logged = $user !== null;
 $status = $logged ? $user->getUserStatus() : null;
 
