@@ -98,6 +98,47 @@
             echo json_encode($response);
             exit;
         }
+        if ($_POST['action'] === 'delete_user' && !empty($_POST['userId'])) {
+            $userId = (int)$_POST['userId'];
+            $userR->deleteUser($userId); 
+            $response['success'] = true;
+            echo json_encode($response);
+            exit;
+        }
+        if ($_POST['action'] === 'promote_user' && !empty($_POST['userId'])) {
+            $userId = (int)$_POST['userId'];
+            $userR->promote($userId); 
+            $response['success'] = true;
+            echo json_encode($response);
+            exit;
+        }
+        if ($_POST['action'] === 'delete_service' && !empty($_POST['serviceId'])) {
+            $serviceId = (int)$_POST['serviceId'];
+            $service->deleteService($serviceId); 
+            $response['success'] = true;
+            echo json_encode($response);
+            exit;
+        }
+        if ($_POST['action'] === 'delete_review' && !empty($_POST['reviewId'])) {
+            $reviewId = (int)$_POST['reviewId'];
+            $service->deleteReview($reviewId); 
+            $response['success'] = true;
+            echo json_encode($response);
+            exit;
+        }
+        if ($_POST['action'] === 'delete_category' && !empty($_POST['categoryId'])) {
+            $categoryId = (int)$_POST['categoryId'];
+            $category->deleteCategory($categoryId);
+            $categories = $category->getAllCategories();
+            $response['success'] = true;
+            $response['categories'] = $categories;
+            echo json_encode($response);
+            exit;
+        }
+        
+    
+
+
 
     
         $response['message'] = 'Invalid request.';
