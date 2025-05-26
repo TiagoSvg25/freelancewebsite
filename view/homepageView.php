@@ -10,8 +10,9 @@
         <ul id="category">
             <?php foreach ($categories as $category): ?>
               <li>
-                <a href="../pages/filter.php?category=<?php echo $category['id']; ?>" class="link-categories">
-                  <img src="../icons/techicon.png" alt="icon_tech" width="35">
+                <a href="..."
+                onclick="handleClick('login', <?php echo $logged ? 'true' : 'false'; ?>, '../pages/filter.php?category=<?php echo $category['id']; ?>', event)"
+                class="link-categories">
                   <?php echo htmlspecialchars($category['name']); ?>
                 </a>
               </li>  
@@ -21,7 +22,7 @@
 <?php } ?>
 
 
-<?php function drawSellers($topsellers){ ?>
+<?php function drawSellers($topsellers,$logged){ ?>
 <main>
   <section id="sellers">
     <header>
@@ -32,7 +33,7 @@
         <p>No Sellers</p>
       <?php else: ?>
         <?php foreach ($topsellers as $seller): ?>
-          <a href="" class="seller">
+          <a href="..." class="seller" onclick="handleClick('login', <?php echo $logged ? 'true' : 'false'; ?>, '../pages/profile.php', event)">
             <img class="profile_pic" src="<?php echo htmlspecialchars($seller['profileImage'] ?: '/images/default_profile.jpg'); ?>" alt="user">
             <div class="information">
               <div class="sellerName">
@@ -52,7 +53,7 @@
 
 
 <?php 
-function drawServices($popularServices,$database) { ?>
+function drawServices($popularServices,$database,$logged) { ?>
 <div class="profile-content">
     <section class="services-section">
         <?php if (empty($popularServices)): ?>
@@ -61,7 +62,7 @@ function drawServices($popularServices,$database) { ?>
             <div class="service-cards">
                 <?php foreach ($popularServices as $popularService): ?>
                     <div class="service-card">
-                        <a href="../pages/service.php?id=<?php echo $popularService['id']; ?>" class="service-card-link" aria-label="View <?php echo htmlspecialchars($popularService['title']); ?>"></a>
+                        <a href="..." onclick="handleClick('login', <?php echo $logged ? 'true' : 'false'; ?>, '../pages/service.php?id=<?php echo $popularService['id']; ?>', event)" class="service-card-link" aria-label="View <?php echo htmlspecialchars($popularService['title']); ?>"></a>
                         <?php
                             $imgStmt = $database->prepare('SELECT image FROM ServiceImages WHERE service=:svc LIMIT 1');
                             $imgStmt->execute(['svc' => $popularService['id']]);
@@ -91,7 +92,7 @@ function drawServices($popularServices,$database) { ?>
                                 </div>
                                 
                                 <div class="service-actions">
-                                    <a href="service.php?id=<?php echo $popularService['id']; ?>" class="btn view-btn">View</a>
+                                    <a href="..."  onclick="handleClick('login', <?php echo $logged ? 'true' : 'false'; ?>, '../pages/service.php?id=<?php echo $popularService['id']; ?>', event)" class="btn view-btn">View</a>
                                 </div>
                             </div>
                         </div>
@@ -147,6 +148,7 @@ function drawServices($popularServices,$database) { ?>
     </div>
 </div>
 </div>
+<script src="/js/"></script>
 <script src="/js/authPopup.js"></script>
 <?php } ?>
 

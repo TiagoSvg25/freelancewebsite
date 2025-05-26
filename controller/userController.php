@@ -10,6 +10,7 @@
     $auth = $authentication->getUser();
     $status = 'client';
     $isAdmin = 0;
+    $user = null;
     
     if ($auth != null){
         $user_repository = new UserRepository($database);

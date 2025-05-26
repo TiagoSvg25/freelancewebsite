@@ -13,8 +13,8 @@
     drawHeader();         
     drawTopBar($status,$isAdmin);         
     drawNavCategories($categories,$logged);
-    drawSellers($topsellers);
-    drawServices($popularServices,$database);
+    drawSellers($topsellers,$logged);
+    drawServices($popularServices,$database,$logged);
     drawPopup();
     drawFooter();         
 ?>
