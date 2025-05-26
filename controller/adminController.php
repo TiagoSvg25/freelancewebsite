@@ -45,7 +45,7 @@
             break;
 
         case 'reviews':
-            $reviews = $service->getReviews();
+            $reviews = $serve->getReviews();
             break;
         case 'tags':
             $tags;
