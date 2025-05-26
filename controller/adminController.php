@@ -121,14 +121,13 @@
         }
         if ($_POST['action'] === 'delete_review' && !empty($_POST['reviewId'])) {
             $reviewId = (int)$_POST['reviewId'];
-            $service->deleteReview($reviewId); 
+            $serve->deleteReview($reviewId); 
             $response['success'] = true;
             echo json_encode($response);
             exit;
         }
         
     
-
 
 
     
