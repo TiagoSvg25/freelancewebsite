@@ -5,7 +5,7 @@
     require_once (__DIR__ . '/../view/adminView.php');
 
     drawHeader();
-    drawTopBar($status,$isAdmin);  
+    drawTopBar($status,$isAdmin);
     drawAdminPage($activeTab);
     drawAdminPanel($activeTab,$users,$services,$reviews); 
     drawConfirmModel();      
