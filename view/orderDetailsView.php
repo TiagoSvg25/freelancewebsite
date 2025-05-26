@@ -125,11 +125,12 @@
                         <br>
                         <button type="submit" class="review-button">Submit Review</button>
                     </form>
-                <?php endif; ?>
+                <?php else: ?>
                 <form action="/controller/order_deleteController.php" method="post" class="order-form">
                     <input type="hidden" name="order_id" value="<?php echo $orderInfo['id']; ?>">
                     <button type="submit" class="btn order-btn"  name="action" value="cancel" onclick="confirmCancel()">Cancel Order</button>
                 </form>
+                <?php endif; ?>
             <a href="pages/messages.php?contact_id=<?php echo $serviceInfo['seller_id']; ?>" class="btn message-btn">
             Message <?php echo ($user_id == 'seller') ? 'seller' : 'buyer'; ?>
             </a>
