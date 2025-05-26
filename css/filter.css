@@ -1,7 +1,8 @@
 /* Search bar container */
 .search-wrapper {
   position: relative;
-  max-width: 70em;         
+  width: 100%;
+  max-width: 800px; /* Increased from 70em to give more space */
   margin: 5em auto 0 auto;
 }
 
@@ -16,43 +17,22 @@
   box-shadow: 0 0 5px rgba(0,0,0,0.15); 
 }
 
-
+/* Results box - completely revised */
 #results-box {
   position: absolute;
-  top: calc(100% + 0.5em);
+  top: 100%;
   left: 0;
-  right: 0;
+  width: 100%;
+  min-width: 500px; /* Minimum width to prevent squeezing */
+  max-height: 400px; /* Increased height */
   background: white;
-  border: 0.2em solid #ccc;
-  box-shadow: 0 1em 2em rgba(0, 0, 0, 0.15);
-  z-index: 100;
+  border: 1px solid #ddd;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  z-index: 1000;
   display: none;
-  padding: 0.5em 1em;
-  border-radius: 0 0 0.5em 0.5em;
-  max-height: 12.5em;      
-  overflow-x: auto;
-  overflow-y: hidden;
-  white-space: nowrap;
-  cursor: default;
-}
-
-
-/*------ Search Results ------*/
-
-#results-box {
-    position: absolute;
-    width: 100%;
-    max-width: 37em; 
-    max-height: 31em; 
-    overflow-y: auto;
-    background: white;
-    border: 0.05em solid #ddd; 
-    border-radius: 0.5em; 
-    box-shadow: 0 0.25em 0.75em rgba(0,0,0,0.15); 
-    z-index: 1000;
-    display: none;
-    margin-top: 0.31em; 
-    font-size: 1rem; 
+  overflow-y: auto;
+  padding: 15px;
 }
 
 
