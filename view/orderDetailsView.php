@@ -108,7 +108,7 @@
             <?php endif; ?>
 
             <div class="service-actions">
-                <?php if($orderInfo[' orderStatus']==='DELIVERED'):?>
+                <?php if($orderInfo['orderStatus']==='DELIVERED'):?>
                     <span class="order-status delivered">Order delivered. Awaiting review.</span>
                     <form action="/controller/orderDetailsController.php" method="post" class="review-form">
                         <input type="hidden" name="order_id" value="<?php echo htmlspecialchars($orderInfo['id']); ?>">
