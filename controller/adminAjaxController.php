@@ -9,10 +9,8 @@ $db = Database::getInstance();
 $userR = new UserRepository($db);
 $service = new Service($db);
 
-// Get active tab
 $activeTab = $_GET['tab'] ?? 'users';
 
-// Get data based on active tab
 $users = [];
 $services = [];
 $reviews = [];
@@ -35,7 +33,6 @@ switch ($activeTab) {
         break;
 }
 
-// Handle AJAX requests
 if (isset($_POST['action'])) {
     header('Content-Type: application/json');
 
@@ -142,10 +139,8 @@ if (isset($_POST['action'])) {
                 break;
         }
     } catch (PDOException $e) {
-        // Log the error for debugging
         error_log("Admin Controller Error: " . $e->getMessage());
 
-        // Return user-friendly error message
         $errorMessage = $e->getMessage();
         if (strpos($errorMessage, 'UNIQUE constraint failed') !== false) {
             if (strpos($errorMessage, 'Categories') !== false) {
@@ -167,7 +162,6 @@ if (isset($_POST['action'])) {
     exit;
 }
 
-// Category and Tag functions
 function getAllCategories($db)
 {
     try {
@@ -213,7 +207,6 @@ function addCategory($db, $name)
 function deleteCategory($db, $categoryId)
 {
     try {
-        // First check if category has associated tags or services
         $stmt = $db->prepare("SELECT COUNT(*) FROM Tags WHERE category = ?");
         $stmt->execute([$categoryId]);
         $tagCount = $stmt->fetchColumn();
@@ -236,14 +229,12 @@ function deleteCategory($db, $categoryId)
 function addTag($db, $name, $categoryId)
 {
     try {
-        // First check if category exists
         $stmt = $db->prepare("SELECT COUNT(*) FROM Categories WHERE id = ?");
         $stmt->execute([$categoryId]);
         if ($stmt->fetchColumn() == 0) {
             throw new PDOException("Selected category does not exist");
         }
 
-        // Check if tag already exists in this category
         $stmt = $db->prepare("SELECT COUNT(*) FROM Tags WHERE name = ? AND category = ?");
         $stmt->execute([$name, $categoryId]);
         if ($stmt->fetchColumn() > 0) {
@@ -260,7 +251,6 @@ function addTag($db, $name, $categoryId)
 function deleteTag($db, $tagId)
 {
     try {
-        // First check if tag is used by any services
         $stmt = $db->prepare("SELECT COUNT(*) FROM ServiceTags WHERE tag = ?");
         $stmt->execute([$tagId]);
         $serviceCount = $stmt->fetchColumn();

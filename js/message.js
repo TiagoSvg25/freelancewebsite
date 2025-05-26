@@ -22,11 +22,10 @@ const sendBtn = document.getElementById('sendMessage');
 *  STATE
 * ========================= */
 let currentOtherId = null;
-let lastServerId = 0; // Atualiza vindo do fetch_new
-let lastDisplayedId = 0; // Atualiza sempre que inserimos algo
+let lastServerId = 0;
+let lastDisplayedId = 0;
 let isPolling = false;
 
-// Auto-load contact from URL if provided
 if (contactId && contactInfo){
     currentOtherId = contactId;
     chatWith.textContent =contactInfo['username']; 
@@ -139,23 +138,20 @@ async function sendMessage() {
                 })
             });
             if (!res.ok) throw new Error('send failed');
-            const r = await res.json(); // { ok:1, id:…, timeStamp:… }
+            const r = await res.json(); 
 
-            // Handle first message in a new conversation
             const newContact = document.querySelector(`.conversation-item.new-contact[data-other-user-id="${currentOtherId}"]`);
             if (newContact) {
                 newContact.classList.remove('new-contact');
                 newContact.dataset.conversationId = r.id;
             }
 
-            // Update sidebar preview
             refreshSidebarPreview(currentOtherId, {
                 sender: userID,
                 text: text,
                 timeStamp: r.timeStamp
             });
 
-            // This will pick up our message from the server
             pollNew();
         } catch (e) {
             console.error(e);
@@ -166,15 +162,12 @@ function refreshSidebarPreview(otherId, msg) {
     const row = document.querySelector(
         `.conversation-item[data-other-user-id="${otherId}"]`
     );
-    if (!row) return; // should not happen
-    // // prefix ("Me: ") only if current user sent it
+    if (!row) return; 
     const prefix = (msg.sender == userId) ? 'Me: ' : '';
     row.querySelector('.message-preview').textContent = prefix + (msg.text.length > 20 ? msg.text.slice(0, 20) + '…' : msg.text);
 
-    // update relative time
     row.querySelector('.time').textContent = 'now';
 
-    // OPTIONAL: move row to top of list so newest chats bubble up
     const list = row.parentElement;
     list.insertBefore(row, list.firstElementChild);
 }

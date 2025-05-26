@@ -59,7 +59,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     exit;
 }
 
-// Check if service ID is provided
 if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
     header("Location: /pages/homepage.php");
     exit;
@@ -88,18 +87,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header('Location: profile.php?service_deleted=true');
         exit;
     }
-    // Detect if entire POST was dropped due to size
     if (empty($_POST) && !empty($_SERVER['CONTENT_LENGTH'])) {
         $errors[] = "Upload failed: total size exceeds server limit.";
     } else {
-        // Gather inputs safely
         $title = isset($_POST['title']) && trim($_POST['title']) !== '' ? trim($_POST['title']) : $serviceInfo['title'];
         $description = isset($_POST['description']) && trim($_POST['description']) !== '' ? trim($_POST['description']) : $serviceInfo['description'];
         $price = isset($_POST['price']) && $_POST['price'] !== '' ? floatval($_POST['price']) : $serviceInfo['price'];
         $categoryId = isset($_POST['category']) && $_POST['category'] !== '' ? intval($_POST['category']) : $serviceInfo['category_id'];
         $deliverTime = isset($_POST['deliverTime']) && $_POST['deliverTime'] !== '' ? intval($_POST['deliverTime']) : $serviceInfo['deliverTime'];
         $selectedTags = $_POST['tags'] ?? $tagsService;
-        // Validate required fields
         if ($title === '') {
             $errors[] = "Title is required.";
         }

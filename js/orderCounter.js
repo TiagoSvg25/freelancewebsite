@@ -17,5 +17,4 @@ function updateOrderStatus() {
         });
 }
 
-// Atualizar a cada hora
 setInterval(updateOrderStatus, 3600000);

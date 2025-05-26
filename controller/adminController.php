@@ -24,15 +24,12 @@
     $tags=$tag->getAllTags();
     $categories=$category->getAllCategories();
     if ($user_id == null || $user->getIsAdmin() == null || $user->getIsAdmin() != 1) {
-        // Redirect non-admin users
         header("Location: /pages/homepage.php");
         exit;
     }
 
-    // Get current active tab
     $activeTab = $_GET['tab'] ?? 'users';
 
-    // Fetch data based on active tab
     switch ($activeTab) {
         case 'users':
             $users = $userR->getUsers();
@@ -41,7 +38,6 @@
         case 'services':
             $services = $service->getServices();
 
-            // Get a sample image for each service
             foreach ($services as &$service) {
                 $image = $serviceImage->getImagebyService($service['id']);
                 $service['image'] = $image ? ('../' . $image) : '../images/default_service.jpg';

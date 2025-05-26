@@ -20,7 +20,6 @@ if ($userId !== null) {
    $user = $userRep->getUserbyId($userId);
 }
 
-// Check if service ID is provided
 if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
     header("Location: index.php");
     exit;

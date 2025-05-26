@@ -48,21 +48,18 @@
                 <div class="rating-info">
                     <span class="rating">
                         <?php
-                        $rating = round($serviceInfo['average_rating'] * 2) / 2; // Round to nearest 0.5
+                        $rating = round($serviceInfo['average_rating'] * 2) / 2;
                         $fullStars = floor($rating);
                         $halfStar = $rating - $fullStars >= 0.5;
 
-                        // Display full stars
                         for ($i = 0; $i < $fullStars; $i++) {
                             echo '<i class="fas fa-star"></i>';
                         }
 
-                        // Display half star if needed
                         if ($halfStar) {
                             echo '<i class="fas fa-star-half-alt"></i>';
                         }
 
-                        // Display empty stars
                         $emptyStars = 5 - $fullStars - ($halfStar ? 1 : 0);
                         for ($i = 0; $i < $emptyStars; $i++) {
                             echo '<i class="far fa-star"></i>';

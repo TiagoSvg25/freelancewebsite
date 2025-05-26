@@ -1,6 +1,5 @@
 <?php function drawViewService($serviceInfo, $imagesService) { ?>
     <?php 
-    // Corrigir os caminhos das imagens antes do uso
     foreach ($imagesService as $index => $image) {
         if (isset($image['image']) && substr($image['image'], 0, 3) !== '../') {
             $imagesService[$index]['image'] = '../' . $image['image'];
@@ -41,12 +40,10 @@
 
 <?php function drawServiceDetails($serviceInfo,$tagsService,$isOwner,$userId,$relatedServices){ ?>
 <?php 
-    // Ajustar prefixo '../' na imagem do vendedor
     if (!empty($serviceInfo['seller_image']) && substr($serviceInfo['seller_image'], 0, 3) !== '../') {
         $serviceInfo['seller_image'] = '../' . $serviceInfo['seller_image'];
     }
 
-    // Ajustar prefixo '../' nas imagens dos related services
     foreach ($relatedServices as $index => $related) {
         if (!empty($related['image']) && substr($related['image'], 0, 3) !== '../') {
             $relatedServices[$index]['image'] = '../' . $related['image'];
@@ -60,21 +57,18 @@
                 <div class="rating-info">
                     <span class="rating">
                         <?php
-                        $rating = round($serviceInfo['average_rating'] * 2) / 2; // Round to nearest 0.5
+                        $rating = round($serviceInfo['average_rating'] * 2) / 2;
                         $fullStars = floor($rating);
                         $halfStar = $rating - $fullStars >= 0.5;
 
-                        // Display full stars
                         for ($i = 0; $i < $fullStars; $i++) {
                             echo '<i class="fas fa-star"></i>';
                         }
 
-                        // Display half star if needed
                         if ($halfStar) {
                             echo '<i class="fas fa-star-half-alt"></i>';
                         }
 
-                        // Display empty stars
                         $emptyStars = 5 - $fullStars - ($halfStar ? 1 : 0);
                         for ($i = 0; $i < $emptyStars; $i++) {
                             echo '<i class="far fa-star"></i>';

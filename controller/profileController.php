@@ -22,20 +22,17 @@
         exit;
     } 
 
-    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['toggle_status_submit'])) { // Changed to look for a submit button
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['toggle_status_submit'])) {
         $newStatus = ($_POST['toggle_status'] === 'seller') ? 'seller' : 'client';
 
         $userRep->setUserStatus($newStatus,$user->getUserStatus(),$user_id);
 
-        // Update session
         $_SESSION['userStatus'] = $newStatus;
         $status = $newStatus;
 
-        // Redirect to refresh the page with updated status
         header("Location: ../pages/profile.php?status_updated=true");
         exit;
     }
-    // Handle profile update if form submitted
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_profile'])) {
         echo 2;
         $name = $_POST['name'] ?? $user['name'];
@@ -46,11 +43,9 @@
 
         $userRep->setUserInfo($name,$username,$email,$country,$phoneNumber,$user_id);
 
-        // Handle profile image upload
         if (isset($_FILES['profile_image']) && $_FILES['profile_image']['error'] === UPLOAD_ERR_OK) {
             $uploadDir = '../uploads/profile/';
 
-            // Create directory if it doesn't exist
             if (!file_exists($uploadDir)) {
                 mkdir($uploadDir, 0777, true);
             }
@@ -59,26 +54,16 @@
             $targetFile = $uploadDir . $fileName;
 
             if (move_uploaded_file($_FILES['profile_image']['tmp_name'], $targetFile)) {
-                // Delete old profile image if it exists and is not the default
-                $_SESSION['profileImage'] = $targetFile; // Update session immediately
+                $_SESSION['profileImage'] = $targetFile;
                 if (!empty($user->getProfileImage()) && $user->getProfileImage() !== '../images/default_user.jpg' && file_exists($user->getProfileImage())) {
                     @unlink($user->getProfileImage());
                 }
                 
                 $service->uploadImage($user_id,$targetFile);
                 
-                /*
-                // Update the database with new image path
-                $imageStmt = $pdo->prepare("UPDATE User SET profileImage = :image WHERE id = :id");
-                $imageStmt->execute([
-                    'image' => $targetFile,
-                    'id' => $userId
-                ]);
-                $_SESSION['profileImage'] = $targetFile; // Update session immediately
-                $user['profileImage'] = $targetFile; // Update $user array for current page display*/
+            
             }
         }
-        // Redirect to refresh the page with updated info
         header("Location: ../pages/profile.php?updated=true");
         exit;
     }

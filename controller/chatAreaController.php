@@ -38,7 +38,6 @@
 
             $messages = $message->getConversation($user_id,$other);
 
-            // convert to ISO 8601 UTC
             foreach ($messages as &$msg) {
                 $msg['timeStamp'] = gmdate('c', strtotime($msg['timeStamp']));
             }
@@ -51,7 +50,6 @@
             if (!$other) throw new Exception('missing other_id');
 
             $rows = $message->getNewMessages($user_id,$other,$after);
-            // convert to ISO 8601 UTC
             foreach ($rows as &$msg) {
                 $msg['timeStamp'] = gmdate('c', strtotime($msg['timeStamp']));
             }
@@ -66,7 +64,6 @@
 
             $newId = $message->sendNewMessage($user_id,$other,$text);
 
-            // respond with ISO 8601 UTC
             echo json_encode([
                 'ok'        => 1,
                 'id'        => $newId,

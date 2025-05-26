@@ -93,7 +93,6 @@
         }
 
         public function getServicesbySeller(int $userId){
-            // Fetch user's orders as a client
              $servicesStmt = $this->database->prepare("
                 SELECT s.*, AVG(o.rating) as average_rating, COUNT(o.id) as order_count
                 FROM Service s
@@ -107,7 +106,6 @@
         }
         
         public function getServicesbyCategory(int $categoryId){
-            // Fetch user's orders as a client
              $servicesStmt = $this->database->prepare("
                 SELECT s.*, AVG(o.rating) as average_rating, COUNT(o.id) as order_count
                 FROM Service s
@@ -317,7 +315,6 @@
         }
 
         public function updateOrderDeliveryDays($orderId, $remainingDays) {
-            // Determina o novo status baseado nos dias restantes
             $newStatus = ($remainingDays <= 0) ? 'Delayed' : 'In progress';
             
             $stmt = $this->database->prepare("

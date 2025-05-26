@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", function () {
-  // Modal elements
   const modal = document.getElementById("confirmModal");
   const confirmButton = document.getElementById("confirmButton");
   const cancelButton = document.getElementById("cancelButton");
@@ -8,7 +7,6 @@ document.addEventListener("DOMContentLoaded", function () {
   let currentAction = null;
   let currentId = null;
 
-  // Show modal function
   function showModal(message, action, id) {
     confirmMessage.textContent = message;
     currentAction = action;
@@ -17,7 +15,6 @@ document.addEventListener("DOMContentLoaded", function () {
     modal.classList.add("show");
   }
 
-  // Hide modal function
   function hideModal() {
     modal.style.display = "none";
     modal.classList.remove("show");
@@ -25,19 +22,16 @@ document.addEventListener("DOMContentLoaded", function () {
     currentId = null;
   }
 
-  // Show loading state
   function showLoading(element) {
     element.classList.add("loading");
     element.disabled = true;
   }
 
-  // Hide loading state
   function hideLoading(element) {
     element.classList.remove("loading");
     element.disabled = false;
   }
 
-  // Show message
   function showMessage(message, type = "success") {
     const messageDiv = document.createElement("div");
     messageDiv.className = `message ${type}`;
@@ -51,13 +45,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 5000);
   }
 
-  // AJAX request function - FIXED: Use correct endpoint
   function makeRequest(action, data, callback) {
     const xhr = new XMLHttpRequest();
     xhr.open("POST", window.location.href, true);
     xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
 
-    // Build form data string
     let formData = "action=" + encodeURIComponent(action);
     for (const key in data) {
       formData +=
@@ -85,7 +77,6 @@ document.addEventListener("DOMContentLoaded", function () {
     xhr.send(formData);
   }
 
-  // User Management
   document.addEventListener("click", function (e) {
     if (
       e.target.classList.contains("delete-btn") ||
@@ -118,7 +109,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // Service Management
   document.addEventListener("click", function (e) {
     if (
       e.target.classList.contains("delete-service-btn") ||
@@ -138,7 +128,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // Review Management
   document.addEventListener("click", function (e) {
     if (
       e.target.classList.contains("delete-review-btn") ||
@@ -156,7 +145,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // Category Management - FIXED
   const addCategoryForm = document.getElementById("add-category-form");
   if (addCategoryForm) {
     addCategoryForm.addEventListener("submit", function (e) {
@@ -183,12 +171,10 @@ document.addEventListener("DOMContentLoaded", function () {
             showMessage("Category added successfully!");
             document.getElementById("category-name").value = "";
 
-            // Update categories list if provided
             if (response.categories) {
               updateCategoriesList(response.categories);
               updateTagCategorySelect(response.categories);
             } else {
-              // Reload page to get updated data
               window.location.reload();
             }
           } else {
@@ -199,7 +185,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Tag Management - FIXED
   const addTagForm = document.getElementById("add-tag-form");
   if (addTagForm) {
     addTagForm.addEventListener("submit", function (e) {
@@ -229,11 +214,9 @@ document.addEventListener("DOMContentLoaded", function () {
             document.getElementById("tag-name").value = "";
             document.getElementById("tag-category").value = "";
 
-            // Update tags list if provided
             if (response.tags) {
               updateTagsList(response.tags);
             } else {
-              // Reload page to get updated data
               window.location.reload();
             }
           } else {
@@ -244,7 +227,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Delete category/tag buttons
   document.addEventListener("click", function (e) {
     if (
       e.target.classList.contains("delete-category-btn") ||
@@ -277,7 +259,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // Modal confirm button
   confirmButton.addEventListener("click", function () {
     if (!currentAction || !currentId) return;
 
@@ -317,7 +298,6 @@ document.addEventListener("DOMContentLoaded", function () {
       if (response.success) {
         showMessage(actionData.successMsg);
 
-        // Remove the element from DOM
         if (currentAction === "delete_user") {
           const userRow = document.querySelector(
             `tr[data-user-id="${currentId}"]`
@@ -333,7 +313,6 @@ document.addEventListener("DOMContentLoaded", function () {
             `div[data-review-id="${currentId}"]`
           );
           if (reviewCard) {
-            // Only remove the review text, not the whole card
             const reviewContent = reviewCard.querySelector(".review-content");
             const deleteBtn = reviewCard.querySelector(".delete-review-btn");
             if (reviewContent) {
@@ -371,7 +350,6 @@ document.addEventListener("DOMContentLoaded", function () {
           }
         }
 
-        // Update counters
         updateCounters();
       } else {
         showMessage(response.message || "Operation failed.", "error");
@@ -379,17 +357,14 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // Modal cancel button
   cancelButton.addEventListener("click", hideModal);
 
-  // Close modal when clicking outside
   modal.addEventListener("click", function (e) {
     if (e.target === modal) {
       hideModal();
     }
   });
 
-  // Update functions
   function updateCategoriesList(categories) {
     const categoriesList = document.getElementById("categories-list");
     if (!categoriesList) return;
@@ -442,7 +417,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const select = document.getElementById("tag-category");
     if (!select) return;
 
-    // Keep the first option (Select Category)
     const firstOption = select.querySelector('option[value=""]');
     select.innerHTML = "";
     if (firstOption) {
@@ -463,14 +437,12 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function updateCounters() {
-    // Update user counter
     const userRows = document.querySelectorAll("tr[data-user-id]");
     const userCounter = document.querySelector(".admin-header p");
     if (userCounter && userCounter.textContent.includes("Total Users:")) {
       userCounter.textContent = `Total Users: ${userRows.length}`;
     }
 
-    // Update service counter
     const serviceItems = document.querySelectorAll("div[data-service-id]");
     const serviceCounter = document.querySelector(".admin-header p");
     if (
@@ -480,14 +452,12 @@ document.addEventListener("DOMContentLoaded", function () {
       serviceCounter.textContent = `Total Services: ${serviceItems.length}`;
     }
 
-    // Update review counter
     const reviewCards = document.querySelectorAll("div[data-review-id]");
     const reviewCounter = document.querySelector(".admin-header p");
     if (reviewCounter && reviewCounter.textContent.includes("Total Reviews:")) {
       reviewCounter.textContent = `Total Reviews: ${reviewCards.length}`;
     }
 
-    // Update category/tag counters
     const categoryItems = document.querySelectorAll("div[data-category-id]");
     const tagItems = document.querySelectorAll("div[data-tag-id]");
     const categoryTagCounter = document.querySelector(".admin-header p");
@@ -505,7 +475,6 @@ document.addEventListener("DOMContentLoaded", function () {
     return div.innerHTML;
   }
 
-  // Keyboard shortcuts
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && modal.style.display === "flex") {
       hideModal();

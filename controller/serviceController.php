@@ -28,13 +28,10 @@
 
     $errors = [];
 
-    // Handle form submission only if PHP accepted the POST
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        // Detect if entire POST was dropped due to size
         if (empty($_POST) && !empty($_SERVER['CONTENT_LENGTH'])) {
             $errors[] = "Upload failed: total size exceeds server limit.";
         } else {
-            // Gather inputs safely
             $title        = trim($_POST['title']       ?? '');
             $description  = trim($_POST['description'] ?? '');
             $price        = $_POST['price']    !== null ? floatval($_POST['price']) : null;
@@ -42,7 +39,6 @@
             $deliverTime  = $_POST['deliverTime'] !== null ? intval($_POST['deliverTime']) : null;
             $selectedTags = $_POST['tags'] ?? [];
 
-            // Validate required fields
             if ($title === '') {
                 $errors[] = "Title is required.";
             }
@@ -56,22 +52,18 @@
                 $errors[] = "Delivery Time must be at least 1 day.";
             }
 
-            // Validate category
             $validCatIds = array_column($categories, 'id');
             if (!in_array($categoryId, $validCatIds, true)) {
                 $errors[] = "Please select a valid category.";
             }
 
-            // If no validation errors, insert into DB
             if (empty($errors)) {
                 $serviceId = $service->storeService($a,$title,$description,$price,$categoryId,$deliverTime);
 
-                // Insert tags
                 if (!empty($selectedTags)) {
                     $tag->insertTags($serviceId,$selectedTags);
                 }
 
-                // Handle image uploads
                 if (!empty($_FILES['images']['name'][0])) {
                     $images = $_FILES['images'];
                     $serviceImages->uploadServiceImages($serviceId,$images);

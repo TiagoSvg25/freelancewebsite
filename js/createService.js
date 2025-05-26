@@ -14,7 +14,6 @@ const dropText = document.getElementById('drop-text');
 
 dropArea.addEventListener('drop', e => handleFiles(e.dataTransfer.files));
 
-// Only open selector if clicking outside of a remove-btn
 dropArea.addEventListener('click', e => {
     if (!e.target.classList.contains('remove-btn')) {
         input.click();

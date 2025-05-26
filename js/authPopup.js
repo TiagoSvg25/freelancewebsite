@@ -29,7 +29,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // CORREÇÃO PRINCIPAL: Selecionar o formulário correto
     const loginForm = document.querySelector('#loginForm form');
     if (loginForm) {
         loginForm.addEventListener('submit', async function(e) {
@@ -44,11 +43,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     method: 'POST',
                     body: formData,
                     headers: {
-                        'Accept': 'application/json' // Garante que recebemos JSON
+                        'Accept': 'application/json'
                     }
                 });
                 
-                // Adicione este log para depuração
                 console.log('Response status:', response.status);
                 const data = await response.json();
                 console.log('Response data:', data);
@@ -56,7 +54,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (data.success) {
                     window.location.href = '/../pages/homepage.php';
                 } else {
-                    // CORREÇÃO: Usar os IDs exatos dos elementos de erro
                     if (data.errors.username) {
                         document.getElementById('username-error').textContent = data.errors.username;
                     }
