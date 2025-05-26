@@ -342,6 +342,7 @@
 .actions-cell {
     display: flex;
     gap: 0.5rem;
+    height: 5.5rem;
 }
 
 /* Button styles */
@@ -360,6 +361,7 @@
     transition: all 0.3s;
     border: none;
     font-weight: 500;
+    margin: 0.5rem 0;
 }
 
 .promote-btn {
