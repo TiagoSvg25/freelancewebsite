@@ -144,7 +144,7 @@
   height: 2em;
   cursor: pointer;
   transition: transform 0.3s ease;
-  margin-left: 1em;
+  margin: auto 3em;
 }
 
 .filter-icon:hover {
@@ -256,4 +256,16 @@
 .error-message {
   color: #dc3545;
   font-size: 0.8em;
+}
+
+main header {
+  margin: 2rem 2rem 0 1rem;
+  display: flex;
+}
+main header h1 {
+  margin: 0 0 0 1em;
+}
+
+main header .filter-icon {
+  margin: auto 2em;
 }
