@@ -82,7 +82,7 @@ require_once(__DIR__ . '/../model/authenticationClass.php');
         <h3>About us</h3>
         <p>Contact us at support@freelance.com</p>
         <p>Follow us on social media</p>
-        <p>© 2023 Freelance Inc.</p>
+        <p>© 2025 Freelance Inc.</p>
     </footer>
     <script src="../js/search.js"></script>
     <script src="../js/search-redirect.js"></script>
