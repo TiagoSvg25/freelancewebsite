@@ -63,18 +63,27 @@
                                             <?php endif; ?>
                                         </td>
                                         <td class="actions-cell">
-                                            <?php if (!$user['isAdmin']): ?>
-                                                <button class="promote-btn" data-user-id="<?php echo $user['id']; ?>">
-                                                    <i class="fas fa-user-shield"></i> Promote
-                                                </button>
-                                            <?php endif; ?>
+                                    <?php 
+                                    $actionRendered = false; 
+                                    ?>
+                                    <?php if (!$user['isAdmin']): ?>
+                                        <button class="promote-btn" data-user-id="<?php echo $user['id']; ?>">
+                                            <i class="fas fa-user-shield"></i> Promote
+                                        </button>
+                                        <?php $actionRendered = true; ?>
+                                    <?php endif; ?>
 
-                                            <?php if ($user['id'] != $_SESSION['user_id']): ?>
-                                                <button class="delete-btn" data-user-id="<?php echo $user['id']; ?>">
-                                                    <i class="fas fa-trash"></i> Delete
-                                                </button>
-                                            <?php endif; ?>
-                                        </td>
+                                    <?php if ($user['id'] != $_SESSION['user_id']): ?>
+                                        <button class="delete-btn" data-user-id="<?php echo $user['id']; ?>">
+                                            <i class="fas fa-trash"></i> Delete
+                                        </button>
+                                        <?php $actionRendered = true; ?>
+                                    <?php endif; ?>
+
+                                    <?php if (!$actionRendered): ?>
+                                         
+                                    <?php endif; ?>
+                                </td>
                                     </tr>
                                 <?php endforeach; ?>
                             </tbody>

@@ -17,9 +17,17 @@
     $category = new Category($database);
     $service = new Service($database);
     $userRepository = new UserRepository($database);
-    $user = $userRepository->getUserbyId($user_id);
-    $status = $user->getUserStatus();
-    $logged = $auth->getUser() ? true : false;
+    
+
+    if ($user_id === null) {
+        $user = null;
+        $status = null;
+        $logged = false;
+    } else {
+        $user = $userRepository->getUserbyId($user_id);
+        $status = $user->getUserStatus();
+        $logged = true;
+    }
 
     
     $categoryid = (int) $_GET['category'] ?? null;

@@ -1,3 +1,17 @@
+function handleClick(login, loggedIn, url){
+    event.preventDefault();
+    if (!loggedIn){
+        window.openAuthPopup(login);
+    }
+    else{
+        window.location.href = url;
+    }
+}
+
+
+
+
+
 function cleanErrorMessages() {
     document.querySelectorAll('.error-message').forEach(element => {
         element.textContent = '';
