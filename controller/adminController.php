@@ -14,7 +14,7 @@
     $user_id = $auth->getUser();
     $userR = new UserRepository($db);
     $user = $userR->getUserbyId($user_id);
-    $service = new Service($db);
+    $serve = new Service($db);
     $serviceImage = new ServiceImage($db);
     $category=new Category($db);
     $tag= new Tags($db);
@@ -36,7 +36,7 @@
             break;
 
         case 'services':
-            $services = $service->getServices();
+            $services = $serve->getServices();
 
             foreach ($services as &$service) {
                 $image = $serviceImage->getImagebyService($service['id']);
@@ -114,7 +114,7 @@
         }
         if ($_POST['action'] === 'delete_service' && !empty($_POST['serviceId'])) {
             $serviceId = (int)$_POST['serviceId'];
-            $service->deleteService($serviceId); 
+            $serve->deleteService($serviceId); 
             $response['success'] = true;
             echo json_encode($response);
             exit;
@@ -123,15 +123,6 @@
             $reviewId = (int)$_POST['reviewId'];
             $service->deleteReview($reviewId); 
             $response['success'] = true;
-            echo json_encode($response);
-            exit;
-        }
-        if ($_POST['action'] === 'delete_category' && !empty($_POST['categoryId'])) {
-            $categoryId = (int)$_POST['categoryId'];
-            $category->deleteCategory($categoryId);
-            $categories = $category->getAllCategories();
-            $response['success'] = true;
-            $response['categories'] = $categories;
             echo json_encode($response);
             exit;
         }
