@@ -34,7 +34,7 @@
         }
 
         public function getuserId(){
-            return $this->us_id;
+            return $this->user_id;
         }
 
         public function getUsername(){
