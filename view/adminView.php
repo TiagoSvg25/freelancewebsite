@@ -20,7 +20,7 @@
         </div>
     <?php } ?>
 
-    <?php function drawAdminPanel($activeTab, $users, $services, $reviews, $categories = [], $tags = [])
+    <?php function drawAdminPanel($activeTab, $users, $services, $reviews, $categories, $tags)
     { ?>
         <div class="admin-content">
             <?php switch ($activeTab):
@@ -190,7 +190,6 @@
                         <!-- Categories Section -->
                         <div class="category-section">
                             <h2><i class="fas fa-folder"></i> Categories</h2>
-
                             <form class="add-form" id="add-category-form">
                                 <input type="text" id="category-name" placeholder="Category name" required>
                                 <button type="submit" class="add-btn">

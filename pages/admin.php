@@ -7,7 +7,7 @@
     drawHeader();
     drawTopBar($status,$isAdmin);
     drawAdminPage($activeTab);
-    drawAdminPanel($activeTab,$users,$services,$reviews); 
+    drawAdminPanel($activeTab,$users,$services,$reviews,$categories,$tags); 
     drawConfirmModel();      
     drawFooter();
 ?>
